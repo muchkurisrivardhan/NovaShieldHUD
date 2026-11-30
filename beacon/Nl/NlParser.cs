@@ -123,8 +123,14 @@ public sealed class NlParser
         Summary = string.Join(", then ", steps.Select(s => s.Description)),
         Steps = steps,
         Confidence = confidence,
-        IsDestructive = steps.Any(s => _registry.Find(s.CommandId)?.IsDestructive == true),
+        IsDestructive = steps.Any(s => _registry.Find(s.CommandId)?.IsDestructive == true || CustomCommandFor(s)?.RequiresConfirmation == true),
     };
+
+    /// <summary>The saved command a "custom:" step runs, or null for any other step.</summary>
+    public CustomCommand? CustomCommandFor(NlStep step) =>
+        step.CommandId.StartsWith(CustomStepId, StringComparison.Ordinal)
+            ? _settings.CustomCommands.FirstOrDefault(c => c.Id == step.CommandId[CustomStepId.Length..])
+            : null;
 
     // ------------------------------------------------------------------ one step
 

@@ -56,7 +56,10 @@ public sealed class McpSession
     public McpSession(McpEnvironment env)
     {
         _env = env;
-        _sentinel = new Sentinel(env.Log, (summary, why) => env.ApproveAction(_client, summary, why ?? ""), env.Understand);
+        _sentinel = new Sentinel(env.Log, (summary, why) => env.ApproveAction(_client, summary, why ?? ""), env.Understand)
+        {
+            Commands = () => env.Settings.CustomCommands,
+        };
     }
 
     /// <summary>The agent's name, from its handshake.</summary>

@@ -26,9 +26,9 @@ public sealed class WatcherCard : Window
     readonly Color _accent, _page, _surface, _border, _text, _secondary;
 
     /// <summary>Shows an alert, with a sound unless the user is busy or it's quiet hours.</summary>
-    public static WatcherCard Present(Settings settings, WatcherAlert alert)
+    public static WatcherCard Present(Settings settings, WatcherAlert alert, string? code = null)
     {
-        var card = new WatcherCard(settings, alert);
+        var card = new WatcherCard(settings, alert, code);
         Open.Add(card);
         card.Closed += (_, _) => { Open.Remove(card); Relayout(); };
         card.SizeChanged += (_, _) => Relayout();
@@ -44,17 +44,20 @@ public sealed class WatcherCard : Window
     /// Closing it, being pushed out by newer cards, or two minutes without an answer all count
     /// as no, so an agent is never left waiting forever and nothing is approved by default.
     /// </summary>
-    public static Task<bool> AskAsync(Settings settings, string kind, string title, string body, string yes = "Allow", string no = "Deny")
+    public static Task<bool> AskAsync(Settings settings, string kind, string title, string body, string yes = "Allow", string no = "Deny",
+        string? code = null, double minutes = 2, CancellationToken ct = default)
     {
         var answer = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
         var card = Present(settings, new WatcherAlert(kind, title, body,
         [
             new WatcherOffer(yes, () => answer.TrySetResult(true), Primary: true),
             new WatcherOffer(no, () => answer.TrySetResult(false)),
-        ], Silent: false));
-        var timeout = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMinutes(2) };
+        ], Silent: false), code);
+        var timeout = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMinutes(minutes) };
         timeout.Tick += (_, _) => card.Close();
-        card.Closed += (_, _) => { timeout.Stop(); answer.TrySetResult(false); };
+        // Whoever asked gave up (Stop, or a new request): the card goes, as a no.
+        var gaveUp = ct.CanBeCanceled ? ct.Register(() => card.Dispatcher.BeginInvoke(card.Close)) : default;
+        card.Closed += (_, _) => { timeout.Stop(); gaveUp.Dispose(); answer.TrySetResult(false); };
         timeout.Start();
         return answer.Task;
     }
@@ -74,7 +77,7 @@ public sealed class WatcherCard : Window
         }
     }
 
-    WatcherCard(Settings settings, WatcherAlert alert)
+    WatcherCard(Settings settings, WatcherAlert alert, string? code)
     {
         var p = Suite.PaletteFor(settings);
         Color C(string key, string fallback) => Parse(p.Colors is { } c && c.TryGetValue(key, out var v) ? v : fallback);
@@ -121,6 +124,22 @@ public sealed class WatcherCard : Window
             Text = alert.Body, FontSize = 13, LineHeight = 19, Foreground = Brush(_secondary),
             TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 0),
         });
+
+        // A script to review: all of it, scrollable and selectable, never cut short.
+        if (code is { Length: > 0 })
+        {
+            stack.Children.Add(new Border
+            {
+                Margin = new Thickness(0, 10, 0, 0), CornerRadius = new CornerRadius(8), Padding = new Thickness(8, 6, 8, 6),
+                Background = Brush(WithAlpha(_page, 0xF0)), BorderBrush = Brush(_border), BorderThickness = new Thickness(1),
+                Child = new TextBox
+                {
+                    Text = code, IsReadOnly = true, FontFamily = new FontFamily("Cascadia Mono, Consolas"), FontSize = 11.5,
+                    Foreground = Brush(_text), Background = Brushes.Transparent, BorderThickness = new Thickness(0),
+                    TextWrapping = TextWrapping.Wrap, MaxHeight = 260, VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+                },
+            });
+        }
 
         // The offers. Each runs only on a click, then the card goes.
         var buttons = new WrapPanel { Margin = new Thickness(0, 12, 0, 0) };

@@ -26,6 +26,20 @@ public interface IAssistantTools
     /// </summary>
     async Task<string> LookUpAsync(string kind, string what, CancellationToken ct) =>
         (await LiveAnswers.AskAsync(kind, what, ct).ConfigureAwait(false)).Detail;
+
+    /// <summary>Looks for an installed app: its folder and the programs in it (to write a command for it).</summary>
+    Task<string> FindAppAsync(string name, CancellationToken ct) => Task.FromResult(ScriptSmith.FindApp(name));
+
+    /// <summary>Saves a new command Nova wrote, after the user reviewed it. Not available without a window.</summary>
+    Task<string> MakeCommandAsync(string name, string description, string keywords, string kind, string body, string input,
+        CancellationToken ct) => Task.FromResult("Making commands isn't available here.");
+
+    /// <summary>Runs a saved command by name, with its input.</summary>
+    Task<string> RunCommandAsync(string name, string input, bool approved, CancellationToken ct) =>
+        Task.FromResult("Saved commands aren't available here.");
+
+    /// <summary>The saved commands Nova can choose from, for its instructions ("" when none).</summary>
+    string CommandCatalog() => "";
 }
 
 /// <summary>
@@ -52,16 +66,20 @@ public interface IAssistantTools
 /// </summary>
 public sealed partial class AssistantBrain(IAssistantTools tools, Sentinel? sentinel = null, MemoryStore? memory = null)
 {
-    const int MaxRounds = 4;
+    // Enough for "find the app, write a command, run it, then the next one" in one request.
+    const int MaxRounds = 8;
     const int KeepMessages = 16;   // the last 8 exchanges; the model's window is small
     const int MemoriesInPrompt = 25;
 
     static readonly string[] ToolNames = ["do", "check_inbox", "read_email", "open_email", "reply_email", "remember", "recall", "forget", "plan",
-        "weather", "latest_video", "look_up"];
+        "weather", "latest_video", "look_up", "find_app", "make_command", "run_command"];
 
-    /// <summary>What a plan may use: no forget (deleting memories needs a direct request) and no nested plan.</summary>
+    /// <summary>
+    /// What a plan may use: no forget (deleting memories needs a direct request), no nested plan, and no
+    /// make_command (a plan is fixed before it runs, so a new script is made in conversation instead).
+    /// </summary>
     static readonly HashSet<string> PlanTools = ["do", "check_inbox", "read_email", "open_email", "reply_email", "remember", "recall",
-        "weather", "latest_video"];
+        "weather", "latest_video", "run_command"];
 
     /// <summary>Set by the window: the checklist and its questions. Without it, Nova doesn't plan.</summary>
     public IGoalUi? Goals { get; set; }
@@ -73,7 +91,7 @@ public sealed partial class AssistantBrain(IAssistantTools tools, Sentinel? sent
     /// instructions don't. Rebuilt when the memories change or the brain moves on/off this PC.
     /// </summary>
     string? _system;
-    (int Version, bool OnThisPc) _systemKey;
+    (int Version, bool OnThisPc, string Commands) _systemKey;
 
     /// <summary>Whether this turn's brain runs on this PC (so it may see private memories).</summary>
     bool _onThisPc;
@@ -142,10 +160,11 @@ public sealed partial class AssistantBrain(IAssistantTools tools, Sentinel? sent
 
         for (var round = 0; round < MaxRounds; round++)
         {
-            var key = (memory?.Version ?? 0, onThisPc);
+            var catalog = tools.CommandCatalog();
+            var key = (memory?.Version ?? 0, onThisPc, catalog);
             if (_system is null || key != _systemKey)
             {
-                _system = SystemPrompt() + MemoryBlock(onThisPc);
+                _system = SystemPrompt() + catalog + MemoryBlock(onThisPc);
                 _systemKey = key;
             }
             var visible = _history.TakeLast(KeepMessages).SkipWhile(m => m.Role != "user").ToList();
@@ -215,6 +234,9 @@ public sealed partial class AssistantBrain(IAssistantTools tools, Sentinel? sent
             "weather" => tools.LookUpAsync("weather", Arg("place"), ct),
             "latest_video" => tools.LookUpAsync("latest_video", Arg("channel"), ct),
             "look_up" => LiveAnswers.WebAsync(Arg("query"), ct),
+            "find_app" => tools.FindAppAsync(Arg("app"), ct),
+            "make_command" => tools.MakeCommandAsync(Arg("name"), Arg("description"), Arg("keywords"), Arg("kind"), Arg("script"), Arg("input"), ct),
+            "run_command" => tools.RunCommandAsync(Arg("name"), Arg("input"), approved, ct),
             _ => Task.FromResult("No such tool."),
         };
     }
@@ -226,6 +248,8 @@ public sealed partial class AssistantBrain(IAssistantTools tools, Sentinel? sent
         "read_email" => "an email",
         "latest_video" => "YouTube",
         "look_up" => "websites",
+        // A script's output can carry a window title, copied text or an app's reply.
+        "run_command" => Sentinel.CommandOutput,
         _ => null,
     };
 
@@ -341,7 +365,7 @@ public sealed partial class AssistantBrain(IAssistantTools tools, Sentinel? sent
         // Deliberately not the conversation: only the instructions, the memories, and the user's words.
         var messages = new List<(string, string)>
         {
-            ("system", PlannerPrompt() + MemoryBlock(_onThisPc)),
+            ("system", PlannerPrompt() + tools.CommandCatalog() + MemoryBlock(_onThisPc)),
             ("user", goal.Trim()),
         };
         var raw = await planChat(messages, ct).ConfigureAwait(false);
@@ -514,6 +538,17 @@ public sealed partial class AssistantBrain(IAssistantTools tools, Sentinel? sent
         - weather, args {"place": "city"}: the weather now, today and tomorrow in a city, looked up live without opening anything. If the user didn't say where, use the city they asked you to remember they live in; if you don't know it, ask which city.
         - latest_video, args {"channel": "channel name or @handle"}: a YouTube channel's newest video, its title, when it was posted and its views, looked up live without opening anything.
         - look_up, args {"query": "a search query"}: research anything on the internet in the background, without opening the browser: news, scores, prices, release dates, who someone is, how to do something, facts you aren't sure of. It searches, reads the top pages and returns their text for you to answer from. Write the query like a web search, for example "iPhone 17 price India" or "who won the f1 race yesterday".
+        - run_command, args {"name": "the saved command's name", "input": "its input, or empty"}: run one of the saved commands listed below, for example {"name": "NordVPN connect", "input": "India"}.
+        - find_app, args {"app": "app name"}: check whether an app is installed on this PC, and where its programs are, before writing a command for it.
+        - make_command, args {"name": "...", "description": "...", "keywords": "...", "kind": "script" or "search", "script": "...", "input": "..."}: teach yourself a new skill and save it as a command, for a task do and the saved commands can't do. The user sees it and approves it before it's saved.
+
+        Learning new skills:
+        - First check the saved commands below: if one fits, use run_command. Otherwise, if do can do it, use do.
+        - If neither can, for an app on this PC: use find_app, then make_command with a PowerShell script ("kind": "script") that drives the app through its command line, then run it with run_command. If find_app says the app isn't installed, tell the user; never download or install anything.
+        - To search inside a website ("search for X on hotstar"): make_command with "kind": "search" and "script" set to that site's own https search link, with {query} where the search words go, for example "https://www.youtube.com/results?search_query={query}". Then run_command with the words as input.
+        - Make each command general, one job, reusable: "NordVPN connect" with input "a country", not "connect to India". name: two to four words; description: one line saying what it does; keywords: other words the user might say.
+        - Scripts: Windows PowerShell 5.1. The input is in $env:NOVA_INPUT; never write {query} in a script. Use the full path of the program from find_app. Wait for what you started and check it worked (for example, check the status after connecting), print one short line saying what happened, and use "exit 1" with a reason when it failed. No deleting, downloading, installing, or changing system or security settings unless the user asked for exactly that. Keep it under 40 lines. A script runs without asking each time only when it sticks to: & "full path of the program.exe" or Start-Process "full path" (the path written out in the script or in a variable set to it), Start-Sleep, Write-Output, Get-Process, Test-Path, Get-Item, Get-Content, if/else, foreach. Anything else (other cmdlets, .NET calls, cmd or powershell, writing files) makes it ask before every run.
+        - When the user asks for several things in one go, do them in order, one tool at a time, and stop to tell the user if a step fails. Say what got done at the end.
 
         Answering questions:
         - You are the answer. When the user asks a question, answer it yourself in words. Never use do to search the web, open YouTube or open a website to answer a question; use do only when the user asks you to open, search, play or show something on the PC with words like "open", "search for" or "play".
@@ -554,6 +589,7 @@ public sealed partial class AssistantBrain(IAssistantTools tools, Sentinel? sent
         - recall, args {"query": "..."}: look something up in memory.
         - weather, args {"place": "city"}: look up the weather in a city, without opening anything.
         - latest_video, args {"channel": "name"}: look up a YouTube channel's newest video, without opening anything.
+        - run_command, args {"name": "a saved command's name", "input": "its input, or empty"}: run one of the saved commands listed below.
 
         Rules:
         - 1 to 8 steps, in order, and only the steps the goal needs.
@@ -576,10 +612,10 @@ public sealed partial class AssistantBrain(IAssistantTools tools, Sentinel? sent
     public const string PlanGbnf = """
         root   ::= "{" ws "\"title\":" ws string "," ws "\"steps\":" ws "[" ws ( step ( ws "," ws step ){0,7} )? ws "]" ws "}"
         step   ::= "{" ws "\"label\":" ws string "," ws "\"tool\":" ws tool "," ws "\"args\":" ws args ws "}"
-        tool   ::= "\"do\"" | "\"check_inbox\"" | "\"read_email\"" | "\"open_email\"" | "\"reply_email\"" | "\"remember\"" | "\"recall\"" | "\"weather\"" | "\"latest_video\""
+        tool   ::= "\"do\"" | "\"check_inbox\"" | "\"read_email\"" | "\"open_email\"" | "\"reply_email\"" | "\"remember\"" | "\"recall\"" | "\"weather\"" | "\"latest_video\"" | "\"run_command\""
         args   ::= "{" ws ( pair ( ws "," ws pair )* )? ws "}"
         pair   ::= key ws ":" ws string
-        key    ::= "\"instruction\"" | "\"number\"" | "\"text\"" | "\"query\"" | "\"private\"" | "\"place\"" | "\"channel\""
+        key    ::= "\"instruction\"" | "\"number\"" | "\"text\"" | "\"query\"" | "\"private\"" | "\"place\"" | "\"channel\"" | "\"name\"" | "\"input\""
         string ::= "\"" ( [^"\\\x7F\x00-\x1F] | "\\" ["\\/bfnrt] )* "\""
         ws     ::= [ \t\n]{0,4}
         """;
@@ -587,10 +623,10 @@ public sealed partial class AssistantBrain(IAssistantTools tools, Sentinel? sent
     /// <summary>The one reply shape the model may produce.</summary>
     public const string Gbnf = """
         root   ::= "{" ws "\"say\":" ws string "," ws "\"tool\":" ws tool "," ws "\"args\":" ws args ws "}"
-        tool   ::= "null" | "\"do\"" | "\"check_inbox\"" | "\"read_email\"" | "\"open_email\"" | "\"reply_email\"" | "\"remember\"" | "\"recall\"" | "\"forget\"" | "\"plan\"" | "\"weather\"" | "\"latest_video\"" | "\"look_up\""
+        tool   ::= "null" | "\"do\"" | "\"check_inbox\"" | "\"read_email\"" | "\"open_email\"" | "\"reply_email\"" | "\"remember\"" | "\"recall\"" | "\"forget\"" | "\"plan\"" | "\"weather\"" | "\"latest_video\"" | "\"look_up\"" | "\"find_app\"" | "\"make_command\"" | "\"run_command\""
         args   ::= "{" ws ( pair ( ws "," ws pair )* )? ws "}"
         pair   ::= key ws ":" ws string
-        key    ::= "\"instruction\"" | "\"number\"" | "\"text\"" | "\"query\"" | "\"private\"" | "\"place\"" | "\"channel\""
+        key    ::= "\"instruction\"" | "\"number\"" | "\"text\"" | "\"query\"" | "\"private\"" | "\"place\"" | "\"channel\"" | "\"name\"" | "\"input\"" | "\"app\"" | "\"description\"" | "\"keywords\"" | "\"kind\"" | "\"script\""
         string ::= "\"" ( [^"\\\x7F\x00-\x1F] | "\\" ["\\/bfnrt] )* "\""
         ws     ::= [ \t\n]{0,4}
         """;

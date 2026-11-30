@@ -69,8 +69,11 @@ public sealed class LocalLlm : IDisposable
             foreach (var (role, content) in messages) template.Add(role, content);
             var prompt = Encoding.UTF8.GetString(template.Apply());
             var tokens = _context.Tokenize(prompt, true, true).ToList();
-            if (tokens.Count + maxTokens > _context.ContextSize)
+            // A long reply allowance (a script Nova writes) shrinks to what's left, down to the usual 400.
+            var room = (int)_context.ContextSize - tokens.Count;
+            if (room < Math.Min(maxTokens, 400))
                 throw new InvalidOperationException("That's more text than the model can hold at once.");
+            maxTokens = Math.Min(maxTokens, room);
 
             // Keep what the cache already has in common with this prompt; process the rest.
             var keep = 0;

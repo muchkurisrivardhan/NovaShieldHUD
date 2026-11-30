@@ -355,6 +355,8 @@ public partial class SettingsWindow : Window
         VoiceDownload.Click += async (_, _) => await DownloadVoiceModelAsync();
         VoiceDelete.Click += (_, _) => DeleteVoiceModel();
         Closed += (_, _) => _voiceDownloadCts?.Cancel();
+        Beacon.Assistant.AssistantTools.CommandsChanged += TakeNovaCommands;
+        Closed += (_, _) => Beacon.Assistant.AssistantTools.CommandsChanged -= TakeNovaCommands;
         Closed += (_, _) => _localDownloadCts?.Cancel();
 
         UpdateStatus.Text = $"This is version {Updater.Current}.";
@@ -731,6 +733,21 @@ public partial class SettingsWindow : Window
         CustomEmptyState.Visibility = any ? Visibility.Collapsed : Visibility.Visible;
     }
 
+    /// <summary>
+    /// Nova saved a command while this window was open: bring it into the drafts, so Save here
+    /// doesn't write the older list back over it.
+    /// </summary>
+    private void TakeNovaCommands()
+    {
+        foreach (var saved in _settings.CustomCommands.Where(c => c.MadeByNova))
+        {
+            var at = _draftCommands.FindIndex(c => c.Id == saved.Id);
+            if (at < 0) _draftCommands.Add(saved.Clone());
+            else if (_draftCommands[at].Target != saved.Target) _draftCommands[at] = saved.Clone();
+        }
+        RefreshCustomList();
+    }
+
     private void AddCustomCommand()
     {
         var command = new CustomCommand
@@ -873,6 +890,9 @@ public partial class SettingsWindow : Window
                 "expanded, .ps1 files are run rather than opened, and {query} is replaced by what you type. " +
                 "Put several on separate lines to open a whole workspace at once — e.g. name it “start work” " +
                 "with code D:\\projects\\beacon, D:\\projects and https://mail.google.com on three lines."),
+            CustomCommandKind.PowerShell when _editing?.Command.MadeByNova == true => (
+                "PowerShell (written by Nova)",
+                "Runs with -NoProfile -NonInteractive. Nova wrote this one: its input arrives as $env:NOVA_INPUT, never pasted into the script, so use that rather than {query}."),
             CustomCommandKind.PowerShell => (
                 "PowerShell",
                 "Runs with -NoProfile -NonInteractive. Output is shown in the launcher. {query} is substituted literally, so treat typed input as untrusted and quote it yourself."),

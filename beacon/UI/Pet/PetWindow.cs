@@ -76,6 +76,10 @@ public sealed class PetWindow : Window
             parser.Parse);
         _brain = new AssistantBrain(_tools, _sentinel, MemoryStore.Shared);
         _tools.ShowVideo = ShowVideoCard;
+        // Nova's own commands: saved with the user's, reviewed once in full before they're kept.
+        _tools.Settings = settings;
+        _tools.Review = ReviewCommandAsync;
+        _sentinel.Commands = () => settings.CustomCommands;
         // Goal mode's checklist sits where Kai's explain panel goes; Stop cancels the running turn.
         _brain.Goals = new GoalUi(settings, Dispatcher, (action, why) => ApproveAsync(action, why),
             () => ExplainBoard.Place(_settings, WorkDip()),
@@ -519,7 +523,7 @@ public sealed class PetWindow : Window
     /// </summary>
     /// <param name="id">A specific brain (an agent-team expert); null for the one picked on the Brain page.</param>
     Func<IReadOnlyList<(string Role, string Content)>, CancellationToken, Task<string>>? Brain(
-        string? gbnf = AssistantBrain.Gbnf, int maxTokens = 400, bool quiet = false, string? id = null)
+        string? gbnf = AssistantBrain.Gbnf, int maxTokens = 1500, bool quiet = false, string? id = null)
     {
         void Say(string line) { if (!quiet) this.Say(line); }
         var effort = _settings.BrainEffort;
@@ -879,6 +883,25 @@ public sealed class PetWindow : Window
     /// in the bubble, answered by button or by saying yes or no. <paramref name="why"/> is the
     /// reason, said after the question ("It goes outside this PC.").
     /// </summary>
+    /// <summary>The whole script Nova wrote, on a card: kept only on Save. Five minutes to read it.</summary>
+    Task<bool> ReviewCommandAsync(CustomCommand command, string? risky, CancellationToken ct)
+    {
+        var replacing = command.Replaces is not null;
+        Say(replacing
+            ? $"I rewrote my command {command.Name}. Have a look before I replace the old one."
+            : $"I wrote a new command, {command.Name}. Have a look before I save it.");
+        var what = command.Kind == CustomCommandKind.WebSearch ? "Opens this search link" : "Runs this PowerShell";
+        var body = (replacing ? "This replaces the saved command of the same name (its old version is below the new one).\n" : "") +
+                   (command.Description.Length > 0 ? command.Description + "\n" : "") +
+                   (command.Input.Length > 0 ? $"Input: {command.Input}\n" : "") +
+                   (risky is not null ? $"{what}. It will ask before every run, because {risky}."
+                    : command.RequiresConfirmation ? $"{what}. It will ask before every run, as you set in Settings."
+                    : $"{what}. Once saved, Nova can use it without asking (you can edit or delete it in Settings, Custom commands).");
+        var code = replacing ? $"{command.Target}\n\n# ---- old version ----\n{command.Replaces}" : command.Target;
+        return WatcherCard.AskAsync(_settings, replacing ? "changed command" : "new command", command.Name, body,
+            replacing ? "Replace" : "Save", "Don't save", code: code, minutes: 5, ct: ct);
+    }
+
     Task<bool> ApproveAsync(string action, string? why = null)
     {
         // A newer question replaces an older one still waiting: the old one counts as a no.

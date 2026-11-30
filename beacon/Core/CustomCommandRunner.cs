@@ -13,6 +13,7 @@ public static class CustomCommandRunner
     /// continuation forever.
     /// </summary>
     private static readonly TimeSpan ScriptTimeout = TimeSpan.FromSeconds(30);
+    private static readonly TimeSpan NovaScriptTimeout = TimeSpan.FromSeconds(90);
 
     public static async Task<string> RunAsync(
         CustomCommand command,
@@ -23,7 +24,10 @@ public static class CustomCommandRunner
         Action<string> notify,
         CancellationToken ct = default)
     {
-        var target = Substitute(command.Target, query);
+        // Nova's scripts read their input from the environment; only a URL template is filled in (escaped).
+        var target = command.MadeByNova && command.Kind == CustomCommandKind.PowerShell
+            ? command.Target
+            : Substitute(command.Target, query);
         var arguments = Substitute(command.Arguments, query);
 
         try
@@ -41,7 +45,7 @@ public static class CustomCommandRunner
                     return await LaunchAsync(command, target, arguments).ConfigureAwait(false);
 
                 case CustomCommandKind.PowerShell:
-                    return await RunPowerShellAsync(command, target, ct).ConfigureAwait(false);
+                    return await RunPowerShellAsync(command, target, query, ct).ConfigureAwait(false);
 
                 default:
                     return $"Don't know how to run {command.Name}.";
@@ -117,8 +121,11 @@ public static class CustomCommandRunner
     }
 
     private static async Task<string> RunPowerShellAsync(
-        CustomCommand command, string script, CancellationToken ct)
+        CustomCommand command, string script, string query, CancellationToken ct)
     {
+        // Nova's scripts wait for what they started (a VPN connecting), so they get longer.
+        var limit = command.MadeByNova ? NovaScriptTimeout : ScriptTimeout;
+
         var psi = new ProcessStartInfo
         {
             FileName = "powershell.exe",
@@ -137,28 +144,44 @@ public static class CustomCommandRunner
         psi.ArgumentList.Add("Bypass");
         psi.ArgumentList.Add("-Command");
         psi.ArgumentList.Add(script);
+        if (command.MadeByNova) psi.Environment[CustomCommand.InputVariable] = query;
 
-        using var process = Process.Start(psi);
-        if (process is null) return "Could not start PowerShell.";
+        // Output is gathered as it comes and the wait is on the process itself, not on the pipes:
+        // an app the script starts (NordVPN, a browser) inherits them and can hold them open for
+        // hours after the script is done.
+        var output = new System.Text.StringBuilder();
+        var errors = new System.Text.StringBuilder();
+        var outDone = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var errDone = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var exited = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        using var process = new Process { StartInfo = psi, EnableRaisingEvents = true };
+        process.OutputDataReceived += (_, e) => { if (e.Data is null) outDone.TrySetResult(); else lock (output) output.AppendLine(e.Data); };
+        process.ErrorDataReceived += (_, e) => { if (e.Data is null) errDone.TrySetResult(); else lock (errors) errors.AppendLine(e.Data); };
+        process.Exited += (_, _) => exited.TrySetResult();
+        if (!process.Start()) return "Could not start PowerShell.";
+        process.BeginOutputReadLine();
+        process.BeginErrorReadLine();
 
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
-        timeout.CancelAfter(ScriptTimeout);
-
-        var stdoutTask = process.StandardOutput.ReadToEndAsync(timeout.Token);
-        var stderrTask = process.StandardError.ReadToEndAsync(timeout.Token);
+        timeout.CancelAfter(limit);
 
         try
         {
-            await process.WaitForExitAsync(timeout.Token).ConfigureAwait(false);
+            await exited.Task.WaitAsync(timeout.Token).ConfigureAwait(false);
         }
-        catch (OperationCanceledException) when (!ct.IsCancellationRequested)
+        catch (OperationCanceledException)
         {
+            // Stopped or out of time: the script goes too, never left running in the background.
             TryKill(process);
-            return $"{command.Name} timed out after {ScriptTimeout.TotalSeconds:N0}s.";
+            if (ct.IsCancellationRequested) throw;
+            return $"{command.Name} timed out after {limit.TotalSeconds:N0}s.";
         }
 
-        var stdout = (await stdoutTask.ConfigureAwait(false)).Trim();
-        var stderr = (await stderrTask.ConfigureAwait(false)).Trim();
+        // The last lines are usually a moment behind the exit; don't wait on a pipe an app still holds.
+        await Task.WhenAny(Task.WhenAll(outDone.Task, errDone.Task), Task.Delay(TimeSpan.FromSeconds(1))).ConfigureAwait(false);
+        string stdout, stderr;
+        lock (output) stdout = output.ToString().Trim();
+        lock (errors) stderr = errors.ToString().Trim();
 
         if (process.ExitCode != 0)
         {
