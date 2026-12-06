@@ -112,7 +112,7 @@ Never re-tag, overwrite assets, or reuse a version. Never "fix in place".
 2. **Ship the fix**: new, higher version (`vX.Y.Z+1`), run this whole checklist from 1.1. If a key is suspected compromised, rotate to the backup key (and embed a replacement) in that release.
 3. **Post a notice**: GitHub release notes / README / site with what was wrong, who is affected, and to update to the fixed version.
 
-**Bad-release card (quick version):** no downgrade (the updater refuses lower versions, and re-publishing an old one does nothing for copies that already updated). Fix = next higher version through the draft flow. Dev builds, Guardian reviews (PASS names the commit hash), Vardhan publishes. Users are told in the release notes. A dangerous (not just buggy) build: also tell users to reinstall manually from a verified source. A version that was ever published or signed is spent, even if the release was deleted.
+**Bad-release card (quick version):** no downgrade (the updater refuses lower versions, and re-publishing an old one does nothing for copies that already updated). Fix = next higher version through the draft flow. Dev builds, Guardian reviews (PASS names the commit hash), Vardhan publishes. Users are told in the release notes of the fix, plus a pinned notice on the latest release. A dangerous (not just buggy) build: also tell users to reinstall manually from a verified source. A version that was ever published or signed is spent, even if the release was deleted.
 
 ## 3. Bridge-release note (read before any release that changes the update check)
 
