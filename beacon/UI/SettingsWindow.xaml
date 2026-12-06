@@ -390,7 +390,7 @@
                            VerticalAlignment="Center"
                            RenderOptions.BitmapScalingMode="HighQuality" />
                     <StackPanel Margin="11,0,0,0" VerticalAlignment="Center">
-                        <TextBlock Text="Beacon" FontSize="17" FontWeight="SemiBold" />
+                        <TextBlock Text="Beacon" FontSize="17" FontWeight="Normal" />
                         <TextBlock Text="Settings" Foreground="{StaticResource TextTertiary}" FontSize="12" />
                     </StackPanel>
                 </StackPanel>
@@ -414,7 +414,7 @@
                                 </StackPanel>
                                 <!-- A group heading: BEACON, APPS, AI. Not selectable. -->
                                 <TextBlock x:Name="Heading" Text="{Binding Title}" Visibility="Collapsed"
-                                           FontSize="10.5" FontWeight="SemiBold"
+                                           FontSize="10.5" FontWeight="Normal"
                                            Foreground="{StaticResource TextTertiary}" Margin="0,10,0,0" />
                             </Grid>
                             <DataTemplate.Triggers>
@@ -629,7 +629,7 @@
                                                        VerticalAlignment="Center"
                                                        FontFamily="{StaticResource UiFont}"
                                                        FontSize="14"
-                                                       FontWeight="SemiBold"
+                                                       FontWeight="Normal"
                                                        Foreground="{StaticResource TextPrimary}"
                                                        TextTrimming="CharacterEllipsis" />
                                         </DockPanel>
@@ -653,7 +653,7 @@
                                         <TextBlock Text="HOW TO USE"
                                                    FontFamily="{StaticResource UiFont}"
                                                    FontSize="9.5"
-                                                   FontWeight="SemiBold"
+                                                   FontWeight="Normal"
                                                    Foreground="{StaticResource TextTertiary}" />
                                         <TextBlock Text="{Binding HowToUse}"
                                                    Margin="0,4,0,0"
@@ -666,7 +666,7 @@
                                                    Margin="0,11,0,0"
                                                    FontFamily="{StaticResource UiFont}"
                                                    FontSize="9.5"
-                                                   FontWeight="SemiBold"
+                                                   FontWeight="Normal"
                                                    Foreground="{StaticResource TextTertiary}" />
                                         <DockPanel Margin="0,5,0,0" LastChildFill="False">
                                             <Border DockPanel.Dock="Left"
@@ -1249,8 +1249,8 @@
                             <DockPanel>
                                 <pet:NovaPet3D x:Name="BrainAvatar" Width="84" Height="84" DockPanel.Dock="Left" Margin="0,0,16,0" />
                                 <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="ANSWERING NOW" FontSize="10.5" FontWeight="SemiBold" Foreground="{StaticResource TextTertiary}" />
-                                    <TextBlock x:Name="BrainCurrent" FontSize="17" FontWeight="SemiBold" Margin="0,2,0,2" />
+                                    <TextBlock Text="ANSWERING NOW" FontSize="10.5" FontWeight="Normal" Foreground="{StaticResource TextTertiary}" />
+                                    <TextBlock x:Name="BrainCurrent" FontSize="17" FontWeight="Normal" Margin="0,2,0,2" />
                                     <TextBlock x:Name="BrainNote" Foreground="{StaticResource TextSecondary}" FontSize="12.5" TextWrapping="Wrap" />
                                 </StackPanel>
                             </DockPanel>
@@ -1592,12 +1592,12 @@
                                        Text="“What's this?”, “where do I click to…?”, “explain this chart”: Kai takes a screenshot of the screen your pointer is on, sends it to your brain (Claude, OpenRouter, Claude Code or ChatGPT; not the model on this PC, which can't see), then points at the answer on your real screen. Only when you ask; the screenshot isn't saved." />
                             <TextBlock Text="With Nova on screen" Style="{StaticResource GroupHeader}" Margin="0,16,0,6" />
                             <TextBlock TextWrapping="Wrap" Foreground="{StaticResource TextSecondary}" FontSize="12.5" LineHeight="19">
-                                <Run FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" Text="Ctrl+M" /> or click Kai: listen hands-free (again). A tap of the talk key: type to Kai.<LineBreak />
-                                <Run FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" Text="Right-click" />, <Run FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" Text="Ctrl+Alt+N" />, or say “bye”: it leaves.<LineBreak />
+                                <Run FontWeight="Normal" Foreground="{StaticResource TextPrimary}" Text="Ctrl+M" /> or click Kai: listen hands-free (again). A tap of the talk key: type to Kai.<LineBreak />
+                                <Run FontWeight="Normal" Foreground="{StaticResource TextPrimary}" Text="Right-click" />, <Run FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" Text="Ctrl+Alt+N" />, or say “bye”: it leaves.<LineBreak />
                                 Change the keys on the Shortcuts page: “Call Nova” and “Send Nova Away”.<LineBreak /><LineBreak />
-                                <Run FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" Text="Rewrite selected text" />: select it, then say “fix it”, “rewrite it” (the prompt ring opens), “rewrite it as a research prompt”, “make it shorter” or “translate it to Spanish”. Ctrl+Z undoes it.<LineBreak />
-                                <Run FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" Text="Ask about your screen" />: “what's this?”, “where do I click to turn on backups?”, “what does this error mean?”. Kai circles the right things on your screen and walks over to each; you can keep clicking while it shows you.<LineBreak />
-                                <Run FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" Text="Learn by drawing" />: say “explain…”, “draw a mind map of…”, “timeline of…”, “cutaway of…”, “3D illustration of…”, “compare X and Y”. Kai draws it in a panel in the corner of your screen (the Drawing page sets where, how big and how it looks) and talks it through. Click for the next step, “tell me more about…” to go deeper, “got it” or Esc to close.
+                                <Run FontWeight="Normal" Foreground="{StaticResource TextPrimary}" Text="Rewrite selected text" />: select it, then say “fix it”, “rewrite it” (the prompt ring opens), “rewrite it as a research prompt”, “make it shorter” or “translate it to Spanish”. Ctrl+Z undoes it.<LineBreak />
+                                <Run FontWeight="Normal" Foreground="{StaticResource TextPrimary}" Text="Ask about your screen" />: “what's this?”, “where do I click to turn on backups?”, “what does this error mean?”. Kai circles the right things on your screen and walks over to each; you can keep clicking while it shows you.<LineBreak />
+                                <Run FontWeight="Normal" Foreground="{StaticResource TextPrimary}" Text="Learn by drawing" />: say “explain…”, “draw a mind map of…”, “timeline of…”, “cutaway of…”, “3D illustration of…”, “compare X and Y”. Kai draws it in a panel in the corner of your screen (the Drawing page sets where, how big and how it looks) and talks it through. Click for the next step, “tell me more about…” to go deeper, “got it” or Esc to close.
                             </TextBlock>
                         </StackPanel>
                     </Border>
@@ -1730,7 +1730,7 @@
 
                     <Border Style="{StaticResource Card}" Opacity="0.55">
                         <DockPanel>
-                            <TextBlock Text="COMING SOON" DockPanel.Dock="Right" FontSize="10.5" FontWeight="SemiBold" Foreground="{StaticResource TextTertiary}" VerticalAlignment="Top" />
+                            <TextBlock Text="COMING SOON" DockPanel.Dock="Right" FontSize="10.5" FontWeight="Normal" Foreground="{StaticResource TextTertiary}" VerticalAlignment="Top" />
                             <StackPanel>
                                 <TextBlock Text="Calendar" Style="{StaticResource GroupHeader}" />
                                 <TextBlock Foreground="{StaticResource TextSecondary}" FontSize="12.5" TextWrapping="Wrap" Text="“What's on tomorrow?” Your events, read-only." />
@@ -1739,7 +1739,7 @@
                     </Border>
                     <Border Style="{StaticResource Card}" Opacity="0.55">
                         <DockPanel>
-                            <TextBlock Text="COMING SOON" DockPanel.Dock="Right" FontSize="10.5" FontWeight="SemiBold" Foreground="{StaticResource TextTertiary}" VerticalAlignment="Top" />
+                            <TextBlock Text="COMING SOON" DockPanel.Dock="Right" FontSize="10.5" FontWeight="Normal" Foreground="{StaticResource TextTertiary}" VerticalAlignment="Top" />
                             <StackPanel>
                                 <TextBlock Text="Notes and tasks" Style="{StaticResource GroupHeader}" />
                                 <TextBlock Foreground="{StaticResource TextSecondary}" FontSize="12.5" TextWrapping="Wrap" Text="“Add milk to my list.” Your notes and to-dos." />
@@ -1748,7 +1748,7 @@
                     </Border>
                     <Border Style="{StaticResource Card}" Opacity="0.55">
                         <DockPanel>
-                            <TextBlock Text="COMING SOON" DockPanel.Dock="Right" FontSize="10.5" FontWeight="SemiBold" Foreground="{StaticResource TextTertiary}" VerticalAlignment="Top" />
+                            <TextBlock Text="COMING SOON" DockPanel.Dock="Right" FontSize="10.5" FontWeight="Normal" Foreground="{StaticResource TextTertiary}" VerticalAlignment="Top" />
                             <StackPanel>
                                 <TextBlock Text="More add-ons" Style="{StaticResource GroupHeader}" />
                                 <TextBlock Foreground="{StaticResource TextSecondary}" FontSize="12.5" TextWrapping="Wrap" Text="Room for future integrations, each with its own on/off switch here." />
@@ -1768,7 +1768,7 @@
                             <TextBlock Text="How it works" Style="{StaticResource GroupHeader}" />
                             <TextBlock TextWrapping="Wrap" Foreground="{StaticResource TextSecondary}" FontSize="12.5" LineHeight="19">
                                 1. Select the text in any app: a chat box, a document, an email.<LineBreak />
-                                2. Press <Run FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" Text="Ctrl+Alt+P" /> (change it on the Shortcuts page: “Shape Prompt”).<LineBreak />
+                                2. Press <Run FontWeight="Normal" Foreground="{StaticResource TextPrimary}" Text="Ctrl+Alt+P" /> (change it on the Shortcuts page: “Shape Prompt”).<LineBreak />
                                 3. Pick a slice, or press its number: Build, Fix, Workflow, Research, Write, Explain, Plan, or Clean up.<LineBreak />
                                 4. The rewritten prompt replaces your selection. Ctrl+Z puts your words back.
                             </TextBlock>

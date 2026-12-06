@@ -254,7 +254,7 @@ public partial class SettingsWindow
     private Button AddChip(Panel panel, BrainChoice choice, string title, string sub, bool top = false)
     {
         var content = new StackPanel();
-        content.Children.Add(new TextBlock { Text = title, FontSize = 13, FontWeight = FontWeights.SemiBold });
+        content.Children.Add(new TextBlock { Text = title, FontSize = 13, FontWeight = FontWeights.Normal });
         content.Children.Add(new TextBlock { Text = sub, FontSize = 11, Opacity = 0.75 });
         var chip = new Button { Style = (Style)FindResource(top ? "AiChipTop" : "AiChip"), Content = content };
         chip.Click += (_, _) => SelectBrain(choice);

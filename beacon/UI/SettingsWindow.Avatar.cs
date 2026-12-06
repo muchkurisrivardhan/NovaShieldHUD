@@ -102,7 +102,7 @@ public partial class SettingsWindow
         if (sub is not null)
         {
             var stack = new StackPanel();
-            stack.Children.Add(new TextBlock { Text = title, FontSize = 13, FontWeight = FontWeights.SemiBold });
+            stack.Children.Add(new TextBlock { Text = title, FontSize = 13, FontWeight = FontWeights.Normal });
             stack.Children.Add(new TextBlock { Text = sub, FontSize = 11, Opacity = 0.75 });
             content = stack;
         }
