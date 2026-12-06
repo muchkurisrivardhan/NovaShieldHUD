@@ -8,30 +8,33 @@
         Width="980" Height="720"
         MinWidth="780" MinHeight="520"
         WindowStartupLocation="CenterScreen"
-        Background="#FF17171A"
+        Background="#FF000000"
         UseLayoutRounding="True"
         TextOptions.TextFormattingMode="Ideal">
 
     <Window.Resources>
-        <SolidColorBrush x:Key="TextPrimary"   Color="#F2FFFFFF" />
-        <SolidColorBrush x:Key="TextSecondary" Color="#99FFFFFF" />
-        <SolidColorBrush x:Key="TextTertiary"  Color="#5CFFFFFF" />
-        <SolidColorBrush x:Key="FieldBg"       Color="#12FFFFFF" />
-        <SolidColorBrush x:Key="FieldBorder"   Color="#26FFFFFF" />
-        <SolidColorBrush x:Key="CardBg"        Color="#0DFFFFFF" />
-        <SolidColorBrush x:Key="Divider"       Color="#1AFFFFFF" />
-        <SolidColorBrush x:Key="Accent"        Color="#FF5B8DEF" />
-        <SolidColorBrush x:Key="SidebarBg"     Color="#FF121214" />
+        <SolidColorBrush x:Key="TextPrimary"   Color="#FFFFFFFF" />
+        <SolidColorBrush x:Key="TextSecondary" Color="#FFBABABA" />
+        <SolidColorBrush x:Key="TextTertiary"  Color="#FF9D9D9D" />
+        <SolidColorBrush x:Key="FieldBg"       Color="#FF000000" />
+        <SolidColorBrush x:Key="FieldBorder"   Color="#FF9D9D9D" />
+        <SolidColorBrush x:Key="CardBg"        Color="#FF0A0A0A" />
+        <SolidColorBrush x:Key="Divider"       Color="#809D9D9D" />
+        <SolidColorBrush x:Key="Accent"        Color="#FFEBFB10" />
+        <SolidColorBrush x:Key="PlasmaBlue"    Color="#FF1019EC" />
+        <SolidColorBrush x:Key="SidebarBg"     Color="#FF000000" />
         <SolidColorBrush x:Key="Danger"        Color="#FFFF8A7A" />
         <SolidColorBrush x:Key="Success"       Color="#FF3FB97A" />
         <SolidColorBrush x:Key="SuccessSoft"   Color="#FF2A7F57" />
 
-        <FontFamily x:Key="UiFont">Segoe UI Variable Text, Segoe UI</FontFamily>
+        <!-- Aaru uses abcOracle at weight 330; Inter then the Segoe light cut stand in until that font is bundled. -->
+        <FontFamily x:Key="UiFont">Inter, Segoe UI Variable Text Light, Segoe UI Light, Segoe UI</FontFamily>
         <FontFamily x:Key="GlyphFont">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
 
         <!-- ============================ text ============================ -->
         <Style TargetType="TextBlock">
             <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
+            <Setter Property="FontWeight" Value="Light" />
             <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
             <Setter Property="FontSize" Value="13" />
             <Setter Property="TextWrapping" Value="Wrap" />
@@ -41,7 +44,7 @@
             <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
             <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
             <Setter Property="FontSize" Value="22" />
-            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontWeight" Value="Light" />
             <Setter Property="Margin" Value="0,0,0,4" />
         </Style>
 
@@ -56,7 +59,7 @@
             <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
             <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
             <Setter Property="FontSize" Value="13" />
-            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontWeight" Value="Light" />
             <Setter Property="Margin" Value="0,0,0,10" />
         </Style>
 
@@ -90,7 +93,7 @@
                         <Border Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="6">
+                                CornerRadius="0">
                             <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" />
                         </Border>
                         <ControlTemplate.Triggers>
@@ -169,7 +172,7 @@
                                                 Background="{StaticResource FieldBg}"
                                                 BorderBrush="{StaticResource FieldBorder}"
                                                 BorderThickness="1"
-                                                CornerRadius="6">
+                                                CornerRadius="0">
                                             <Path x:Name="Arrow"
                                                   HorizontalAlignment="Right"
                                                   VerticalAlignment="Center"
@@ -207,17 +210,14 @@
                                    PopupAnimation="Fade"
                                    IsOpen="{Binding IsDropDownOpen,
                                             RelativeSource={RelativeSource TemplatedParent}}">
-                                <Border Background="#FF202024"
+                                <Border Background="#FF0A0A0A"
                                         BorderBrush="{StaticResource FieldBorder}"
                                         BorderThickness="1"
-                                        CornerRadius="6"
+                                        CornerRadius="0"
                                         Margin="0,4,0,0"
                                         MinWidth="{Binding ActualWidth,
                                                    RelativeSource={RelativeSource TemplatedParent}}"
                                         MaxHeight="{TemplateBinding MaxDropDownHeight}">
-                                    <Border.Effect>
-                                        <DropShadowEffect BlurRadius="16" ShadowDepth="3" Opacity="0.5" />
-                                    </Border.Effect>
                                     <ScrollViewer VerticalScrollBarVisibility="Hidden">
                                         <ItemsPresenter />
                                     </ScrollViewer>
@@ -250,7 +250,7 @@
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="6"
+                                CornerRadius="0"
                                 Padding="{TemplateBinding Padding}">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Border>
@@ -284,7 +284,7 @@
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
                         <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="0" Padding="{TemplateBinding Padding}">
                             <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" />
                         </Border>
                         <ControlTemplate.Triggers>
@@ -311,7 +311,7 @@
         <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
             <Setter Property="Background" Value="{StaticResource Accent}" />
             <Setter Property="BorderBrush" Value="{StaticResource Accent}" />
-            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Foreground" Value="#FF000000" />
         </Style>
 
         <!-- An implicit Button style does NOT reach a subclass of Button, so HotkeyBox
@@ -327,7 +327,7 @@
             <Setter Property="Background" Value="{StaticResource CardBg}" />
             <Setter Property="BorderBrush" Value="{StaticResource Divider}" />
             <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="CornerRadius" Value="6" />
             <Setter Property="Padding" Value="18" />
             <Setter Property="Margin" Value="0,0,0,16" />
         </Style>
@@ -343,7 +343,7 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="ListBoxItem">
-                        <Border x:Name="Bd" Background="Transparent" CornerRadius="7" Padding="11,9">
+                        <Border x:Name="Bd" Background="Transparent" CornerRadius="0" Padding="11,9">
                             <ContentPresenter />
                         </Border>
                         <ControlTemplate.Triggers>
@@ -353,7 +353,7 @@
                                 <Setter TargetName="Bd" Property="Padding" Value="11,6,11,2" />
                             </DataTrigger>
                             <Trigger Property="IsSelected" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#24FFFFFF" />
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource PlasmaBlue}" />
                                 <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
                             </Trigger>
                             <MultiTrigger>
