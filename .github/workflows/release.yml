@@ -1,5 +1,5 @@
-# Push a tag like v0.6.0 and this builds both installers, runs the self-tests and publishes a
-# GitHub release. Beacon's Settings > General > "Check for updates" then offers it to everyone.
+# Push a tag like v0.6.0 and this builds both installers, runs the self-tests and creates a
+# DRAFT GitHub release. The owner installs it, checks it, and publishes the draft himself. Beacon's Settings > General > "Check for updates" then offers it to everyone.
 name: release
 
 on:
@@ -43,5 +43,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create '${{ github.ref_name }}' --title "NovaShield HUD ${{ github.ref_name }}" --generate-notes `
+          gh release create '${{ github.ref_name }}' --draft --title "NovaShield HUD ${{ github.ref_name }}" --generate-notes `
             installer/out/NovaShieldHUD-Setup-x64.exe installer/out/NovaShieldHUD-Setup-arm64.exe installer/out/SHA256SUMS.txt
