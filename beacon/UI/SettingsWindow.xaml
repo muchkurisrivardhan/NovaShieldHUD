@@ -113,6 +113,28 @@
             </Setter>
         </Style>
 
+        <!-- Pill search: same look as TextBox, fully rounded. Used by the Command library filter. -->
+        <Style x:Key="PillSearch" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+            <Setter Property="Padding" Value="16,7" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="999">
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource Accent}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
         <Style TargetType="PasswordBox">
             <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
             <Setter Property="FontSize" Value="13" />
@@ -336,7 +358,7 @@
             <Setter Property="Background" Value="{StaticResource CardBg}" />
             <Setter Property="BorderBrush" Value="{StaticResource Divider}" />
             <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="CornerRadius" Value="12" />
             <Setter Property="Padding" Value="18" />
             <Setter Property="Margin" Value="0,0,0,16" />
         </Style>
@@ -352,9 +374,14 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="ListBoxItem">
-                        <Border x:Name="Bd" Background="Transparent" CornerRadius="10" BorderBrush="Transparent" BorderThickness="2,0,0,0" Padding="11,9">
-                            <ContentPresenter />
-                        </Border>
+                        <Grid>
+                            <Border x:Name="Bd" Background="Transparent" CornerRadius="10" Padding="13,9,11,9">
+                                <ContentPresenter />
+                            </Border>
+                            <!-- thin left bar on the selected page -->
+                            <Border x:Name="Bar" Width="2" HorizontalAlignment="Left" VerticalAlignment="Stretch"
+                                    Margin="0,8" CornerRadius="1" Background="{StaticResource Accent}" Visibility="Collapsed" />
+                        </Grid>
                         <ControlTemplate.Triggers>
                             <DataTrigger Binding="{Binding IsHeader}" Value="True">
                                 <Setter Property="IsHitTestVisible" Value="False" />
@@ -363,8 +390,8 @@
                             </DataTrigger>
                             <Trigger Property="IsSelected" Value="True">
                                 <Setter TargetName="Bd" Property="Background" Value="{StaticResource AccentSoft}" />
-                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource Accent}" />
-                                <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
+                                <Setter TargetName="Bar" Property="Visibility" Value="Visible" />
+                                <Setter Property="Foreground" Value="#FFFFFFFF" />
                             </Trigger>
                             <MultiTrigger>
                                 <MultiTrigger.Conditions>
@@ -523,11 +550,11 @@
                                Text="Everything Beacon can do - what each command is for, how to call it, and its shortcut." />
 
                     <Grid Margin="0,0,0,12">
-                        <TextBox x:Name="LibraryFilter" />
+                        <TextBox x:Name="LibraryFilter" Style="{StaticResource PillSearch}" />
                         <TextBlock x:Name="LibraryFilterHint"
                                    Text="Search commands, keywords or shortcuts&#8230;"
                                    IsHitTestVisible="False"
-                                   Margin="11,0,0,0"
+                                   Margin="17,0,0,0"
                                    VerticalAlignment="Center"
                                    Foreground="{StaticResource TextTertiary}"
                                    FontSize="13" />
