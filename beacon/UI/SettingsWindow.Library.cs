@@ -420,9 +420,6 @@ public partial class SettingsWindow
         return Uri.TryCreate(cleaned, UriKind.Absolute, out var uri) ? uri.Host : urlTemplate;
     }
 
-    private void ShowPage(UIElement panel) =>
-        Nav.SelectedItem = _pages.FirstOrDefault(p => ReferenceEquals(p.Panel, panel));
-
     private void OpenShortcutFor(string title)
     {
         ShowPage(PageShortcuts);

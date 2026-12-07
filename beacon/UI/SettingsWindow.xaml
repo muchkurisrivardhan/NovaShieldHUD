@@ -3,83 +3,177 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:ui="clr-namespace:Beacon.UI"
         xmlns:pet="clr-namespace:Beacon.UI.Pet"
+        xmlns:sys="clr-namespace:System;assembly=System.Runtime"
         Title="Beacon Settings"
         Icon="pack://application:,,,/Assets/Beacon.ico"
-        Width="980" Height="720"
-        MinWidth="780" MinHeight="520"
+        Width="1120" Height="760"
+        MinWidth="820" MinHeight="580"
         WindowStartupLocation="CenterScreen"
-        Background="{StaticResource WindowBg}"
+        Background="#FF17171A"
         UseLayoutRounding="True"
         TextOptions.TextFormattingMode="Ideal">
 
     <Window.Resources>
-        <SolidColorBrush x:Key="TextPrimary"   Color="#FFECEEF4" />
-        <SolidColorBrush x:Key="TextSecondary" Color="#FFA4A9B8" />
-        <SolidColorBrush x:Key="TextTertiary"  Color="#FF8F95A6" />
-        <SolidColorBrush x:Key="FieldBg"       Color="#0FFFFFFF" />
-        <SolidColorBrush x:Key="FieldBorder"   Color="#17FFFFFF" />
-        <LinearGradientBrush x:Key="CardBg" StartPoint="0,0" EndPoint="0,1">
-            <GradientStop Color="#0FFFFFFF" Offset="0" />
-            <GradientStop Color="#08FFFFFF" Offset="1" />
-        </LinearGradientBrush>
-        <LinearGradientBrush x:Key="WindowBg" StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Color="#FF151824" Offset="0" />
-            <GradientStop Color="#FF0E1016" Offset="1" />
-        </LinearGradientBrush>
-        <SolidColorBrush x:Key="MenuBg" Color="#FF1B1E2B" />
-        <SolidColorBrush x:Key="Divider"       Color="#17FFFFFF" />
-        <SolidColorBrush x:Key="Accent"        Color="#FF7C83D6" />
-        <SolidColorBrush x:Key="AccentSoft"    Color="#297C83D6" />
-        <SolidColorBrush x:Key="OnAccent"      Color="#FF0E1016" />
-        <SolidColorBrush x:Key="SidebarBg"     Color="#2E000000" />
+        <SolidColorBrush x:Key="TextPrimary"   Color="#F2FFFFFF" />
+        <SolidColorBrush x:Key="TextSecondary" Color="#99FFFFFF" />
+        <SolidColorBrush x:Key="TextTertiary"  Color="#5CFFFFFF" />
+        <SolidColorBrush x:Key="FieldBg"       Color="#12FFFFFF" />
+        <SolidColorBrush x:Key="FieldBorder"   Color="#26FFFFFF" />
+        <SolidColorBrush x:Key="CardBg"        Color="#0DFFFFFF" />
+        <SolidColorBrush x:Key="Divider"       Color="#1AFFFFFF" />
+        <SolidColorBrush x:Key="Accent"        Color="#FF5B8DEF" />
+        <SolidColorBrush x:Key="SidebarBg"     Color="#FF121214" />
         <SolidColorBrush x:Key="Danger"        Color="#FFFF8A7A" />
-        <SolidColorBrush x:Key="Success"       Color="#FF6FBF9A" />
-        <SolidColorBrush x:Key="SuccessSoft"   Color="#266FBF9A" />
+        <SolidColorBrush x:Key="Success"       Color="#FF3FB97A" />
+        <SolidColorBrush x:Key="SuccessSoft"   Color="#FF2A7F57" />
+        <!-- Text on an accent fill: black or white, whichever reads (set with the style). -->
+        <SolidColorBrush x:Key="OnAccent"      Color="#FFFFFFFF" />
 
         <FontFamily x:Key="UiFont">Segoe UI Variable Text, Segoe UI</FontFamily>
         <FontFamily x:Key="GlyphFont">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+        <FontFamily x:Key="MonoFont">Cascadia Mono, Consolas</FontFamily>
+        <!-- These follow the launcher style (SettingsWindow.Deck.cs ApplyLook). -->
+        <FontFamily x:Key="HeadFont">Bahnschrift SemiCondensed, Bahnschrift, Segoe UI</FontFamily>
+        <CornerRadius x:Key="CardRadius">4</CornerRadius>
+        <sys:Double x:Key="HudCut">8</sys:Double>
+        <CornerRadius x:Key="FieldRadius">2</CornerRadius>
+        <sys:Double x:Key="SwitchCut">4</sys:Double>
+        <!-- Settings cards: a cut-corner plate on the framed looks, a rounded border on Classic
+             and Mono. Whichever isn't in use is transparent (see HudChrome). -->
+        <sys:Double x:Key="CardCut">14</sys:Double>
+        <SolidColorBrush x:Key="CardFillCut"     Color="#0DFFFFFF" />
+        <SolidColorBrush x:Key="CardStrokeCut"   Color="#1AFFFFFF" />
+        <SolidColorBrush x:Key="CardFillRound"   Color="Transparent" />
+        <SolidColorBrush x:Key="CardStrokeRound" Color="Transparent" />
+
+        <!-- An on/off switch for the deck's quick toggles: a cut track with a sliding block. -->
+        <Style x:Key="HudSwitch" TargetType="CheckBox">
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+            <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Margin" Value="0,3" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <DockPanel Background="Transparent" LastChildFill="True">
+                            <Grid DockPanel.Dock="Right" Width="38" Height="18" Margin="10,0,0,0" VerticalAlignment="Center">
+                                <ui:ChamferPlate x:Name="Track" Fill="{DynamicResource FieldBg}" Stroke="{DynamicResource FieldBorder}"
+                                                 CutTopLeft="{DynamicResource SwitchCut}" CutBottomRight="{DynamicResource SwitchCut}" />
+                                <Border x:Name="Knob" Width="14" Height="10" Margin="4,0" HorizontalAlignment="Left"
+                                        Background="{DynamicResource TextTertiary}" />
+                            </Grid>
+                            <TextBlock x:Name="Label" Text="{TemplateBinding Content}" VerticalAlignment="Center"
+                                       Foreground="{TemplateBinding Foreground}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                        </DockPanel>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right" />
+                                <Setter TargetName="Knob" Property="Background" Value="{DynamicResource OnAccent}" />
+                                <Setter TargetName="Track" Property="Fill" Value="{DynamicResource Accent}" />
+                                <Setter TargetName="Track" Property="Stroke" Value="{DynamicResource Accent}" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Label" Property="Foreground" Value="{DynamicResource Accent}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- A cut-corner button in the launcher's style: back, previous / next, the deck arrows. -->
+        <Style x:Key="HudButton" TargetType="Button">
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+            <Setter Property="FontFamily" Value="{DynamicResource HeadFont}" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Padding" Value="14,7" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid Background="Transparent">
+                            <ui:ChamferPlate x:Name="Plate" Fill="{DynamicResource FieldBg}" Stroke="{DynamicResource FieldBorder}"
+                                             CutTopLeft="{DynamicResource HudCut}" CutBottomRight="{DynamicResource HudCut}" />
+                            <ContentPresenter Margin="{TemplateBinding Padding}"
+                                              HorizontalAlignment="Center" VerticalAlignment="Center"
+                                              TextElement.Foreground="{TemplateBinding Foreground}" />
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Plate" Property="Stroke" Value="{DynamicResource Accent}" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Plate" Property="Stroke" Value="{DynamicResource Accent}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Plate" Property="Fill" Value="{DynamicResource Divider}" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.35" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- A group chip above the deck (ALL, BEACON, APPS, AI); Tag "on" lights it. -->
+        <Style x:Key="ChipButton" TargetType="Button" BasedOn="{StaticResource HudButton}">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Padding" Value="16,5" />
+            <Setter Property="Margin" Value="4,0" />
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondary}" />
+            <Style.Triggers>
+                <Trigger Property="Tag" Value="on">
+                    <Setter Property="Foreground" Value="{DynamicResource Accent}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
 
         <!-- ============================ text ============================ -->
         <Style TargetType="TextBlock">
             <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
-            <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
             <Setter Property="FontSize" Value="13" />
             <Setter Property="TextWrapping" Value="Wrap" />
         </Style>
 
         <Style x:Key="PageTitle" TargetType="TextBlock">
-            <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
-            <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
-            <Setter Property="FontSize" Value="22" />
-            <Setter Property="FontWeight" Value="Medium" />
-            <Setter Property="Margin" Value="0,0,0,4" />
+            <Setter Property="FontFamily" Value="{DynamicResource HeadFont}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+            <Setter Property="FontSize" Value="30" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,0,0,2" />
         </Style>
 
         <Style x:Key="PageSubtitle" TargetType="TextBlock">
             <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
-            <Setter Property="Foreground" Value="{StaticResource TextSecondary}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondary}" />
             <Setter Property="FontSize" Value="12.5" />
             <Setter Property="Margin" Value="0,0,0,20" />
         </Style>
 
         <Style x:Key="GroupHeader" TargetType="TextBlock">
-            <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
-            <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
-            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontFamily" Value="{DynamicResource HeadFont}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+            <Setter Property="FontSize" Value="15" />
             <Setter Property="FontWeight" Value="SemiBold" />
             <Setter Property="Margin" Value="0,0,0,10" />
         </Style>
 
         <Style x:Key="Label" TargetType="TextBlock">
             <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
-            <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
             <Setter Property="FontSize" Value="12.5" />
             <Setter Property="Margin" Value="0,0,0,5" />
         </Style>
 
         <Style x:Key="Caption" TargetType="TextBlock">
             <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
-            <Setter Property="Foreground" Value="{StaticResource TextTertiary}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextTertiary}" />
             <Setter Property="FontSize" Value="11.5" />
             <Setter Property="Margin" Value="0,5,0,0" />
         </Style>
@@ -88,46 +182,24 @@
         <Style TargetType="TextBox">
             <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
             <Setter Property="FontSize" Value="13" />
-            <Setter Property="Background" Value="{StaticResource FieldBg}" />
-            <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
-            <Setter Property="BorderBrush" Value="{StaticResource FieldBorder}" />
+            <Setter Property="Background" Value="{DynamicResource FieldBg}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource FieldBorder}" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="Padding" Value="9,7" />
-            <Setter Property="CaretBrush" Value="{StaticResource Accent}" />
+            <Setter Property="CaretBrush" Value="{DynamicResource Accent}" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="TextBox">
                         <Border Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="9">
+                                CornerRadius="{DynamicResource FieldRadius}">
                             <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" />
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsFocused" Value="True">
-                                <Setter Property="BorderBrush" Value="{StaticResource Accent}" />
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
-        <!-- Pill search: same look as TextBox, fully rounded. Used by the Command library filter. -->
-        <Style x:Key="PillSearch" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
-            <Setter Property="Padding" Value="16,7" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="TextBox">
-                        <Border x:Name="Bd" Background="{TemplateBinding Background}"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="999">
-                            <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" />
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsFocused" Value="True">
-                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource Accent}" />
+                                <Setter Property="BorderBrush" Value="{DynamicResource Accent}" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -138,18 +210,18 @@
         <Style TargetType="PasswordBox">
             <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
             <Setter Property="FontSize" Value="13" />
-            <Setter Property="Background" Value="{StaticResource FieldBg}" />
-            <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
-            <Setter Property="BorderBrush" Value="{StaticResource FieldBorder}" />
+            <Setter Property="Background" Value="{DynamicResource FieldBg}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource FieldBorder}" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="Padding" Value="9,7" />
-            <Setter Property="CaretBrush" Value="{StaticResource Accent}" />
+            <Setter Property="CaretBrush" Value="{DynamicResource Accent}" />
         </Style>
 
         <Style TargetType="CheckBox">
             <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
             <Setter Property="FontSize" Value="12.5" />
-            <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
             <Setter Property="Margin" Value="0,0,0,10" />
             <Setter Property="VerticalContentAlignment" Value="Center" />
         </Style>
@@ -159,7 +231,7 @@
         <Style TargetType="ComboBoxItem">
             <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
             <Setter Property="FontSize" Value="13" />
-            <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
             <Setter Property="Padding" Value="10,7" />
             <Setter Property="Template">
                 <Setter.Value>
@@ -183,9 +255,9 @@
         <Style TargetType="ComboBox">
             <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
             <Setter Property="FontSize" Value="13" />
-            <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
-            <Setter Property="Background" Value="{StaticResource FieldBg}" />
-            <Setter Property="BorderBrush" Value="{StaticResource FieldBorder}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+            <Setter Property="Background" Value="{DynamicResource FieldBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource FieldBorder}" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="ComboBox">
@@ -198,10 +270,10 @@
                                 <ToggleButton.Template>
                                     <ControlTemplate TargetType="ToggleButton">
                                         <Border x:Name="Bd"
-                                                Background="{StaticResource FieldBg}"
-                                                BorderBrush="{StaticResource FieldBorder}"
+                                                Background="{DynamicResource FieldBg}"
+                                                BorderBrush="{DynamicResource FieldBorder}"
                                                 BorderThickness="1"
-                                                CornerRadius="9">
+                                                CornerRadius="{DynamicResource FieldRadius}">
                                             <Path x:Name="Arrow"
                                                   HorizontalAlignment="Right"
                                                   VerticalAlignment="Center"
@@ -239,14 +311,17 @@
                                    PopupAnimation="Fade"
                                    IsOpen="{Binding IsDropDownOpen,
                                             RelativeSource={RelativeSource TemplatedParent}}">
-                                <Border Background="{StaticResource MenuBg}"
-                                        BorderBrush="{StaticResource FieldBorder}"
+                                <Border Background="#FF202024"
+                                        BorderBrush="{DynamicResource FieldBorder}"
                                         BorderThickness="1"
-                                        CornerRadius="10"
+                                        CornerRadius="{DynamicResource FieldRadius}"
                                         Margin="0,4,0,0"
                                         MinWidth="{Binding ActualWidth,
                                                    RelativeSource={RelativeSource TemplatedParent}}"
                                         MaxHeight="{TemplateBinding MaxDropDownHeight}">
+                                    <Border.Effect>
+                                        <DropShadowEffect BlurRadius="16" ShadowDepth="3" Opacity="0.5" />
+                                    </Border.Effect>
                                     <ScrollViewer VerticalScrollBarVisibility="Hidden">
                                         <ItemsPresenter />
                                     </ScrollViewer>
@@ -266,9 +341,9 @@
         <Style TargetType="Button">
             <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
             <Setter Property="FontSize" Value="12.5" />
-            <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
-            <Setter Property="Background" Value="{StaticResource FieldBg}" />
-            <Setter Property="BorderBrush" Value="{StaticResource FieldBorder}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+            <Setter Property="Background" Value="{DynamicResource FieldBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource FieldBorder}" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="Padding" Value="12,7" />
             <Setter Property="Cursor" Value="Hand" />
@@ -279,7 +354,7 @@
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="9"
+                                CornerRadius="{DynamicResource FieldRadius}"
                                 Padding="{TemplateBinding Padding}">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Border>
@@ -288,7 +363,7 @@
                                 <Setter TargetName="Bd" Property="Background" Value="#1FFFFFFF" />
                             </Trigger>
                             <Trigger Property="IsKeyboardFocused" Value="True">
-                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource Accent}" />
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Accent}" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -300,9 +375,9 @@
              Tag="on" marks the chosen one. AiChipTop is the success-coloured top pick. -->
         <Style x:Key="AiChip" TargetType="Button">
             <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
-            <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
-            <Setter Property="Background" Value="{StaticResource FieldBg}" />
-            <Setter Property="BorderBrush" Value="{StaticResource FieldBorder}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+            <Setter Property="Background" Value="{DynamicResource FieldBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource FieldBorder}" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="Padding" Value="12,8" />
             <Setter Property="Margin" Value="0,0,8,8" />
@@ -313,7 +388,7 @@
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
                         <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="11" Padding="{TemplateBinding Padding}">
+                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{DynamicResource FieldRadius}" Padding="{TemplateBinding Padding}">
                             <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" />
                         </Border>
                         <ControlTemplate.Triggers>
@@ -321,9 +396,8 @@
                                 <Setter TargetName="Bd" Property="Opacity" Value="0.85" />
                             </Trigger>
                             <Trigger Property="Tag" Value="on">
-                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource Accent}" />
-                                <Setter TargetName="Bd" Property="BorderThickness" Value="1" />
-                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource AccentSoft}" />
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Accent}" />
+                                <Setter TargetName="Bd" Property="BorderThickness" Value="2" />
                             </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
                                 <Setter TargetName="Bd" Property="Opacity" Value="0.4" />
@@ -339,10 +413,9 @@
         </Style>
 
         <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-            <Setter Property="Background" Value="{StaticResource Accent}" />
-            <Setter Property="BorderBrush" Value="{StaticResource Accent}" />
-            <Setter Property="Foreground" Value="{StaticResource OnAccent}" />
-            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Background" Value="{DynamicResource Accent}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource Accent}" />
+            <Setter Property="Foreground" Value="{DynamicResource OnAccent}" />
         </Style>
 
         <!-- An implicit Button style does NOT reach a subclass of Button, so HotkeyBox
@@ -355,12 +428,14 @@
 
         <!-- ============================ layout ============================ -->
         <Style x:Key="Card" TargetType="Border">
-            <Setter Property="Background" Value="{StaticResource CardBg}" />
-            <Setter Property="BorderBrush" Value="{StaticResource Divider}" />
+            <Setter Property="Background" Value="{DynamicResource CardFillRound}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeRound}" />
             <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="CornerRadius" Value="12" />
-            <Setter Property="Padding" Value="18" />
+            <Setter Property="CornerRadius" Value="{DynamicResource CardRadius}" />
+            <Setter Property="Padding" Value="20,18" />
             <Setter Property="Margin" Value="0,0,0,16" />
+            <!-- The cut-corner plate, accent marker and corner tick of the launcher style. -->
+            <Setter Property="ui:HudChrome.Card" Value="True" />
         </Style>
 
         <!-- Foreground is set here, not left to the implicit TextBlock style: implicit
@@ -370,18 +445,13 @@
             <Setter Property="Padding" Value="0" />
             <Setter Property="Margin" Value="8,2" />
             <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-            <Setter Property="Foreground" Value="{StaticResource TextSecondary}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondary}" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="ListBoxItem">
-                        <Grid>
-                            <Border x:Name="Bd" Background="Transparent" CornerRadius="10" Padding="13,9,11,9">
-                                <ContentPresenter />
-                            </Border>
-                            <!-- thin left bar on the selected page -->
-                            <Border x:Name="Bar" Width="2" HorizontalAlignment="Left" VerticalAlignment="Stretch"
-                                    Margin="0,8" CornerRadius="1" Background="{StaticResource Accent}" Visibility="Collapsed" />
-                        </Grid>
+                        <Border x:Name="Bd" Background="Transparent" CornerRadius="7" Padding="11,9">
+                            <ContentPresenter />
+                        </Border>
                         <ControlTemplate.Triggers>
                             <DataTrigger Binding="{Binding IsHeader}" Value="True">
                                 <Setter Property="IsHitTestVisible" Value="False" />
@@ -389,9 +459,8 @@
                                 <Setter TargetName="Bd" Property="Padding" Value="11,6,11,2" />
                             </DataTrigger>
                             <Trigger Property="IsSelected" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource AccentSoft}" />
-                                <Setter TargetName="Bar" Property="Visibility" Value="Visible" />
-                                <Setter Property="Foreground" Value="#FFFFFFFF" />
+                                <Setter TargetName="Bd" Property="Background" Value="#24FFFFFF" />
+                                <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
                             </Trigger>
                             <MultiTrigger>
                                 <MultiTrigger.Conditions>
@@ -399,7 +468,7 @@
                                     <Condition Property="IsSelected" Value="False" />
                                 </MultiTrigger.Conditions>
                                 <Setter TargetName="Bd" Property="Background" Value="#12FFFFFF" />
-                                <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
+                                <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
                             </MultiTrigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -408,68 +477,133 @@
         </Style>
     </Window.Resources>
 
-    <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="212" />
-            <ColumnDefinition Width="*" />
-        </Grid.ColumnDefinitions>
+    <Grid x:Name="Root">
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <!-- ============================ sidebar ============================ -->
-        <Border Grid.Row="0" Grid.RowSpan="2" Grid.Column="0" Background="{StaticResource SidebarBg}">
-            <DockPanel>
-                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="20,22,20,18">
-                    <Image Source="pack://application:,,,/Assets/Beacon.png"
-                           Width="36" Height="36"
-                           VerticalAlignment="Center"
-                           RenderOptions.BitmapScalingMode="HighQuality" />
-                    <StackPanel Margin="11,0,0,0" VerticalAlignment="Center">
-                        <TextBlock Text="Beacon" FontSize="17" FontWeight="Normal" />
-                        <TextBlock Text="Settings" Foreground="{StaticResource TextTertiary}" FontSize="12" />
+        <!-- Grid, terrain contours and corner brackets in the style's colours. -->
+        <ui:HudBackdrop x:Name="Backdrop" Grid.RowSpan="3" IsHitTestVisible="False" />
+
+        <!-- ============================ header ============================ -->
+        <Grid Grid.Row="0" Margin="24,16,24,4">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Button x:Name="BackButton" Style="{StaticResource HudButton}" Visibility="Collapsed"
+                        Margin="0,0,18,0" Padding="12,7,16,7" ToolTip="Back to all settings (Esc)">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE72B;" FontFamily="{StaticResource GlyphFont}" FontSize="12"
+                                   VerticalAlignment="Center" Margin="0,1,9,0" />
+                        <TextBlock Text="BACK" FontFamily="{DynamicResource HeadFont}" FontSize="13"
+                                   FontWeight="SemiBold" VerticalAlignment="Center" />
                     </StackPanel>
+                </Button>
+                <!-- The Beacon mark: a faceted chevron in the accent. -->
+                <Canvas Width="30" Height="26" VerticalAlignment="Center">
+                    <Path Data="M0,0 L30,0 L15,26 Z" Fill="{DynamicResource Accent}" />
+                    <Path Data="M15,26 L15,9 L30,0 Z" Fill="#38000000" />
+                    <Path Data="M0,0 L15,9 L30,0 Z" Fill="#30FFFFFF" />
+                </Canvas>
+                <TextBlock Text="BEACON" FontFamily="{DynamicResource HeadFont}" FontSize="23" FontWeight="Bold"
+                           Margin="12,0,0,0" VerticalAlignment="Center" TextWrapping="NoWrap" />
+                <Rectangle Width="1" Height="22" Fill="{DynamicResource FieldBorder}" Margin="16,0" />
+                <TextBlock x:Name="Crumb" Text="SETTINGS" FontFamily="{DynamicResource HeadFont}" FontSize="14"
+                           Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center" TextWrapping="NoWrap" />
+                <Rectangle Width="1" Height="22" Fill="{DynamicResource FieldBorder}" Margin="16,0" />
+                <Ellipse Width="7" Height="7" Fill="{DynamicResource Accent}" VerticalAlignment="Center" />
+                <TextBlock Text="ONLINE" FontFamily="{DynamicResource HeadFont}" FontSize="13"
+                           Foreground="{DynamicResource Accent}" Margin="7,0,0,0" VerticalAlignment="Center" />
+            </StackPanel>
+            <TextBlock x:Name="VersionTag" HorizontalAlignment="Right" VerticalAlignment="Center"
+                       FontFamily="{StaticResource MonoFont}" FontSize="11" TextWrapping="NoWrap"
+                       Foreground="{DynamicResource TextTertiary}" />
+        </Grid>
+
+        <!-- ======================= deck: every setting as a card ======================= -->
+        <Grid x:Name="DeckView" Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- Top band: system overview | title and groups | quick toggles. The corner panels
+                 are filled in by SettingsWindow.Corners.cs and hide in a narrow window. -->
+            <Grid Grid.Row="0" Margin="24,4,24,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border x:Name="CornerSystem" Grid.Column="0" Width="300"
+                        HorizontalAlignment="Left" VerticalAlignment="Top" />
+                <StackPanel Grid.Column="1" HorizontalAlignment="Center" Margin="16,6,16,0">
+                    <TextBlock HorizontalAlignment="Center" TextWrapping="NoWrap"
+                               FontFamily="{DynamicResource HeadFont}" FontSize="32" FontWeight="SemiBold">
+                        <Run Text="CONTROL " /><Run Text="DECK" Foreground="{DynamicResource Accent}" />
+                    </TextBlock>
+                    <TextBlock Text="Swipe, scroll or use ◂ ▸  ·  Enter to open"
+                               Foreground="{DynamicResource TextSecondary}" FontSize="12.5" TextWrapping="NoWrap"
+                               HorizontalAlignment="Center" Margin="0,4,0,0" />
+                    <StackPanel x:Name="GroupChips" Orientation="Horizontal"
+                                HorizontalAlignment="Center" Margin="0,14,0,0" />
                 </StackPanel>
+                <Border x:Name="CornerQuick" Grid.Column="2" Width="300"
+                        HorizontalAlignment="Right" VerticalAlignment="Top" />
+            </Grid>
 
-                <ListBox x:Name="Nav"
-                         Background="Transparent"
-                         BorderThickness="0"
-                         ItemContainerStyle="{StaticResource NavItem}"
-                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                         ScrollViewer.VerticalScrollBarVisibility="Hidden">
-                    <ListBox.ItemTemplate>
-                        <DataTemplate>
-                            <Grid>
-                                <StackPanel x:Name="Row" Orientation="Horizontal">
-                                    <TextBlock Text="{Binding Glyph}"
-                                               FontFamily="{StaticResource GlyphFont}"
-                                               FontSize="14"
-                                               Width="24"
-                                               VerticalAlignment="Center" />
-                                    <TextBlock Text="{Binding Title}" FontSize="13" VerticalAlignment="Center" />
-                                </StackPanel>
-                                <!-- A group heading: BEACON, APPS, AI. Not selectable. -->
-                                <TextBlock x:Name="Heading" Text="{Binding Title}" Visibility="Collapsed"
-                                           FontSize="10.5" FontWeight="Normal"
-                                           Foreground="{StaticResource TextTertiary}" Margin="0,10,0,0" />
-                            </Grid>
-                            <DataTemplate.Triggers>
-                                <DataTrigger Binding="{Binding IsHeader}" Value="True">
-                                    <Setter TargetName="Row" Property="Visibility" Value="Collapsed" />
-                                    <Setter TargetName="Heading" Property="Visibility" Value="Visible" />
-                                </DataTrigger>
-                            </DataTemplate.Triggers>
-                        </DataTemplate>
-                    </ListBox.ItemTemplate>
-                </ListBox>
-            </DockPanel>
-        </Border>
+            <Grid Grid.Row="1" Margin="0,4,0,0">
+                <ui:CardDeck x:Name="Deck" Focusable="True" FocusVisualStyle="{x:Null}" />
+                <Button x:Name="DeckPrev" Style="{StaticResource HudButton}" Padding="12,18"
+                        HorizontalAlignment="Left" VerticalAlignment="Center" Margin="22,0,0,24"
+                        ToolTip="Previous (Left arrow)">
+                    <TextBlock Text="&#xE76B;" FontFamily="{StaticResource GlyphFont}" FontSize="14" />
+                </Button>
+                <Button x:Name="DeckNext" Style="{StaticResource HudButton}" Padding="12,18"
+                        HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,22,24"
+                        ToolTip="Next (Right arrow)">
+                    <TextBlock Text="&#xE76C;" FontFamily="{StaticResource GlyphFont}" FontSize="14" />
+                </Button>
+            </Grid>
 
-        <!-- ============================ pages ============================ -->
-        <ScrollViewer Grid.Row="0" Grid.Column="1"
-                      VerticalScrollBarVisibility="Hidden"
-                      Padding="30,26,30,10">
+            <!-- Bottom band: look | where you are in the loop | status. -->
+            <Grid Grid.Row="2" Margin="24,0,24,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border x:Name="CornerLook" Grid.Column="0" Width="300"
+                        HorizontalAlignment="Left" VerticalAlignment="Bottom" />
+                <StackPanel Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="16,0,16,2">
+                    <!-- A window onto the endless loop: the cards around the centre one. -->
+                    <StackPanel x:Name="DeckTicks" Orientation="Horizontal" HorizontalAlignment="Center" />
+                    <TextBlock x:Name="DeckCounter" HorizontalAlignment="Center" Margin="0,9,0,0" TextWrapping="NoWrap"
+                               FontFamily="{StaticResource MonoFont}" FontSize="11" Foreground="{DynamicResource TextTertiary}" />
+                </StackPanel>
+                <Border x:Name="CornerStatus" Grid.Column="2" Width="300"
+                        HorizontalAlignment="Right" VerticalAlignment="Bottom" />
+            </Grid>
+        </Grid>
+
+        <!-- ====================== one setting, on a full page ====================== -->
+        <Grid x:Name="PageView" Grid.Row="1" Visibility="Collapsed">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid Grid.Row="0" Margin="30,6,30,6">
+                <TextBlock x:Name="ModuleTag" VerticalAlignment="Center" TextWrapping="NoWrap"
+                           FontFamily="{StaticResource MonoFont}" FontSize="11" Foreground="{DynamicResource Accent}" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="PagePrev" Style="{StaticResource HudButton}" FontSize="12" Margin="0,0,8,0" />
+                    <Button x:Name="PageNext" Style="{StaticResource HudButton}" FontSize="12" />
+                </StackPanel>
+            </Grid>
+            <ScrollViewer x:Name="PageScroll" Grid.Row="1"
+                          VerticalScrollBarVisibility="Hidden"
+                          Padding="30,10,30,10">
             <Grid x:Name="Pages">
 
                 <!-- ========================= General ========================= -->
@@ -530,17 +664,26 @@
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
                                 <Slider x:Name="MaxResults" Minimum="3" Maximum="20" TickFrequency="1" Width="300" />
                                 <TextBlock x:Name="MaxResultsValue" Margin="12,0,0,0" VerticalAlignment="Center"
-                                           Foreground="{StaticResource TextSecondary}" />
+                                           Foreground="{DynamicResource TextSecondary}" />
                             </StackPanel>
 
                             <TextBlock Text="Vertical position on screen" Style="{StaticResource Label}" />
                             <StackPanel Orientation="Horizontal">
                                 <Slider x:Name="TopOffset" Minimum="0" Maximum="45" TickFrequency="1" Width="300" />
                                 <TextBlock x:Name="TopOffsetValue" Margin="12,0,0,0" VerticalAlignment="Center"
-                                           Foreground="{StaticResource TextSecondary}" />
+                                           Foreground="{DynamicResource TextSecondary}" />
                             </StackPanel>
                         </StackPanel>
                     </Border>
+                </StackPanel>
+
+                <!-- ======================== PC Care ========================= -->
+                <!-- Scan, clean and boost: built by SettingsWindow.PcCare.cs. -->
+                <StackPanel x:Name="PagePcCare" Visibility="Collapsed">
+                    <TextBlock Text="PC Care" Style="{StaticResource PageTitle}" />
+                    <TextBlock Style="{StaticResource PageSubtitle}"
+                               Text="Scan, clean and speed up this PC. You see everything before it's removed, and nothing leaves this PC." />
+                    <StackPanel x:Name="PcCareBody" />
                 </StackPanel>
 
                 <!-- ====================== Command library ==================== -->
@@ -550,13 +693,13 @@
                                Text="Everything Beacon can do - what each command is for, how to call it, and its shortcut." />
 
                     <Grid Margin="0,0,0,12">
-                        <TextBox x:Name="LibraryFilter" Style="{StaticResource PillSearch}" />
+                        <TextBox x:Name="LibraryFilter" />
                         <TextBlock x:Name="LibraryFilterHint"
                                    Text="Search commands, keywords or shortcuts&#8230;"
                                    IsHitTestVisible="False"
-                                   Margin="17,0,0,0"
+                                   Margin="11,0,0,0"
                                    VerticalAlignment="Center"
-                                   Foreground="{StaticResource TextTertiary}"
+                                   Foreground="{DynamicResource TextTertiary}"
                                    FontSize="13" />
                     </Grid>
 
@@ -582,19 +725,19 @@
                                             <Border x:Name="Bd"
                                                     CornerRadius="14"
                                                     Padding="12,5"
-                                                    Background="#0FFFFFFF"
-                                                    BorderBrush="#17FFFFFF"
+                                                    Background="#12FFFFFF"
+                                                    BorderBrush="#22FFFFFF"
                                                     BorderThickness="1">
                                                 <TextBlock x:Name="Label"
                                                            Text="{Binding Label}"
                                                            FontFamily="{StaticResource UiFont}"
                                                            FontSize="12"
-                                                           Foreground="{StaticResource TextSecondary}" />
+                                                           Foreground="{DynamicResource TextSecondary}" />
                                             </Border>
                                             <ControlTemplate.Triggers>
                                                 <Trigger Property="IsSelected" Value="True">
-                                                    <Setter TargetName="Bd" Property="Background" Value="{StaticResource Accent}" />
-                                                    <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource Accent}" />
+                                                    <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Accent}" />
+                                                    <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Accent}" />
                                                     <Setter TargetName="Label" Property="Foreground" Value="White" />
                                                 </Trigger>
                                                 <MultiTrigger>
@@ -602,7 +745,7 @@
                                                         <Condition Property="IsMouseOver" Value="True" />
                                                         <Condition Property="IsSelected" Value="False" />
                                                     </MultiTrigger.Conditions>
-                                                    <Setter TargetName="Bd" Property="Background" Value="#297C83D6" />
+                                                    <Setter TargetName="Bd" Property="Background" Value="#22FFFFFF" />
                                                 </MultiTrigger>
                                             </ControlTemplate.Triggers>
                                         </ControlTemplate>
@@ -614,7 +757,7 @@
 
                     <TextBlock x:Name="LibraryEmpty"
                                Visibility="Collapsed"
-                               Foreground="{StaticResource TextTertiary}"
+                               Foreground="{DynamicResource TextTertiary}"
                                Text="No commands match." />
 
                     <!-- Gallery -->
@@ -634,9 +777,9 @@
                                      TextBlock styles do not reach inside templates. -->
                                 <Border Margin="0,0,12,12"
                                         Padding="16,14"
-                                        CornerRadius="12"
-                                        Background="{StaticResource CardBg}"
-                                        BorderBrush="{StaticResource Divider}"
+                                        CornerRadius="10"
+                                        Background="{DynamicResource CardBg}"
+                                        BorderBrush="{DynamicResource Divider}"
                                         BorderThickness="1">
                                     <StackPanel>
                                         <DockPanel LastChildFill="True">
@@ -666,8 +809,8 @@
                                                        VerticalAlignment="Center"
                                                        FontFamily="{StaticResource UiFont}"
                                                        FontSize="14"
-                                                       FontWeight="Normal"
-                                                       Foreground="{StaticResource TextPrimary}"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource TextPrimary}"
                                                        TextTrimming="CharacterEllipsis" />
                                         </DockPanel>
 
@@ -675,55 +818,55 @@
                                                    Margin="0,11,0,0"
                                                    FontFamily="{StaticResource UiFont}"
                                                    FontSize="12.5"
-                                                   Foreground="{StaticResource TextPrimary}"
+                                                   Foreground="{DynamicResource TextPrimary}"
                                                    TextWrapping="Wrap" />
                                         <TextBlock Text="{Binding Detail}"
                                                    Margin="0,4,0,0"
                                                    FontFamily="{StaticResource UiFont}"
                                                    FontSize="11.5"
-                                                   Foreground="{StaticResource TextSecondary}"
+                                                   Foreground="{DynamicResource TextSecondary}"
                                                    TextWrapping="Wrap"
                                                    Visibility="{Binding DetailVisibility}" />
 
-                                        <Border Height="1" Margin="0,12,0,10" Background="{StaticResource Divider}" />
+                                        <Border Height="1" Margin="0,12,0,10" Background="{DynamicResource Divider}" />
 
                                         <TextBlock Text="HOW TO USE"
                                                    FontFamily="{StaticResource UiFont}"
                                                    FontSize="9.5"
-                                                   FontWeight="Normal"
-                                                   Foreground="{StaticResource TextTertiary}" />
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource TextTertiary}" />
                                         <TextBlock Text="{Binding HowToUse}"
                                                    Margin="0,4,0,0"
                                                    FontFamily="{StaticResource UiFont}"
                                                    FontSize="12"
-                                                   Foreground="{StaticResource TextSecondary}"
+                                                   Foreground="{DynamicResource TextSecondary}"
                                                    TextWrapping="Wrap" />
 
                                         <TextBlock Text="SHORTCUT"
                                                    Margin="0,11,0,0"
                                                    FontFamily="{StaticResource UiFont}"
                                                    FontSize="9.5"
-                                                   FontWeight="Normal"
-                                                   Foreground="{StaticResource TextTertiary}" />
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource TextTertiary}" />
                                         <DockPanel Margin="0,5,0,0" LastChildFill="False">
                                             <Border DockPanel.Dock="Left"
-                                                    CornerRadius="6"
+                                                    CornerRadius="5"
                                                     Padding="7,2"
-                                                    Background="#0FFFFFFF"
-                                                    BorderBrush="#17FFFFFF"
+                                                    Background="#1FFFFFFF"
+                                                    BorderBrush="#33FFFFFF"
                                                     BorderThickness="1"
                                                     Visibility="{Binding HotkeyVisibility}">
                                                 <TextBlock Text="{Binding Hotkey}"
                                                            FontFamily="Cascadia Mono, Consolas"
                                                            FontSize="11.5"
-                                                           Foreground="{StaticResource TextPrimary}" />
+                                                           Foreground="{DynamicResource TextPrimary}" />
                                             </Border>
                                             <TextBlock DockPanel.Dock="Left"
                                                        Text="{Binding NoHotkeyText}"
                                                        VerticalAlignment="Center"
                                                        FontFamily="{StaticResource UiFont}"
                                                        FontSize="11.5"
-                                                       Foreground="{StaticResource TextTertiary}"
+                                                       Foreground="{DynamicResource TextTertiary}"
                                                        Visibility="{Binding NoHotkeyVisibility}" />
                                             <Button DockPanel.Dock="Right"
                                                     Content="{Binding ActionLabel}"
@@ -773,7 +916,7 @@
                                 </StackPanel>
                                 <StackPanel Grid.Column="1" Margin="20,0,0,0">
                                     <TextBlock Text="Preview" Style="{StaticResource Label}" />
-                                    <Border CornerRadius="12" Background="#FF0E1016" Padding="12" ClipToBounds="True">
+                                    <Border CornerRadius="8" Background="#FF0B0C0E" Padding="12" ClipToBounds="True">
                                         <ContentControl x:Name="StylePreview" Height="200" />
                                     </Border>
                                     <TextBlock Style="{StaticResource Caption}" Text="Changes as you pick a style or an accent colour; nothing changes for real until you save." />
@@ -789,7 +932,7 @@
                                 <TextBox x:Name="AccentColor" Width="140" />
                                 <Border x:Name="AccentSwatch" Width="34" Height="34" Margin="10,0,0,0"
                                         CornerRadius="6" BorderThickness="1"
-                                        BorderBrush="{StaticResource FieldBorder}" />
+                                        BorderBrush="{DynamicResource FieldBorder}" />
                                 <ItemsControl x:Name="AccentPresets" Margin="16,0,0,0" VerticalAlignment="Center">
                                     <ItemsControl.ItemsPanel>
                                         <ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate>
@@ -808,14 +951,14 @@
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
                                 <Slider x:Name="WindowWidth" Minimum="440" Maximum="1200" TickFrequency="10" Width="300" />
                                 <TextBlock x:Name="WindowWidthValue" Margin="12,0,0,0" VerticalAlignment="Center"
-                                           Foreground="{StaticResource TextSecondary}" />
+                                           Foreground="{DynamicResource TextSecondary}" />
                             </StackPanel>
 
                             <TextBlock Text="Text size" Style="{StaticResource Label}" />
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
                                 <Slider x:Name="FontScale" Minimum="0.8" Maximum="1.6" TickFrequency="0.05" Width="300" />
                                 <TextBlock x:Name="FontScaleValue" Margin="12,0,0,0" VerticalAlignment="Center"
-                                           Foreground="{StaticResource TextSecondary}" />
+                                           Foreground="{DynamicResource TextSecondary}" />
                             </StackPanel>
 
                             <CheckBox x:Name="ShowFileIcons" Content="Show file and app icons" />
@@ -890,9 +1033,9 @@
                                 <TextBlock Style="{StaticResource Caption}"
                                            Text="The ring, the progress toasts and Filee's own windows take the launcher style from the Appearance page: gunmetal and amber, cyan HUD, neon, phosphor green or mono, with square-cut corners and the same fonts. A running Filee changes look the moment you save; no restart." />
                                 <TextBlock x:Name="FileeLookName" Margin="0,12,0,0" FontSize="12"
-                                           Foreground="{StaticResource TextSecondary}" />
+                                           Foreground="{DynamicResource TextSecondary}" />
                             </StackPanel>
-                            <Border Grid.Column="1" Margin="18,0,0,0" Width="220" Height="220" CornerRadius="12"
+                            <Border Grid.Column="1" Margin="18,0,0,0" Width="220" Height="220" CornerRadius="10"
                                     x:Name="FileePreviewBack" ClipToBounds="True">
                                 <Canvas x:Name="FileePreview" Width="220" Height="220" />
                             </Border>
@@ -920,13 +1063,13 @@
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
                                 <Slider x:Name="FileeRing" Minimum="90" Maximum="260" TickFrequency="5" IsSnapToTickEnabled="True" Width="300" />
                                 <TextBlock x:Name="FileeRingValue" Margin="12,0,0,0" VerticalAlignment="Center"
-                                           Foreground="{StaticResource TextSecondary}" />
+                                           Foreground="{DynamicResource TextSecondary}" />
                             </StackPanel>
                             <TextBlock Text="Ring opacity" Style="{StaticResource Label}" />
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
                                 <Slider x:Name="FileeOpacity" Minimum="0.1" Maximum="1" TickFrequency="0.02" IsSnapToTickEnabled="True" Width="300" />
                                 <TextBlock x:Name="FileeOpacityValue" Margin="12,0,0,0" VerticalAlignment="Center"
-                                           Foreground="{StaticResource TextSecondary}" />
+                                           Foreground="{DynamicResource TextSecondary}" />
                             </StackPanel>
                             <CheckBox x:Name="FileeCaptions" Content="Show format names under the icons" />
                             <CheckBox x:Name="FileePaused" Content="Pause: Ctrl+drag doesn't open the ring" />
@@ -938,14 +1081,14 @@
                     <Border Style="{StaticResource Card}">
                         <StackPanel>
                             <TextBlock Text="Credits" Style="{StaticResource GroupHeader}" />
-                            <TextBlock TextWrapping="Wrap" Foreground="{StaticResource TextSecondary}" FontSize="12.5">
+                            <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource TextSecondary}" FontSize="12.5">
                                 Filee is made by Myeonggu Kim (KnifeLemon) and the Filee contributors, and is free
                                 and open source under the MIT licence. NovaShield HUD ships a fork of it, styled to
                                 match Beacon. All credit for the converter goes to them.
                             </TextBlock>
                             <TextBlock Margin="0,8,0,0" FontSize="12.5">
                                 <Hyperlink x:Name="FileeCreditLink" NavigateUri="https://github.com/KnifeLemon/Filee">github.com/KnifeLemon/Filee</Hyperlink>
-                                <Run Text="  ·  " Foreground="{StaticResource TextTertiary}" />
+                                <Run Text="  ·  " Foreground="{DynamicResource TextTertiary}" />
                                 <Hyperlink x:Name="FileeSiteLink" NavigateUri="https://filee.sh">filee.sh</Hyperlink>
                             </TextBlock>
                         </StackPanel>
@@ -961,7 +1104,7 @@
                     <Border Style="{StaticResource Card}">
                         <StackPanel>
                             <TextBlock Text="Index status" Style="{StaticResource GroupHeader}" />
-                            <TextBlock x:Name="IndexStatus" Foreground="{StaticResource TextSecondary}" FontSize="12.5" />
+                            <TextBlock x:Name="IndexStatus" Foreground="{DynamicResource TextSecondary}" FontSize="12.5" />
                             <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
                                 <Button x:Name="RebuildIndexButton" Content="Rebuild now" />
                             </StackPanel>
@@ -1039,7 +1182,7 @@
                                            IsHitTestVisible="False"
                                            Margin="11,0,0,0"
                                            VerticalAlignment="Center"
-                                           Foreground="{StaticResource TextTertiary}"
+                                           Foreground="{DynamicResource TextTertiary}"
                                            FontSize="13" />
                             </Grid>
                             <ItemsControl x:Name="CommandShortcuts" MaxHeight="340">
@@ -1074,10 +1217,10 @@
                                      Height="360"
                                      ScrollViewer.VerticalScrollBarVisibility="Hidden"
                                      ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                                     Background="{StaticResource CardBg}"
-                                     BorderBrush="{StaticResource Divider}"
+                                     Background="{DynamicResource CardBg}"
+                                     BorderBrush="{DynamicResource Divider}"
                                      BorderThickness="1"
-                                     Foreground="{StaticResource TextPrimary}"
+                                     Foreground="{DynamicResource TextPrimary}"
                                      ItemContainerStyle="{StaticResource NavItem}">
                                 <ListBox.ItemTemplate>
                                     <DataTemplate>
@@ -1085,7 +1228,7 @@
                                             <TextBlock Text="{Binding Name}" FontSize="13" />
                                             <TextBlock Text="{Binding KindLabel}"
                                                        FontSize="11"
-                                                       Foreground="{StaticResource TextTertiary}" />
+                                                       Foreground="{DynamicResource TextTertiary}" />
                                         </StackPanel>
                                     </DataTemplate>
                                 </ListBox.ItemTemplate>
@@ -1100,7 +1243,7 @@
                                    x:Name="CustomEmptyState"
                                    VerticalAlignment="Center"
                                    Margin="24,0,0,0"
-                                   Foreground="{StaticResource TextTertiary}"
+                                   Foreground="{DynamicResource TextTertiary}"
                                    FontSize="13"
                                    Visibility="Collapsed"
                                    Text="No custom commands yet.&#10;&#10;Click Add to create one — a search you use often, a program you launch with particular arguments, a PowerShell snippet, or a shortcut to a folder. Each one can have its own global shortcut." />
@@ -1227,7 +1370,7 @@
                                 <TextBlock x:Name="VoiceModelStatus"
                                            Margin="14,0,0,0"
                                            VerticalAlignment="Center"
-                                           Foreground="{StaticResource TextSecondary}"
+                                           Foreground="{DynamicResource TextSecondary}"
                                            FontSize="12.5" />
                             </StackPanel>
 
@@ -1273,181 +1416,67 @@
                 <StackPanel x:Name="PageBrain" Visibility="Collapsed">
                     <TextBlock Text="Brain" Style="{StaticResource PageTitle}" />
                     <TextBlock Style="{StaticResource PageSubtitle}"
-                               Text="The AI that thinks for Nova. The one on this PC is free and private; Claude and OpenRouter are smarter and faster, and use your own account." />
+                               Text="Choose which AI thinks for Nova: a free, private model on this PC, an AI subscription you already pay for, or a pay-as-you-go account." />
 
-                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
-                        <ToggleButton x:Name="BrainTabDefault" Content="Default" Margin="0,0,8,0" Padding="16,6" IsChecked="True" />
-                        <ToggleButton x:Name="BrainTabAccounts" Content="Accounts" Padding="16,6" />
-                    </StackPanel>
-
-                    <StackPanel x:Name="BrainDefault">
-                        <!-- What answers now, with Nova's avatar in the same style as its window. -->
-                        <Border Style="{StaticResource Card}">
-                            <DockPanel>
-                                <pet:NovaPet3D x:Name="BrainAvatar" Width="84" Height="84" DockPanel.Dock="Left" Margin="0,0,16,0" />
-                                <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="ANSWERING NOW" FontSize="10.5" FontWeight="Normal" Foreground="{StaticResource TextTertiary}" />
-                                    <TextBlock x:Name="BrainCurrent" FontSize="17" FontWeight="Normal" Margin="0,2,0,2" />
-                                    <TextBlock x:Name="BrainNote" Foreground="{StaticResource TextSecondary}" FontSize="12.5" TextWrapping="Wrap" />
-                                </StackPanel>
-                            </DockPanel>
-                        </Border>
-
-                        <Border Style="{StaticResource Card}">
-                            <StackPanel>
-                                <TextBlock Text="Top 10 AI" Style="{StaticResource GroupHeader}" />
-                                <TextBlock x:Name="BrainTopNote" TextWrapping="Wrap" Foreground="{StaticResource TextSecondary}" FontSize="12.5" Margin="0,0,0,10"
-                                           Text="The best-known models, through OpenRouter (connect once on the Accounts tab). The first two are our top picks." />
-                                <WrapPanel x:Name="BrainTop10" />
-                            </StackPanel>
-                        </Border>
-
-                        <Border Style="{StaticResource Card}">
-                            <StackPanel>
-                                <TextBlock Text="Claude" Style="{StaticResource GroupHeader}" />
-                                <TextBlock Text="With your Claude subscription (through Claude Code)" Style="{StaticResource Label}" />
-                                <WrapPanel x:Name="BrainClaudeSub" Margin="0,0,0,10" />
-                                <TextBlock Text="With an API key" Style="{StaticResource Label}" />
-                                <WrapPanel x:Name="BrainClaudeApi" />
-                            </StackPanel>
-                        </Border>
-
-                        <Border Style="{StaticResource Card}">
-                            <StackPanel>
-                                <TextBlock Text="ChatGPT" Style="{StaticResource GroupHeader}" />
-                                <TextBlock Text="With your ChatGPT plan (through Codex)" Style="{StaticResource Label}" />
-                                <WrapPanel x:Name="BrainChatGpt" />
-                            </StackPanel>
-                        </Border>
-
-                        <Border Style="{StaticResource Card}">
-                            <StackPanel>
-                                <TextBlock Text="Muse" Style="{StaticResource GroupHeader}" />
-                                <TextBlock Text="With your Muse subscription (through Muse Code)" Style="{StaticResource Label}" />
-                                <WrapPanel x:Name="BrainMuseSub" />
-                            </StackPanel>
-                        </Border>
-
+                    <!-- What answers now: Kai, the model, how hard it thinks, and a real test.
+                         Filled in by SettingsWindow.Brain.cs. -->
                     <Border Style="{StaticResource Card}">
                         <StackPanel>
-                            <TextBlock Text="On this PC" Style="{StaticResource GroupHeader}" />
-                            <TextBlock Text="Free and private: nothing leaves this PC. Download a model once, then pick it." Foreground="{StaticResource TextSecondary}" FontSize="12.5" Margin="0,0,0,10" />
-                            <WrapPanel x:Name="BrainLocalChips" Margin="0,0,0,10" />
-                            <ComboBox x:Name="LocalModelPicker" Width="360" HorizontalAlignment="Left" />
-                            <TextBlock x:Name="LocalModelNote" Style="{StaticResource Caption}" />
+                            <DockPanel>
+                                <pet:NovaPet3D x:Name="BrainAvatar" Width="96" Height="96" DockPanel.Dock="Left" Margin="0,0,18,0" />
+                                <StackPanel VerticalAlignment="Center">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Ellipse x:Name="BrainLiveDot" Width="8" Height="8" VerticalAlignment="Center" Fill="{DynamicResource Success}" />
+                                        <TextBlock x:Name="BrainLiveLabel" Margin="8,0,0,0" FontFamily="{StaticResource MonoFont}" FontSize="11"
+                                                   Foreground="{DynamicResource Success}" TextWrapping="NoWrap" VerticalAlignment="Center" />
+                                        <TextBlock x:Name="BrainVia" Margin="10,0,0,0" FontFamily="{StaticResource MonoFont}" FontSize="11"
+                                                   Foreground="{DynamicResource TextTertiary}" TextWrapping="NoWrap" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                    <TextBlock x:Name="BrainCurrent" Margin="0,4,0,2" FontFamily="{DynamicResource HeadFont}" FontSize="28"
+                                               FontWeight="SemiBold" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock x:Name="BrainMeta" FontFamily="{StaticResource MonoFont}" FontSize="11"
+                                               Foreground="{DynamicResource TextSecondary}" TextWrapping="NoWrap" />
+                                    <TextBlock x:Name="BrainNote" Margin="0,6,0,0" FontSize="12.5" Foreground="{DynamicResource TextSecondary}" />
+                                </StackPanel>
+                            </DockPanel>
 
-                            <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
-                                <Button x:Name="LocalModelDownload" Content="Download" Margin="0,0,8,0" />
-                                <Button x:Name="LocalModelDelete" Content="Delete" />
-                                <TextBlock x:Name="LocalModelStatus" Margin="14,0,0,0" VerticalAlignment="Center"
-                                           Foreground="{StaticResource TextSecondary}" FontSize="12.5" />
-                            </StackPanel>
+                            <Rectangle Height="1" Margin="0,16,0,14" Fill="{DynamicResource Divider}" />
 
-                            <TextBlock Style="{StaticResource Caption}" Margin="0,12,0,0"
-                                       Text="Free, openly licensed models (Apache 2.0), downloaded once from Hugging Face and checked against a fixed SHA-256 hash. They run on your CPU through llama.cpp. Without a model the ring still works: it lays your words out in the chosen structure, with questions for the parts to add." />
+                            <DockPanel LastChildFill="False">
+                                <StackPanel DockPanel.Dock="Left">
+                                    <TextBlock Text="THINKING EFFORT" Margin="0,0,0,7" FontFamily="{StaticResource MonoFont}" FontSize="10.5"
+                                               Foreground="{DynamicResource TextTertiary}" />
+                                    <StackPanel x:Name="BrainEffortBar" Orientation="Horizontal" />
+                                    <TextBlock x:Name="BrainEffortNote" Style="{StaticResource Caption}" Margin="0,7,0,0" />
+                                </StackPanel>
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button x:Name="BrainTest" Style="{StaticResource HudButton}" Margin="0,0,8,0" ToolTip="Ask the selected brain a quick question, for real">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="&#xE768;" FontFamily="{StaticResource GlyphFont}" FontSize="12" VerticalAlignment="Center" Margin="0,1,8,0" />
+                                            <TextBlock Text="TEST BRAIN" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                    </Button>
+                                    <Button x:Name="BrainSwitch" Style="{StaticResource HudButton}" ToolTip="Pick another model">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="&#xE8AB;" FontFamily="{StaticResource GlyphFont}" FontSize="12" VerticalAlignment="Center" Margin="0,1,8,0" />
+                                            <TextBlock Text="SWITCH AI" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                    </Button>
+                                </StackPanel>
+                            </DockPanel>
+                            <TextBlock x:Name="BrainTestResult" Style="{StaticResource Caption}" Margin="0,10,0,0" Visibility="Collapsed" />
                         </StackPanel>
                     </Border>
 
-                        <Border Style="{StaticResource Card}">
-                            <StackPanel>
-                                <TextBlock Text="More models" Style="{StaticResource GroupHeader}" />
-                                <TextBlock Text="Show me" Style="{StaticResource Label}" />
-                                <WrapPanel x:Name="BrainPrefs" Margin="0,0,0,10" />
-                                <ComboBox x:Name="BrainMore" Width="420" HorizontalAlignment="Left" />
-                                <TextBlock x:Name="BrainMoreNote" Style="{StaticResource Caption}" />
-                            </StackPanel>
-                        </Border>
+                    <!-- Tabs: Pick a model | On this PC | Accounts & keys. -->
+                    <Grid Margin="0,6,0,16">
+                        <Rectangle Height="1" VerticalAlignment="Bottom" Fill="{DynamicResource Divider}" />
+                        <StackPanel x:Name="BrainTabs" Orientation="Horizontal" />
+                    </Grid>
 
-                        <Border Style="{StaticResource Card}">
-                            <StackPanel>
-                                <TextBlock Text="Effort" Style="{StaticResource GroupHeader}" />
-                                <Slider x:Name="BrainEffort" Minimum="0" Maximum="3" TickFrequency="1" IsSnapToTickEnabled="True"
-                                        Width="420" HorizontalAlignment="Left" />
-                                <Grid Width="420" HorizontalAlignment="Left">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition /><ColumnDefinition /><ColumnDefinition /><ColumnDefinition />
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Text="Low" Foreground="{StaticResource TextSecondary}" FontSize="12" />
-                                    <TextBlock Grid.Column="1" Text="Medium" Foreground="{StaticResource TextSecondary}" FontSize="12" HorizontalAlignment="Center" />
-                                    <TextBlock Grid.Column="2" Text="High" Foreground="{StaticResource TextSecondary}" FontSize="12" HorizontalAlignment="Center" />
-                                    <TextBlock Grid.Column="3" Text="Max" Foreground="{StaticResource TextSecondary}" FontSize="12" HorizontalAlignment="Right" />
-                                </Grid>
-                                <TextBlock Style="{StaticResource Caption}" Text="Higher is smarter but slower. Applies to the cloud brains; the model on this PC has one speed." />
-                            </StackPanel>
-                        </Border>
-                    </StackPanel>
-
-                    <StackPanel x:Name="BrainAccounts" Visibility="Collapsed">
-                        <Border Style="{StaticResource Card}">
-                            <StackPanel>
-                                <TextBlock Text="Your Claude subscription (through Claude Code)" Style="{StaticResource GroupHeader}" />
-                                <TextBlock TextWrapping="Wrap" Foreground="{StaticResource TextSecondary}" FontSize="12.5"
-                                           Text="Nova talks through the Claude Code app installed on this PC, signed in with your own Claude account on Anthropic's own page. NovaShield never sees your login. Use counts against your plan's monthly Agent SDK credit, not your normal chat limits." />
-                                <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
-                                    <Button x:Name="ClaudeCodeSignIn" Content="Sign in" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0" />
-                                    <Button x:Name="ClaudeCodeCheck" Content="Check" Margin="0,0,8,0" />
-                                    <Button x:Name="ClaudeCodeInstall" Content="Get Claude Code" />
-                                </StackPanel>
-                                <TextBlock x:Name="ClaudeCodeStatus" Style="{StaticResource Caption}" />
-                            </StackPanel>
-                        </Border>
-
-                        <Border Style="{StaticResource Card}">
-                            <StackPanel>
-                                <TextBlock Text="Your ChatGPT plan (through Codex)" Style="{StaticResource GroupHeader}" />
-                                <TextBlock TextWrapping="Wrap" Foreground="{StaticResource TextSecondary}" FontSize="12.5"
-                                           Text="Nova talks through OpenAI's Codex app installed on this PC, signed in with your own ChatGPT account on OpenAI's own page. NovaShield never sees your login. Uses your ChatGPT plan's Codex limits." />
-                                <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
-                                    <Button x:Name="CodexSignIn" Content="Sign in" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0" />
-                                    <Button x:Name="CodexCheck" Content="Check" Margin="0,0,8,0" />
-                                    <Button x:Name="CodexInstall" Content="Get Codex" />
-                                </StackPanel>
-                                <TextBlock x:Name="CodexStatus" Style="{StaticResource Caption}" />
-                            </StackPanel>
-                        </Border>
-
-                        <Border Style="{StaticResource Card}">
-                            <StackPanel>
-                                <TextBlock Text="Your Muse subscription (through Muse Code)" Style="{StaticResource GroupHeader}" />
-                                <TextBlock TextWrapping="Wrap" Foreground="{StaticResource TextSecondary}" FontSize="12.5"
-                                           Text="Nova talks through Meta's Muse Code app installed on this PC, signed in with your own Meta account on Meta's own page. NovaShield never sees your login. Uses your Muse plan's usage: the $5 Everyday plan allows roughly 10–50 prompts every 5 hours." />
-                                <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
-                                    <Button x:Name="MuseSignIn" Content="Sign in" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0" />
-                                    <Button x:Name="MuseCheck" Content="Check" Margin="0,0,8,0" />
-                                    <Button x:Name="MuseInstall" Content="Get Muse Code" />
-                                </StackPanel>
-                                <TextBlock x:Name="MuseStatus" Style="{StaticResource Caption}" />
-                            </StackPanel>
-                        </Border>
-
-                        <Border Style="{StaticResource Card}">
-                            <StackPanel>
-                                <TextBlock Text="OpenRouter" Style="{StaticResource GroupHeader}" />
-                                <TextBlock TextWrapping="Wrap" Foreground="{StaticResource TextSecondary}" FontSize="12.5"
-                                           Text="One click: your browser opens OpenRouter, you sign in and press Authorize, and Nova is connected. Free models cost nothing; Claude, GPT, Gemini and others are paid from your OpenRouter balance." />
-                                <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
-                                    <Button x:Name="OpenRouterConnect" Content="Connect" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0" />
-                                    <Button x:Name="OpenRouterDisconnect" Content="Disconnect" />
-                                    <TextBlock x:Name="OpenRouterStatus" Margin="14,0,0,0" VerticalAlignment="Center"
-                                               Foreground="{StaticResource TextSecondary}" FontSize="12.5" />
-                                </StackPanel>
-                            </StackPanel>
-                        </Border>
-
-                        <Border Style="{StaticResource Card}">
-                            <StackPanel>
-                                <TextBlock Text="Claude" Style="{StaticResource GroupHeader}" />
-                                <TextBlock TextWrapping="Wrap" Foreground="{StaticResource TextSecondary}" FontSize="12.5"
-                                           Text="Uses your own Anthropic API key, billed per use to your Anthropic account (Claude Haiku 5.5: $0.10 / $0.50 per million tokens, a fraction of a cent per chat). Get a key at platform.claude.com. The same key powers the ? mode on the Plain English page." />
-                                <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
-                                    <PasswordBox x:Name="BrainClaudeKey" Width="300" Margin="0,0,8,0" />
-                                    <Button x:Name="BrainClaudeSave" Content="Save" Margin="0,0,8,0" />
-                                    <Button x:Name="BrainClaudeTest" Content="Test" />
-                                </StackPanel>
-                                <TextBlock x:Name="BrainClaudeStatus" Style="{StaticResource Caption}" />
-                            </StackPanel>
-                        </Border>
-                    </StackPanel>
+                    <StackPanel x:Name="BrainModelsTab" />
+                    <StackPanel x:Name="BrainLocalTab" Visibility="Collapsed" />
+                    <StackPanel x:Name="BrainAccountsTab" Visibility="Collapsed" />
                 </StackPanel>
 
                 <!-- ======================== Assistant ======================== -->
@@ -1460,7 +1489,7 @@
                         <StackPanel>
                             <TextBlock Text="What Nova needs" Style="{StaticResource GroupHeader}" />
                             <TextBlock x:Name="AssistantReadiness" TextWrapping="Wrap" FontSize="12.5" LineHeight="19"
-                                       Foreground="{StaticResource TextSecondary}" />
+                                       Foreground="{DynamicResource TextSecondary}" />
                             <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
                                 <Button x:Name="AssistantGoModel" Content="AI model…" Margin="0,0,8,0" />
                                 <Button x:Name="AssistantGoVoice" Content="Speech model…" Margin="0,0,8,0" />
@@ -1472,10 +1501,10 @@
                     <Border Style="{StaticResource Card}">
                         <StackPanel>
                             <TextBlock Text="Sentinel: what Nova may do" Style="{StaticResource GroupHeader}" />
-                            <TextBlock TextWrapping="Wrap" FontSize="12.5" LineHeight="19" Foreground="{StaticResource TextSecondary}"
+                            <TextBlock TextWrapping="Wrap" FontSize="12.5" LineHeight="19" Foreground="{DynamicResource TextSecondary}"
                                        Text="Every action Nova decides on goes through Sentinel. Reading your email just happens. Opening apps and changing settings on this PC runs at once. Anything that can't be undone, or that goes outside this PC (a website, an email draft), asks you first: say yes or no, or press a button. After Nova reads an email, it also asks before anything else, so a message can't trick it into acting. Commands you give yourself are never questioned." />
                             <TextBlock x:Name="SentinelSummary" TextWrapping="Wrap" Margin="0,10,0,0" FontSize="12.5"
-                                       Foreground="{StaticResource TextSecondary}" />
+                                       Foreground="{DynamicResource TextSecondary}" />
                             <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
                                 <Button x:Name="SentinelView" Content="View activity log…" Margin="0,0,8,0" />
                                 <Button x:Name="SentinelClear" Content="Clear log" />
@@ -1486,10 +1515,10 @@
                     <Border Style="{StaticResource Card}">
                         <StackPanel>
                             <TextBlock Text="Memory: what Nova remembers" Style="{StaticResource GroupHeader}" />
-                            <TextBlock TextWrapping="Wrap" FontSize="12.5" LineHeight="19" Foreground="{StaticResource TextSecondary}"
+                            <TextBlock TextWrapping="Wrap" FontSize="12.5" LineHeight="19" Foreground="{DynamicResource TextSecondary}"
                                        Text="Say “remember that…” and Nova keeps it across conversations; say “forget…” and it deletes it. Nova saves only when you ask, and after reading an email it asks before saving anything. Memories stay on this PC, encrypted. Cloud brains (Claude, Muse, OpenRouter…) see them too, except the ones you mark This PC only." />
                             <TextBlock x:Name="MemorySummary" TextWrapping="Wrap" Margin="0,10,0,0" FontSize="12.5"
-                                       Foreground="{StaticResource TextSecondary}" />
+                                       Foreground="{DynamicResource TextSecondary}" />
                             <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
                                 <Button x:Name="MemoryView" Content="View memories…" />
                             </StackPanel>
@@ -1499,7 +1528,7 @@
                     <Border Style="{StaticResource Card}">
                         <StackPanel>
                             <TextBlock Text="Watchers: Nova speaks up first" Style="{StaticResource GroupHeader}" />
-                            <TextBlock TextWrapping="Wrap" FontSize="12.5" LineHeight="19" Foreground="{StaticResource TextSecondary}"
+                            <TextBlock TextWrapping="Wrap" FontSize="12.5" LineHeight="19" Foreground="{DynamicResource TextSecondary}"
                                        Text="Nova can tell you things without being asked, as a small card by the tray. It never acts on its own: every button on a card runs only when you click it. Pause them all for an hour from the tray menu." />
                             <CheckBox x:Name="WatchersOn" Margin="0,12,0,0" Content="Let Nova tell me things without being asked" />
                             <StackPanel x:Name="WatcherList" Margin="22,8,0,0">
@@ -1510,12 +1539,12 @@
                                     <TextBox x:Name="BriefingTimeBox" Width="64" Margin="8,0,0,0" />
                                 </StackPanel>
                                 <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-                                    <TextBlock Text="Quiet hours from" VerticalAlignment="Center" Foreground="{StaticResource TextSecondary}" />
+                                    <TextBlock Text="Quiet hours from" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondary}" />
                                     <TextBox x:Name="QuietFromBox" Width="64" Margin="8,0,8,0" />
-                                    <TextBlock Text="to" VerticalAlignment="Center" Foreground="{StaticResource TextSecondary}" />
+                                    <TextBlock Text="to" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondary}" />
                                     <TextBox x:Name="QuietToBox" Width="64" Margin="8,0,0,0" />
                                 </StackPanel>
-                                <TextBlock TextWrapping="Wrap" Margin="0,6,0,0" FontSize="12" Foreground="{StaticResource TextSecondary}"
+                                <TextBlock TextWrapping="Wrap" Margin="0,6,0,0" FontSize="12" Foreground="{DynamicResource TextSecondary}"
                                            Text="Also quiet while a full-screen app, game or presentation is on, while the PC is locked, and during a Dotline focus session. The briefing waits until you're free; your own reminders still come, silently. Times are 24-hour, like 22:00." />
                             </StackPanel>
                         </StackPanel>
@@ -1524,10 +1553,10 @@
                     <Border Style="{StaticResource Card}">
                         <StackPanel>
                             <TextBlock Text="Agent team: ask an expert" Style="{StaticResource GroupHeader}" />
-                            <TextBlock TextWrapping="Wrap" FontSize="12.5" LineHeight="19" Foreground="{StaticResource TextSecondary}"
+                            <TextBlock TextWrapping="Wrap" FontSize="12.5" LineHeight="19" Foreground="{DynamicResource TextSecondary}"
                                        Text="Nova answers with your default brain. For something harder, say “ask Claude…”, “ask Muse…”, “ask ChatGPT…” or “ask the expert…”; just “ask Claude” hands over your last request. Only your words send anything out. The expert gets the recent chat, never memories marked This PC only, and its answers start with its name. Its actions still go through Sentinel." />
                             <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
-                                <TextBlock Text="“The expert” means" VerticalAlignment="Center" Foreground="{StaticResource TextSecondary}" />
+                                <TextBlock Text="“The expert” means" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondary}" />
                                 <ComboBox x:Name="TeamExpertPicker" Width="300" Margin="10,0,0,0">
                                     <ComboBoxItem Tag="auto" Content="Automatic (your cloud brain, or the first set up)" />
                                     <ComboBoxItem Tag="claude" Content="Claude (API key)" />
@@ -1538,14 +1567,14 @@
                                 </ComboBox>
                             </StackPanel>
                             <TextBlock x:Name="TeamStatus" TextWrapping="Wrap" Margin="0,8,0,0" FontSize="12.5"
-                                       Foreground="{StaticResource TextSecondary}" />
+                                       Foreground="{DynamicResource TextSecondary}" />
                         </StackPanel>
                     </Border>
 
                     <Border Style="{StaticResource Card}">
                         <StackPanel>
                             <TextBlock Text="Agents (MCP): let other AI agents use Beacon" Style="{StaticResource GroupHeader}" />
-                            <TextBlock TextWrapping="Wrap" FontSize="12.5" LineHeight="19" Foreground="{StaticResource TextSecondary}"
+                            <TextBlock TextWrapping="Wrap" FontSize="12.5" LineHeight="19" Foreground="{DynamicResource TextSecondary}"
                                        Text="Claude Desktop, Claude Code, Cursor and other agents that speak MCP can use Beacon's tools. Each new agent asks once. Everything goes through Sentinel: anything that can't be undone or leaves this PC asks you on a card, and after an agent reads your email, its other actions ask too. What an agent reads goes to that agent's provider; memories marked This PC only never do." />
                             <CheckBox x:Name="McpOn" Margin="0,12,0,0" Content="Let AI agents on this PC use Beacon's tools" />
                             <StackPanel x:Name="McpPanel" Margin="22,8,0,0">
@@ -1554,10 +1583,10 @@
                                 <CheckBox x:Name="McpMemory" Margin="0,6,0,0" Content="Memory: recall shared memories (saving one asks you)" />
                                 <CheckBox x:Name="McpEmail" Margin="0,6,0,0" Content="Email, read-only: check and read the inbox" />
                                 <TextBlock x:Name="McpAgents" TextWrapping="Wrap" Margin="0,10,0,0" FontSize="12.5"
-                                           Foreground="{StaticResource TextSecondary}" />
+                                           Foreground="{DynamicResource TextSecondary}" />
                                 <Button x:Name="McpForgetAgents" Content="Forget allowed agents" HorizontalAlignment="Left" Margin="0,6,0,0" />
                                 <TextBlock Text="Add Beacon to your agent's MCP settings. For Claude Desktop, paste this into claude_desktop_config.json:"
-                                           TextWrapping="Wrap" Margin="0,14,0,4" FontSize="12.5" Foreground="{StaticResource TextSecondary}" />
+                                           TextWrapping="Wrap" Margin="0,14,0,4" FontSize="12.5" Foreground="{DynamicResource TextSecondary}" />
                                 <TextBox x:Name="McpSnippet" IsReadOnly="True" FontFamily="Cascadia Mono, Consolas" FontSize="12"
                                          TextWrapping="NoWrap" HorizontalScrollBarVisibility="Auto" />
                                 <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
@@ -1583,7 +1612,7 @@
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
-                            <Border Width="230" Height="230" CornerRadius="12" Background="#FF0E1016" Margin="0,0,20,0">
+                            <Border Width="230" Height="230" CornerRadius="10" Background="#FF101012" Margin="0,0,20,0">
                                 <pet:NovaPet3D x:Name="AvatarPreview" Width="220" Height="220" />
                             </Border>
                             <StackPanel Grid.Column="1">
@@ -1628,13 +1657,13 @@
                             <TextBlock Style="{StaticResource Caption}"
                                        Text="“What's this?”, “where do I click to…?”, “explain this chart”: Kai takes a screenshot of the screen your pointer is on, sends it to your brain (Claude, OpenRouter, Claude Code or ChatGPT; not the model on this PC, which can't see), then points at the answer on your real screen. Only when you ask; the screenshot isn't saved." />
                             <TextBlock Text="With Nova on screen" Style="{StaticResource GroupHeader}" Margin="0,16,0,6" />
-                            <TextBlock TextWrapping="Wrap" Foreground="{StaticResource TextSecondary}" FontSize="12.5" LineHeight="19">
-                                <Run FontWeight="Normal" Foreground="{StaticResource TextPrimary}" Text="Ctrl+M" /> or click Kai: listen hands-free (again). A tap of the talk key: type to Kai.<LineBreak />
-                                <Run FontWeight="Normal" Foreground="{StaticResource TextPrimary}" Text="Right-click" />, <Run FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" Text="Ctrl+Alt+N" />, or say “bye”: it leaves.<LineBreak />
+                            <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource TextSecondary}" FontSize="12.5" LineHeight="19">
+                                <Run FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" Text="Ctrl+M" /> or click Kai: listen hands-free (again). A tap of the talk key: type to Kai.<LineBreak />
+                                <Run FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" Text="Right-click" />, <Run FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" Text="Ctrl+Alt+N" />, or say “bye”: it leaves.<LineBreak />
                                 Change the keys on the Shortcuts page: “Call Nova” and “Send Nova Away”.<LineBreak /><LineBreak />
-                                <Run FontWeight="Normal" Foreground="{StaticResource TextPrimary}" Text="Rewrite selected text" />: select it, then say “fix it”, “rewrite it” (the prompt ring opens), “rewrite it as a research prompt”, “make it shorter” or “translate it to Spanish”. Ctrl+Z undoes it.<LineBreak />
-                                <Run FontWeight="Normal" Foreground="{StaticResource TextPrimary}" Text="Ask about your screen" />: “what's this?”, “where do I click to turn on backups?”, “what does this error mean?”. Kai circles the right things on your screen and walks over to each; you can keep clicking while it shows you.<LineBreak />
-                                <Run FontWeight="Normal" Foreground="{StaticResource TextPrimary}" Text="Learn by drawing" />: say “explain…”, “draw a mind map of…”, “timeline of…”, “cutaway of…”, “3D illustration of…”, “compare X and Y”. Kai draws it in a panel in the corner of your screen (the Drawing page sets where, how big and how it looks) and talks it through. Click for the next step, “tell me more about…” to go deeper, “got it” or Esc to close.
+                                <Run FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" Text="Rewrite selected text" />: select it, then say “fix it”, “rewrite it” (the prompt ring opens), “rewrite it as a research prompt”, “make it shorter” or “translate it to Spanish”. Ctrl+Z undoes it.<LineBreak />
+                                <Run FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" Text="Ask about your screen" />: “what's this?”, “where do I click to turn on backups?”, “what does this error mean?”. Kai circles the right things on your screen and walks over to each; you can keep clicking while it shows you.<LineBreak />
+                                <Run FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" Text="Learn by drawing" />: say “explain…”, “draw a mind map of…”, “timeline of…”, “cutaway of…”, “3D illustration of…”, “compare X and Y”. Kai draws it in a panel in the corner of your screen (the Drawing page sets where, how big and how it looks) and talks it through. Click for the next step, “tell me more about…” to go deeper, “got it” or Esc to close.
                             </TextBlock>
                         </StackPanel>
                     </Border>
@@ -1658,22 +1687,22 @@
                                 <TextBlock Text="Panel width" Style="{StaticResource Label}" />
                                 <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
                                     <Slider x:Name="DrawWidth" Minimum="0.3" Maximum="0.9" TickFrequency="0.05" IsSnapToTickEnabled="True" Width="220" />
-                                    <TextBlock x:Name="DrawWidthValue" Margin="12,0,0,0" VerticalAlignment="Center" Foreground="{StaticResource TextSecondary}" />
+                                    <TextBlock x:Name="DrawWidthValue" Margin="12,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondary}" />
                                 </StackPanel>
                                 <TextBlock Text="Panel height" Style="{StaticResource Label}" />
                                 <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
                                     <Slider x:Name="DrawHeight" Minimum="0.35" Maximum="1" TickFrequency="0.05" IsSnapToTickEnabled="True" Width="220" />
-                                    <TextBlock x:Name="DrawHeightValue" Margin="12,0,0,0" VerticalAlignment="Center" Foreground="{StaticResource TextSecondary}" />
+                                    <TextBlock x:Name="DrawHeightValue" Margin="12,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondary}" />
                                 </StackPanel>
                                 <TextBlock Text="Background" Style="{StaticResource Label}" />
                                 <StackPanel Orientation="Horizontal">
                                     <Slider x:Name="DrawOpacity" Minimum="0.6" Maximum="1" TickFrequency="0.02" IsSnapToTickEnabled="True" Width="220" />
-                                    <TextBlock x:Name="DrawOpacityValue" Margin="12,0,0,0" VerticalAlignment="Center" Foreground="{StaticResource TextSecondary}" />
+                                    <TextBlock x:Name="DrawOpacityValue" Margin="12,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondary}" />
                                 </StackPanel>
                             </StackPanel>
                             <StackPanel Grid.Column="1" Margin="20,0,0,0">
                                 <TextBlock Text="On your screen" Style="{StaticResource Label}" />
-                                <Border CornerRadius="12" Background="#FF0E1016" Padding="10">
+                                <Border CornerRadius="8" Background="#FF0B0C0E" Padding="10">
                                     <ContentControl x:Name="DrawPreview" Height="190" />
                                 </Border>
                                 <Button x:Name="DrawTry" Content="Try a sample drawing" HorizontalAlignment="Left" Margin="0,10,0,0" Padding="14,6" />
@@ -1756,7 +1785,7 @@
                                 <Button x:Name="EmailTest" Content="Test sign-in" Margin="0,0,8,0" />
                                 <Button x:Name="EmailForget" Content="Remove account" />
                                 <TextBlock x:Name="EmailStatus" Margin="14,0,0,0" VerticalAlignment="Center" TextWrapping="Wrap" MaxWidth="320"
-                                           Foreground="{StaticResource TextSecondary}" FontSize="12.5" />
+                                           Foreground="{DynamicResource TextSecondary}" FontSize="12.5" />
                             </StackPanel>
                             <TextBlock Style="{StaticResource Caption}" Margin="0,12,0,0"
                                        Text="Nova reads your inbox directly from your mail server (IMAP), so it's free and nothing passes through anyone else. It only reads: nothing is marked as read, moved, deleted or sent. Replies open as a draft that you send yourself. The password is encrypted for your Windows account and never leaves this PC except to sign in to your mail server." />
@@ -1767,28 +1796,28 @@
 
                     <Border Style="{StaticResource Card}" Opacity="0.55">
                         <DockPanel>
-                            <TextBlock Text="COMING SOON" DockPanel.Dock="Right" FontSize="10.5" FontWeight="Normal" Foreground="{StaticResource TextTertiary}" VerticalAlignment="Top" />
+                            <TextBlock Text="COMING SOON" DockPanel.Dock="Right" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource TextTertiary}" VerticalAlignment="Top" />
                             <StackPanel>
                                 <TextBlock Text="Calendar" Style="{StaticResource GroupHeader}" />
-                                <TextBlock Foreground="{StaticResource TextSecondary}" FontSize="12.5" TextWrapping="Wrap" Text="“What's on tomorrow?” Your events, read-only." />
+                                <TextBlock Foreground="{DynamicResource TextSecondary}" FontSize="12.5" TextWrapping="Wrap" Text="“What's on tomorrow?” Your events, read-only." />
                             </StackPanel>
                         </DockPanel>
                     </Border>
                     <Border Style="{StaticResource Card}" Opacity="0.55">
                         <DockPanel>
-                            <TextBlock Text="COMING SOON" DockPanel.Dock="Right" FontSize="10.5" FontWeight="Normal" Foreground="{StaticResource TextTertiary}" VerticalAlignment="Top" />
+                            <TextBlock Text="COMING SOON" DockPanel.Dock="Right" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource TextTertiary}" VerticalAlignment="Top" />
                             <StackPanel>
                                 <TextBlock Text="Notes and tasks" Style="{StaticResource GroupHeader}" />
-                                <TextBlock Foreground="{StaticResource TextSecondary}" FontSize="12.5" TextWrapping="Wrap" Text="“Add milk to my list.” Your notes and to-dos." />
+                                <TextBlock Foreground="{DynamicResource TextSecondary}" FontSize="12.5" TextWrapping="Wrap" Text="“Add milk to my list.” Your notes and to-dos." />
                             </StackPanel>
                         </DockPanel>
                     </Border>
                     <Border Style="{StaticResource Card}" Opacity="0.55">
                         <DockPanel>
-                            <TextBlock Text="COMING SOON" DockPanel.Dock="Right" FontSize="10.5" FontWeight="Normal" Foreground="{StaticResource TextTertiary}" VerticalAlignment="Top" />
+                            <TextBlock Text="COMING SOON" DockPanel.Dock="Right" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource TextTertiary}" VerticalAlignment="Top" />
                             <StackPanel>
                                 <TextBlock Text="More add-ons" Style="{StaticResource GroupHeader}" />
-                                <TextBlock Foreground="{StaticResource TextSecondary}" FontSize="12.5" TextWrapping="Wrap" Text="Room for future integrations, each with its own on/off switch here." />
+                                <TextBlock Foreground="{DynamicResource TextSecondary}" FontSize="12.5" TextWrapping="Wrap" Text="Room for future integrations, each with its own on/off switch here." />
                             </StackPanel>
                         </DockPanel>
                     </Border>
@@ -1803,9 +1832,9 @@
                     <Border Style="{StaticResource Card}">
                         <StackPanel>
                             <TextBlock Text="How it works" Style="{StaticResource GroupHeader}" />
-                            <TextBlock TextWrapping="Wrap" Foreground="{StaticResource TextSecondary}" FontSize="12.5" LineHeight="19">
+                            <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource TextSecondary}" FontSize="12.5" LineHeight="19">
                                 1. Select the text in any app: a chat box, a document, an email.<LineBreak />
-                                2. Press <Run FontWeight="Normal" Foreground="{StaticResource TextPrimary}" Text="Ctrl+Alt+P" /> (change it on the Shortcuts page: “Shape Prompt”).<LineBreak />
+                                2. Press <Run FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" Text="Ctrl+Alt+P" /> (change it on the Shortcuts page: “Shape Prompt”).<LineBreak />
                                 3. Pick a slice, or press its number: Build, Fix, Workflow, Research, Write, Explain, Plan, or Clean up.<LineBreak />
                                 4. The rewritten prompt replaces your selection. Ctrl+Z puts your words back.
                             </TextBlock>
@@ -1817,7 +1846,7 @@
                     <Border Style="{StaticResource Card}">
                         <StackPanel>
                             <TextBlock Text="AI model" Style="{StaticResource GroupHeader}" />
-                            <TextBlock TextWrapping="Wrap" Foreground="{StaticResource TextSecondary}" FontSize="12.5"
+                            <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource TextSecondary}" FontSize="12.5"
                                        Text="The ring uses the free model on this PC, the same one Nova can use. Download and pick it on the Brain page, under On this PC. Without one, the ring lays your words out in the chosen structure, with questions for the rest." />
                             <Button x:Name="PromptRingGoBrain" Content="Open Brain" HorizontalAlignment="Left" Margin="0,12,0,0" />
                         </StackPanel>
@@ -1876,16 +1905,18 @@
                     </Border>
                 </StackPanel>
             </Grid>
-        </ScrollViewer>
+            </ScrollViewer>
+        </Grid>
 
         <!-- ============================ footer ============================ -->
-        <Border Grid.Row="1" Grid.Column="1"
-                BorderBrush="{StaticResource Divider}" BorderThickness="0,1,0,0"
-                Padding="30,14">
+        <Border Grid.Row="2"
+                BorderBrush="{DynamicResource Divider}" BorderThickness="0,1,0,0"
+                Background="{DynamicResource FieldBg}"
+                Padding="30,12">
             <Grid>
                 <TextBlock x:Name="FooterStatus"
                            VerticalAlignment="Center"
-                           Foreground="{StaticResource TextTertiary}"
+                           Foreground="{DynamicResource TextTertiary}"
                            FontSize="12" />
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                     <Button x:Name="CancelButton" Content="Close" Width="96" Margin="0,0,10,0" />
