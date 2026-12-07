@@ -150,14 +150,19 @@ Both keys are trusted by every installed client until a new build replaces them.
 | 2026-12-06 | **v0.9.5 published through the old unsigned update check**, built by the unpinned workflow on `main`, pushed with the broad shared `gh` token (still has `delete_repo`), before Vardhan had installed the draft and checked Settings on Windows. | Vardhan's "go for 9.5" for a UI-only release; signing keys do not exist yet. | Hashes matched CI log and `SHA256SUMS.txt` (Guardian), two styles-only PASSes on `ab2bdd4`. No signature; first real render happens after release. Fix path = v0.9.6 via the draft flow. **Status: published 2026-12-06, release later deleted** (tag kept). |
 | 2026-12-07 | **v0.9.6 tagged by an agent** (Claude Code, at Vardhan's in-chat request) **straight from `main`, without a PR or Guardian review**: commit `0db51e4` pushed to `main`, then tag `v0.9.6`. CI built it as a draft. | The agent hadn't read this runbook yet. | None public: draft only, never published or signed. But `main` still had the five unbuilt Settings restyle commits (`fd936a5`..`ab2bdd4`): **built from `0db51e4` and run on Windows, its Settings window throws on open** (same as 0.9.5). **Do not publish the v0.9.6 draft**; version 0.9.6 is spent. Fix = v0.9.7 via this runbook. |
 | 2026-12-07 | Root cause of the 0.9.5 (and 0.9.6) Settings failure, reproduced on Windows: `XamlParseException: Cannot find resource named 'WindowBg'` in `SettingsWindow.InitializeComponent`. The "(unbuilt)" Aaru/slate restyle of `SettingsWindow.xaml` refers to a `WindowBg` resource the window can't resolve, and went out without the window ever being opened. | | v0.9.7 replaces that XAML; its Settings was opened and rendered on Windows (deck, pages; Tactical, Classic, HUD) before the PR. Lesson for the checklist: open every changed window on Windows before tagging. |
-| 2026-12-07 | **v0.9.6 and v0.9.7 published by Vardhan outside the board flow.** v0.9.7 confirmed ("9.7 done"). This supersedes the v0.9.6 row above, which recorded it as a never-published draft. | Vardhan's call. | **No Guardian review before release.** Review afterwards: t_2c4163bd at `9598779`, 0 blocking. |
+| 2026-12-07 | **v0.9.6 and v0.9.7 published outside the board flow; the release was created by `github-actions[bot]` from tag `v0.9.7`.** Vardhan's reply when asked: "9.7 done". Who published is not explicitly confirmed. This supersedes the v0.9.6 row above, which recorded it as a never-published draft. | Vardhan's call. | **No Guardian review before release.** Review afterwards: t_2c4163bd at `9598779`, 0 blocking. |
 | 2026-12-07 | **Releases v0.9.3 to v0.9.6 deleted, tags kept.** | Unknown. | Who deleted them is not confirmed. Versions stay spent. |
 | 2026-12-07 | **No v0.9.8, per Vardhan:** "don't build any new tag; 9.7 works with all features, go ahead with that". v0.9.7 is the shipping build with the **known open risks** below, all accepted ("no v0.9.8 per Vardhan, 2026-12-07"). Next free version: v0.9.8. | Vardhan's decision. | See the risk list below. |
 
 **Known open risks in v0.9.7 (accepted, not fixed):**
-1. `powershell.exe` and `Dism.exe` launched by bare name from the elevated helper (`PcCareAdmin.cs:253`, `:262`).
-2. Delete race (TOCTOU) in `C:\Windows\Temp`.
-3. The elevated binary sits in a user-writable per-user install folder.
-4. Destructive actions have no confirmation.
-5. No audit log for admin jobs.
-6. Crash log has no size cap.
+1. `powershell.exe` and `Dism.exe` launched by bare name from the elevated helper (`PcCareAdmin.cs:253`, `:262`). Review: by the next release that touches PcCareAdmin.cs, or 2027-03-07, whichever comes first.
+2. Delete race (TOCTOU) in `C:\Windows\Temp`. Review: by the next release that touches PcCareAdmin.cs, or 2027-03-07, whichever comes first.
+3. The elevated binary sits in a user-writable per-user install folder. Review: by the next release that touches PcCareAdmin.cs, or 2027-03-07, whichever comes first.
+4. Destructive actions have no confirmation. Review: by the next release that touches PcCareAdmin.cs, or 2027-03-07, whichever comes first.
+5. No audit log for admin jobs. Review: by the next release that touches PcCareAdmin.cs, or 2027-03-07, whichever comes first.
+6. Crash log has no size cap. Review: by the next release that touches PcCareAdmin.cs, or 2027-03-07, whichever comes first.
+
+**Open items:**
+- Not yet reviewed: the Brain page, `CardDeck.cs` and the other Settings files. N4 is in the risk list.
+- Smaller notes: update services may be left stopped if the cache script times out; the Recycle Bin is emptied with no confirmation.
+- Install location (per-user vs an opt-in Program Files install) is an OPEN decision, to be settled with the signed-update design.
