@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://srivardhanmuchkuri.cloud/NovaShieldHUD/sitemap.xml

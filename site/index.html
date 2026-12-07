@@ -1,250 +1,430 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-look="tactical">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NovaShield HUD: a tactical HUD for your Windows desktop</title>
-  <meta name="description" content="An Alt+Space launcher, and widgets on your wallpaper for Windows. One look everywhere. Everything stays on your PC.">
-  <meta property="og:title" content="NovaShield HUD">
-  <meta property="og:description" content="A tactical HUD for your Windows desktop: a launcher and wallpaper widgets.">
-  <meta property="og:image" content="img/focus-timer.png">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>NovaShield HUD: free Windows launcher, AI assistant and PC care</title>
+  <meta name="description" content="Press Alt+Space to find any app, file or site, or just say what you want. A free Windows launcher with an AI assistant, PC cleanup, widgets and a file converter.">
+  <meta name="theme-color" content="#17181A">
+  <link rel="canonical" href="https://srivardhanmuchkuri.cloud/NovaShieldHUD/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NovaShield HUD: free Windows launcher, AI assistant and PC care">
+  <meta property="og:description" content="Your whole PC, one keystroke away. A free Windows launcher with an AI assistant, PC care, widgets and a file converter.">
+  <meta property="og:url" content="https://srivardhanmuchkuri.cloud/NovaShieldHUD/">
+  <meta property="og:image" content="https://srivardhanmuchkuri.cloud/NovaShieldHUD/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NovaShield HUD: free Windows launcher, AI assistant and PC care">
+  <meta name="twitter:description" content="Your whole PC, one keystroke away. A free Windows launcher with an AI assistant, PC care, widgets and a file converter.">
+  <meta name="twitter:image" content="https://srivardhanmuchkuri.cloud/NovaShieldHUD/img/og.png">
   <link rel="icon" href="img/icon-64.png">
   <link rel="apple-touch-icon" href="img/icon-180.png">
   <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
-<body>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="#top"><img src="img/icon-64.png" alt="" width="28" height="28"><span>NovaShield <b>HUD</b></span></a>
-    <nav class="links" aria-label="Sections">
-      <a href="#how">How it works</a>
-      <a href="#modules">Modules</a>
-      <a href="#sponsor">Sponsor</a>
+    <a class="brand" href="#top"><img src="img/icon-64.png" alt="" width="28" height="28"><span>NOVASHIELD <b>HUD</b></span></a>
+    <nav class="links" id="nav-links" aria-label="Sections">
+      <a href="#features">Features</a>
+      <a href="#usage">How to use</a>
+      <a href="#pc-care">PC Care</a>
+      <a href="#nova">Nova &amp; AI</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#download">Download</a>
+      <a href="#support">Support</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <div class="nav-cta">
-      <a class="gh" href="https://github.com/muchkurisrivardhan/vantage" aria-label="Star on GitHub">
-        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-        <span>Star</span><span class="stars" id="stars" hidden></span>
-      </a>
-      <a class="btn btn-sm" href="#download">Download</a>
-    </div>
+    <a class="chip-link" id="rel-chip" href="https://github.com/muchkurisrivardhan/NovaShieldHUD/releases" target="_blank" rel="noopener noreferrer">LATEST</a>
+    <a class="btn btn-primary btn-sm nav-dl" href="#download">Download</a>
+    <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
   </div>
 </header>
 
-<main id="top">
+<main id="main">
 
-  <!-- ============================== hero ============================== -->
-  <section class="hero">
-    <div class="wrap hero-in">
-      <div class="hero-copy">
-        <p class="kicker">For Windows 10 and 11</p>
-        <h1>Type.<br>Glance.<br><span class="grad">Focus.</span></h1>
-        <p class="lede">A tactical HUD for your Windows desktop: an <kbd>Alt</kbd>+<kbd>Space</kbd> launcher and widgets that live on your wallpaper. One look everywhere. No account, no telemetry: it all runs on your PC.</p>
-        <div class="cta">
-          <a class="btn" href="#download">Choose a download</a>
-          <a class="btn btn-ghost" href="#modules">See what's inside</a>
-        </div>
-        <p class="meta"><span>Preview</span> · Windows 10/11 · x64 &amp; ARM64 · Free</p>
+<section class="hero" aria-labelledby="h-hero">
+  <span class="brk tl" aria-hidden="true"></span><span class="brk tr" aria-hidden="true"></span><span class="brk bl" aria-hidden="true"></span><span class="brk br" aria-hidden="true"></span>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="hud-tag">// SYS_01 &nbsp;[ ACTIVE ]</p>
+      <h1 id="h-hero">Your whole PC, one keystroke away.</h1>
+      <p class="lede">Press Alt+Space to find any app, file or site, or just say what you want: “turn the volume to 40 and dim the screen.” It includes an AI assistant that can run free on your PC, PC cleanup, desktop widgets and a file converter, all in one free app.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://github.com/muchkurisrivardhan/NovaShieldHUD/releases/latest/download/NovaShieldHUD-Setup-x64.exe">Windows x64</a>
+        <a class="btn btn-secondary" href="https://github.com/muchkurisrivardhan/NovaShieldHUD/releases/latest/download/NovaShieldHUD-Setup-arm64.exe">Windows ARM64</a>
+        <span class="tip-wrap">
+          <button class="tip-btn" type="button" aria-describedby="tip" aria-expanded="false" id="tip-btn">Which one do I need?</button>
+          <span class="tip" id="tip" role="tooltip">x64 is most PCs. ARM64 is for Snapdragon / Copilot+ PCs. Check Settings &gt; System &gt; About &gt; “System type”.</span>
+        </span>
       </div>
-
-      <!-- Try it: a working mock of the launcher -->
-      <div class="tryit" id="tryit" data-style="tactical">
-        <div class="tryit-head">
-          <span class="tag">Try it here</span>
-          <div class="styles" role="radiogroup" aria-label="Launcher style">
-            <button role="radio" aria-checked="true" data-style="tactical">Tactical</button>
-            <button role="radio" aria-checked="false" data-style="hud">HUD</button>
-            <button role="radio" aria-checked="false" data-style="crt">Retro CRT</button>
-            <button role="radio" aria-checked="false" data-style="cyberpunk">Cyberpunk</button>
-            <button role="radio" aria-checked="false" data-style="mono">Mono</button>
-          </div>
-        </div>
-        <div class="bar">
-          <div class="bar-head"><span class="ring" aria-hidden="true"></span><span class="bar-title">BEACON <i>//</i> COMMAND</span><span class="bar-time" id="clock">--:--</span></div>
-          <label class="query">
-            <span class="sr">Type a command</span>
-            <input id="q" type="text" autocomplete="off" spellcheck="false" placeholder="Enter command: apps, files, sites, or ? for Claude">
-          </label>
-          <ul class="results" id="results" role="listbox" aria-label="Results"></ul>
-          <div class="bar-foot"><span>↑↓ to choose · Enter to run</span><span id="status"></span></div>
-        </div>
-        <p class="tryit-hint">Try <button class="chip" data-try="turn the volume to 40 and dim the screen">turn the volume to 40 and dim the screen</button> <button class="chip" data-try="12*8+4">12*8+4</button> <button class="chip" data-try="focus 25">focus 25</button> <button class="chip" data-try="? plan my week">? plan my week</button></p>
+      <p class="hud-tag dim strip">FREE · ON-PC AI NEEDS NO ACCOUNT · x64 + ARM64 <span id="strip-ver"></span></p>
+    </div>
+    <div class="hero-mock">
+      <div class="launcher hud-card" aria-label="Launcher bar demo">
+        <div class="l-row"><span class="l-ic" aria-hidden="true">⌕</span><span class="l-type" id="typer" aria-live="off"></span><span class="caret" aria-hidden="true"></span></div>
+        <div class="l-res" aria-hidden="true"><span>Open</span><span>Files</span><span>Web</span></div>
       </div>
+      <p class="keycap-row"><kbd>Alt</kbd><span>+</span><kbd>Space</kbd></p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ============================ steps ============================ -->
-  <section class="section" id="how">
-    <div class="wrap">
-      <p class="eyebrow">How it works</p>
-      <h2>Three keys between you and anything</h2>
-      <ol class="steps">
-        <li><span class="num">1</span><h3>Press <kbd>Alt</kbd>+<kbd>Space</kbd></h3><p>The launcher drops in over whatever you're doing, ready to type. <kbd>Alt</kbd>+<kbd>M</kbd> opens it already listening.</p></li>
-        <li><span class="num">2</span><h3>Type, or just say it</h3><p>Part of an app, file or window name, a sum, or a whole sentence like "turn the volume to 75 and dim the screen". Voice is transcribed on your PC.</p></li>
-        <li><span class="num">3</span><h3>Enter</h3><p>It runs. Anything that closes, deletes or shuts down waits for a second keystroke first (on by default), whoever proposed it.</p></li>
-      </ol>
+<section class="band" aria-label="How it works">
+  <div class="wrap keys">
+    <div class="key"><span class="hud-tag">// 01</span><h3>Press Alt+Space.</h3><p>The bar appears wherever you are.</p></div>
+    <div class="key"><span class="hud-tag">// 02</span><h3>Type, or just say it.</h3><p>Apps, files, sites, commands, or whole sentences.</p></div>
+    <div class="key"><span class="hud-tag">// 03</span><h3>Enter.</h3><p>Done. Anything that can’t be undone asks you first.</p></div>
+  </div>
+</section>
+
+<section class="section" id="features" aria-labelledby="h-deck">
+  <div class="wrap">
+    <p class="hud-tag">// SYS_02</p>
+    <h2 id="h-deck">Control Deck // 18 modules</h2>
+    <p class="sub">Settings is a swipeable, endless card deck. Open any card to see the real page.</p>
+    <div class="chips" role="group" aria-label="Jump to group">
+      <button type="button" class="chip" data-group="BEACON">Beacon</button>
+      <button type="button" class="chip" data-group="APPS">Apps</button>
+      <button type="button" class="chip" data-group="AI">AI</button>
     </div>
-  </section>
-
-  <!-- ============================ modules ============================ -->
-  <section class="section alt" id="modules">
-    <div class="wrap">
-      <p class="eyebrow">Modules</p>
-      <h2>Two parts, one look</h2>
-      <p class="sub">Install once and configure everything from one Settings window. Change the style there and the widgets follow.</p>
-      <div class="cards3">
-        <article class="card">
-          <div class="card-art art-beacon" aria-hidden="true">
-            <div class="mini-bar"><span></span>Enter command…</div>
-            <div class="mini-row on">Visual Studio Code<em>APP</em></div>
-            <div class="mini-row">Set volume 40% · Dim screen<em>SENTENCE</em></div>
-            <div class="mini-row">Ask Claude: plan my week<em>CLAUDE</em></div>
-          </div>
-          <h3>Beacon <span>launcher</span></h3>
-          <ul>
-            <li>Apps, files, windows, sites and system commands</li>
-            <li>Whole sentences, understood on your PC</li>
-            <li>Local voice (Whisper), timers and reminders</li>
-            <li>Claude for anything else, with your own key</li>
-          </ul>
-        </article>
-        <article class="card">
-          <div class="card-art"><img src="img/focus-timer.png" alt="The focus timer widget: a dial of dots counting down a session" loading="lazy"></div>
-          <h3>Dotline <span>desktop widgets</span></h3>
-          <ul>
-            <li>Your life and goals as dots: weeks, months or years</li>
-            <li>Focus timer with a session log and 7-day history</li>
-            <li>Time-zone dots on a world-map wallpaper</li>
-            <li>Under every window, still there after Win+D</li>
-          </ul>
-        </article>
-      </div>
+    <div class="deck" id="deck" role="region" aria-roledescription="carousel" aria-label="Control Deck modules" tabindex="0">
+      <button class="deck-nav prev" id="deck-prev" type="button" aria-label="Previous module">‹</button>
+      <div class="deck-track" id="deck-track"></div>
+      <button class="deck-nav next" id="deck-next" type="button" aria-label="Next module">›</button>
     </div>
-  </section>
+    <p class="hud-tag dim center" id="deck-count" aria-live="polite">MODULE 01 / 18</p>
+  </div>
+</section>
 
-  <!-- ============================ features ============================ -->
-  <section class="section alt">
-    <div class="wrap">
-      <p class="eyebrow">Built in</p>
-      <h2>What NovaShield HUD does</h2>
-      <div class="grid">
-        <div class="feat"><h3>Six looks</h3><p>Tactical, HUD, Classic, Cyberpunk, Retro CRT and Minimal mono, plus any accent colour. The launcher and widgets switch together.</p></div>
-        <div class="feat"><h3>Plain English</h3><p>"Turn the volume to 75 and dim the screen" runs as two steps, worked out on your PC without a model.</p></div>
-        <div class="feat"><h3>Voice on your PC</h3><p>Speak instead of typing. Whisper transcribes on your machine; the audio never leaves it.</p></div>
-        <div class="feat"><h3>Claude when you want it</h3><p>Start with <kbd>?</kbd> for anything else. Claude can only use Beacon's own commands, and destructive ones ask you first.</p></div>
-        <div class="feat"><h3>Focus and time</h3><p>A focus timer on your desktop, its countdown in the launcher, and time zones you can hover on the wallpaper map.</p></div>
-        <div class="feat"><h3>Private</h3><p>No account, no telemetry, no ads. Settings stay in your profile; your API key is encrypted with Windows.</p></div>
-        <div class="feat"><h3>Light on your PC</h3><p>Ambient animations run at a low frame rate and shadows sit on static layers, so the widgets idle at a few percent of one core.</p></div>
-        <div class="feat"><h3>No hacks</h3><p>No injection, no hooks, no patched system files. Only documented Windows features, and no admin rights for the apps.</p></div>
-      </div>
+<section class="section" id="usage" aria-labelledby="h-use">
+  <div class="wrap">
+    <p class="hud-tag">// SYS_02B</p>
+    <h2 id="h-use">Keys &amp; how to use it</h2>
+    <p class="sub">Every shortcut below is a default you can change in Settings. Open Settings from the Beacon tray icon (<i>Settings…</i>).</p>
+    <div class="keys-grid">
+      <div class="hud-card krow"><kbd>Alt</kbd><kbd>Space</kbd><p><b>Open the launcher.</b> Type an app, file, site, command or a whole sentence, then Enter. Anything that can’t be undone waits for a second Enter.</p></div>
+      <div class="hud-card krow"><kbd>Alt</kbd><kbd>M</kbd><p><b>Open the launcher listening.</b> Speak instead of typing (Whisper runs on your PC).</p></div>
+      <div class="hud-card krow"><kbd>Ctrl</kbd><kbd>M</kbd><p><b>Bring up Nova (Kai).</b> Kai appears beside your cursor and listens.</p></div>
+      <div class="hud-card krow"><kbd>Hold Ctrl+Alt</kbd><p><b>Push-to-talk.</b> Hold, speak, let go to send. A quick tap opens a small box to type to Kai. Change it to Right Ctrl, or turn it off, on the Avatar page.</p></div>
+      <div class="hud-card krow"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>N</kbd><p><b>Send Kai away</b> and clear anything Kai pointed at on your screen.</p></div>
+      <div class="hud-card krow"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>P</kbd><p><b>Prompt Ring.</b> Select text in any app, press it, pick a style. Needs the free model on this PC (Settings &gt; Prompt Ring).</p></div>
+      <div class="hud-card krow"><kbd>Hold Ctrl</kbd><p><b>Filee.</b> Drag a file, drop it on a format in the ring at your cursor. Start Filee from Settings &gt; Filee.</p></div>
+      <div class="hud-card krow"><kbd>?</kbd><p><b>In the launcher, ask the AI.</b> Starts with a question mark: the brain chosen on the Brain page answers.</p></div>
     </div>
-  </section>
+    <h3 class="h-sm">Settings control deck</h3>
+    <ul class="ticks">
+      <li>Each setting is a card on an endless carousel: swipe or drag, mouse wheel, touchpad sideways swipe, <kbd class="k-sm">←</kbd> <kbd class="k-sm">→</kbd>, <kbd class="k-sm">Home</kbd>, <kbd class="k-sm">End</kbd> or the side buttons.</li>
+      <li>Click a side card to bring it to the middle. Click the middle card, or press Enter or Space, to open its page.</li>
+      <li>On a page: <b>BACK</b>, <kbd class="k-sm">Esc</kbd> or <kbd class="k-sm">Alt</kbd>+<kbd class="k-sm">←</kbd> returns to the deck; previous / next buttons step through pages.</li>
+      <li>Four corner panels: <b>System overview</b> (CPU, memory, storage, with Boost and Scan &amp; clean), <b>Quick toggles</b>, <b>Look</b> and <b>Status</b>. They hide in a small window.</li>
+    </ul>
+  </div>
+</section>
 
-  <!-- ============================ download ============================ -->
-  <section class="section" id="download">
-    <div class="wrap">
-      <p class="eyebrow">Download</p>
-      <h2>Choose a download</h2>
-      <p class="sub">One installer sets up the launcher and the widgets together. It installs for you only, with no admin prompt and nothing else to download. Later updates are one click: Beacon Settings → General → <b>Check for updates</b>.</p>
-      <div class="dl">
-        <div class="dl-card">
-          <h3>Windows <span>x64</span></h3>
-          <p>Most desktops and laptops (Intel and AMD).</p>
-          <a class="btn btn-disabled dl-link" data-asset="NovaShieldHUD-Setup-x64.exe" aria-disabled="true">Coming soon</a>
+<section class="section pillar" id="find" aria-labelledby="h-find">
+  <div class="wrap two">
+    <div class="copy">
+      <p class="hud-tag">// FIND &amp; DO</p>
+      <h2 id="h-find">Find anything. Do anything.</h2>
+      <p>Apps, files, sites and commands from one bar. Type a whole sentence and Beacon carries it out on your PC, offline. Make your own commands and give any of them a shortcut.</p>
+      <ul class="ticks"><li>Plain English: “open youtube and search for lo-fi”</li><li>Commands, Shortcuts and Custom Commands</li><li>Search &amp; Index, instant with Everything if installed</li></ul>
+    </div>
+    <figure class="frame hud-card"><picture><source srcset="img/18-plain-english.webp" type="image/webp"><img src="img/18-plain-english.png" width="1000" height="722" loading="lazy" decoding="async" alt="Plain English settings page in Beacon, with example sentences"></picture></figure>
+  </div>
+</section>
+
+<section class="section pillar rev" id="pc-care" aria-labelledby="h-care">
+  <div class="wrap two">
+    <div class="copy">
+      <p class="hud-tag">// PC CARE</p>
+      <h2 id="h-care">A faster PC, without the scary cleaner.</h2>
+      <p>A health score, then one click. See exactly what will be removed before anything is. Boost memory without touching the app you’re in, pick a power mode, tame startup apps. Nothing is sent anywhere.</p>
+      <div class="care-demo hud-card" id="care">
+        <div class="gauge-wrap">
+          <svg class="gauge" viewBox="0 0 120 70" role="img" aria-label="Health score gauge, 74 out of 100">
+            <path class="g-bg" d="M10 60 A50 50 0 0 1 110 60" pathLength="100"/>
+            <path class="g-fg" id="g-fg" d="M10 60 A50 50 0 0 1 110 60" pathLength="100"/>
+          </svg>
+          <p class="g-num"><span id="g-num">0</span><small>/100</small></p>
         </div>
-        <div class="dl-card">
-          <h3>Windows <span>ARM64</span></h3>
-          <p>Snapdragon and other ARM laptops.</p>
-          <a class="btn btn-disabled dl-link" data-asset="NovaShieldHUD-Setup-arm64.exe" aria-disabled="true">Coming soon</a>
+        <div class="junk">
+          <p class="hud-tag">Junk found</p>
+          <p class="junk-n"><span id="junk-n">157 MB</span></p>
+          <div class="seg" id="seg" aria-hidden="true"></div>
+          <button class="btn btn-secondary btn-sm" id="clean-btn" type="button">Clean (demo)</button>
         </div>
       </div>
-      <p class="note" id="dl-note">Releases appear on <a href="https://github.com/muchkurisrivardhan/vantage/releases">GitHub</a>. Choose <b>Watch → Custom → Releases</b> on the repository to hear about the first one.</p>
-    </div>
-  </section>
-
-  <!-- ============================ sponsor ============================ -->
-  <section class="section alt" id="sponsor">
-    <div class="wrap narrow">
-      <p class="eyebrow">Sponsor</p>
-      <h2>Keep NovaShield HUD free</h2>
-      <p class="sub">It's made by one person. Sponsors pay for the time it takes to build and fix things.</p>
-
-      <div class="sponsor">
-        <div class="sp-tabs" role="tablist" aria-label="How to sponsor">
-          <span class="sp-label">Select</span>
-          <button role="tab" aria-selected="true" data-tab="monthly">Monthly</button>
-          <button role="tab" aria-selected="false" data-tab="once">One-time</button>
-          <button role="tab" aria-selected="false" data-tab="coffee">Buy Me a Coffee</button>
-        </div>
-
-        <div class="sp-panel" data-panel="monthly">
-          <div class="tier custom">
-            <div class="tier-row"><label class="amount"><span>$</span><input id="monthly-amount" type="number" min="1" step="1" value="5" aria-label="Monthly amount in dollars"></label><b>a month</b><a class="btn btn-sm sponsor-link" data-kind="sponsors" href="#">Select</a></div>
-            <p>You'll receive any rewards listed in the matching monthly tier.</p>
-          </div>
-          <div class="tier">
-            <div class="tier-row"><b>$5 a month</b><a class="btn btn-sm sponsor-link" data-kind="sponsors" data-amt="5" href="#">Select</a></div>
-            <ul><li>Keeps NovaShield HUD free</li><li>Thank you!</li></ul>
-          </div>
-          <div class="tier">
-            <div class="tier-row"><b>$25 a month</b><a class="btn btn-sm sponsor-link" data-kind="sponsors" data-amt="25" href="#">Select</a></div>
-            <ul><li>Your name in the README</li><li>Your name on this website's supporters list</li><li>From the next release, while you're a member</li></ul>
-          </div>
-          <div class="tier">
-            <div class="tier-row"><b>$100 a month</b><a class="btn btn-sm sponsor-link" data-kind="sponsors" data-amt="100" href="#">Select</a></div>
-            <ul><li>Everything in the $25 tier</li><li>Your logo and link on this website</li><li>A vote on what gets built next</li></ul>
-          </div>
-        </div>
-
-        <div class="sp-panel" data-panel="once" hidden>
-          <div class="tier">
-            <div class="tier-row amounts">
-              <button class="amt" data-amt="5">$5</button><button class="amt" data-amt="10">$10</button><button class="amt" data-amt="25">$25</button><button class="amt" data-amt="50">$50</button>
-            </div>
-            <p>A one-time thank-you through GitHub Sponsors. No account needed beyond GitHub.</p>
-            <div class="tier-row"><span></span><a class="btn btn-sm sponsor-link" data-kind="sponsors-once" href="#">Sponsor once</a></div>
-          </div>
-        </div>
-
-        <div class="sp-panel" data-panel="coffee" hidden>
-          <div class="tier">
-            <div class="tier-row"><b>Buy me a coffee</b><a class="btn btn-sm sponsor-link" data-kind="coffee" href="#">Open Buy Me a Coffee</a></div>
-            <p>Card or PayPal, one-time or monthly, without a GitHub account.</p>
-          </div>
-        </div>
-
-        <p class="sp-soon" id="sp-soon" hidden>GitHub Sponsors opens soon. Buy Me a Coffee works today.</p>
+      <p class="fine">Demo only. In the app you review the list first.</p>
+      <div class="hud-card deep">
+        <p class="hud-tag">// DEEP CLEAN: WHAT IT DELETES</p>
+        <p class="fine">Needs admin mode: Windows asks once, then a helper runs a fixed list of jobs until Beacon closes. It does only these:</p>
+        <ul class="ticks">
+          <li>Files in the Windows temp folder that are older than a day</li>
+          <li>Windows error reports</li>
+          <li>Old Windows Update downloads and the Delivery Optimization cache (the update services are paused and restarted)</li>
+          <li>Memory: empties the standby cache (this frees RAM; it deletes no files)</li>
+          <li>Optional: DISM cleanup of superseded Windows files. Slow: 5–15 minutes</li>
+        </ul>
+        <p class="fine"><em class="danger">CAN’T UNDO</em> Emptying the Recycle Bin (only if you tick it in the junk scan) can’t be undone. Files in use are skipped; Beacon never deletes outside the listed junk folders.</p>
       </div>
     </div>
-  </section>
+    <figure class="frame hud-card"><picture><source srcset="img/02-pc-care-full.webp" type="image/webp"><img src="img/02-pc-care-full.png" width="1000" height="884" loading="lazy" decoding="async" alt="PC Care page: health score, junk by kind, Boost RAM and power mode"></picture></figure>
+  </div>
+</section>
 
-  <!-- ============================ faq ============================ -->
-  <section class="section" id="faq">
-    <div class="wrap narrow">
-      <p class="eyebrow">FAQ</p>
-      <h2>Questions</h2>
-      <details><summary>Is it free?</summary><p>Yes. Downloading and using NovaShield HUD is free. Sponsors keep it that way.</p></details>
-      <details><summary>Does it send my data anywhere?</summary><p>No. There's no account and no telemetry. It only goes online when you ask Claude (with your own API key) and to fetch website icons for the launcher, which you can turn off.</p></details>
-      <details><summary>Does it need admin rights?</summary><p>No. It installs for you only and runs with your normal rights.</p></details>
-      <details><summary>Which PCs does it run on?</summary><p>Windows 10 and Windows 11, on x64 (Intel and AMD) and ARM64 (Snapdragon) PCs.</p></details>
-      <details><summary>How do updates work?</summary><p>Beacon never checks on its own. In Settings → General, <b>Check for updates</b> looks at the latest GitHub release; <b>Update</b> downloads it, checks its SHA-256 against the release, installs it and restarts Beacon. Your settings stay as they are.</p></details>
-      <details><summary>How do I uninstall it?</summary><p>Settings → Apps → Installed apps → NovaShield HUD → Uninstall. Your settings folders are left in case you reinstall.</p></details>
-      <details><summary>Can I see the code?</summary><p>Yes, it's public to read on <a href="https://github.com/muchkurisrivardhan/vantage">GitHub</a>. It isn't open source: the app is free to install and use, and all other rights are reserved. The open-source parts it's built on are listed, with their licences, in THIRD-PARTY-NOTICES.txt.</p></details>
+<section class="section pillar" id="nova" aria-labelledby="h-nova">
+  <div class="wrap two">
+    <div class="copy">
+      <p class="hud-tag">// NOVA &amp; AI</p>
+      <h2 id="h-nova">An assistant that asks before it acts.</h2>
+      <p>Press Ctrl+M and talk. Nova opens apps, reads your email, remembers what you tell it, and draws diagrams to explain things. It runs on a free AI on your PC, or on the subscription you already have. Sentinel makes sure nothing irreversible happens without your yes.</p>
+      <ul class="ticks">
+        <li><b>Brain:</b> free on your PC, your Claude or Muse plan, or OpenRouter</li>
+        <li><b>Voice:</b> Whisper runs locally; your voice is never uploaded</li>
+        <li><b>Avatar:</b> meet Kai, your 3D companion</li>
+        <li><b>Drawing:</b> “Kai draws to explain”</li>
+        <li><b>Connectors:</b> email (read-only). Calendar and Notes are <span class="soon">coming soon</span></li>
+      </ul>
+      <div class="hud-card deep">
+        <p class="hud-tag">// WHAT GOES TO A CLOUD BRAIN</p>
+        <p class="fine">“Offline” and “no account” apply to the free AI that runs on your PC. If you choose Claude, Muse, ChatGPT or OpenRouter as the brain:</p>
+        <ul class="ticks">
+          <li><b>What you ask</b> (typed, or spoken after it’s turned into text on your PC) goes to that provider.</li>
+          <li><b>Screenshot:</b> only when you ask about your screen (“what’s this?”). The picture goes to that provider; it isn’t kept. The on-PC model can’t see, so nothing is sent. Turn it off on the Avatar page.</li>
+          <li><b>Voice:</b> your audio is never sent; Whisper runs on your PC.</li>
+          <li><b>Email:</b> if Nova reads a message for you, its text goes to the brain that answers.</li>
+          <li><b>Memory:</b> notes marked “This PC only” are never shown to a cloud brain.</li>
+          <li><b>Keys:</b> API keys and your email app password are encrypted for your Windows account.</li>
+        </ul>
+      </div>
     </div>
-  </section>
+    <div class="stack">
+      <figure class="frame hud-card"><picture><source srcset="img/12-brain.webp" type="image/webp"><img src="img/12-brain.png" width="1000" height="722" loading="lazy" decoding="async" alt="Brain page: choose a free local AI, your subscription or OpenRouter"></picture></figure>
+      <figure class="frame hud-card"><picture><source srcset="img/15-drawing.webp" type="image/webp"><img src="img/15-drawing.png" width="1000" height="722" loading="lazy" decoding="async" alt="Drawing page: Kai draws diagrams to explain things"></picture></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section pillar rev" id="apps" aria-labelledby="h-apps">
+  <div class="wrap two">
+    <div class="copy">
+      <p class="hud-tag">// THE APPS</p>
+      <h2 id="h-apps">Three tools, one look.</h2>
+      <p>Dotline puts your life and goals on the desktop. Filee converts 270 formats by drag and drop. Prompt Ring turns rough notes into great AI prompts. They all wear your style.</p>
+      <ul class="ticks"><li><b>Dotline:</b> life in dots, goals, focus timer, world time</li><li><b>Filee:</b> hold Ctrl, drag a file, drop it on a format</li><li><b>Prompt Ring:</b> select text, press Ctrl+Alt+P</li></ul>
+      <p class="fine"><b>Dotline</b> has no network code. <b>Filee</b> converts files on your PC and doesn’t upload them; it goes online only for optional extras (its preset gallery while that window is open, and converter engines or models you choose to download). <b>Prompt Ring</b> runs on the free model on your PC.</p>
+    </div>
+    <div class="stack">
+      <figure class="frame hud-card"><picture><source srcset="img/10-filee.webp" type="image/webp"><img src="img/10-filee.png" width="1000" height="722" loading="lazy" decoding="async" alt="Filee settings page"></picture></figure>
+      <figure class="frame hud-card small"><img src="img/focus-timer.png" width="470" height="622" loading="lazy" decoding="async" alt="Dotline focus timer widget on a desktop"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="who" aria-labelledby="h-who">
+  <div class="wrap">
+    <p class="hud-tag">// SYS_03</p>
+    <h2 id="h-who">Who it’s for</h2>
+    <div class="chips" id="who-chips" role="group" aria-label="Filter by who you are"></div>
+    <p class="sub" id="who-line" aria-live="polite">Pick one to highlight the features that fit.</p>
+    <div class="who-grid" id="who-grid"></div>
+  </div>
+</section>
+
+<section class="section" id="privacy" aria-labelledby="h-priv">
+  <div class="wrap two">
+    <div>
+      <p class="hud-tag">// SYS_04</p>
+      <h2 id="h-priv">Safety &amp; privacy</h2>
+      <p class="sub">Built so you stay in control. The honest line: if you choose a cloud AI, what you ask goes to that provider.</p>
+    </div>
+    <div class="status hud-card">
+      <p class="hud-tag s-head">STATUS // <span class="live"><i></i>ONLINE</span></p>
+      <dl>
+        <div class="s-row"><dt>SENTINEL //</dt><dd>Nova asks before anything that can’t be undone or that goes outside your PC (opening sites, web searches, email drafts), and logs every decision <em class="danger">CAN’T UNDO</em></dd></div>
+        <div class="s-row"><dt>ON-PC AI //</dt><dd>The free AI, Whisper voice, Plain English, PC Care and Filee conversions run on your PC. Models are downloaded once.</dd></div>
+        <div class="s-row"><dt>UPDATES //</dt><dd>Checked against the SHA-256 in the release’s SHA256SUMS.txt before installing</dd></div>
+        <div class="s-row"><dt>ADMIN //</dt><dd>Only when you turn it on: Windows asks once, then a helper runs a fixed list of jobs. Ends when Beacon closes.</dd></div>
+        <div class="s-row"><dt>EMAIL //</dt><dd>Read-only (IMAP); replies are drafts you send yourself. App password encrypted for your Windows account.</dd></div>
+        <div class="s-row"><dt>MEMORY //</dt><dd>Encrypted on your PC; “This PC only” memories are never shown to a cloud brain</dd></div>
+        <div class="s-row"><dt>CLOUD AI //</dt><dd>Only if you choose it. Then what you ask goes to that provider, and a screenshot too if you ask about your screen.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="looks" aria-labelledby="h-looks">
+  <div class="wrap">
+    <p class="hud-tag">// SYS_05</p>
+    <h2 id="h-looks">Six looks. Any colour. The whole app follows.</h2>
+    <p class="sub">Launcher, Settings, Dotline, Filee and Kai all re-colour at once. Try it on this page.</p>
+    <div class="look-grid" id="look-grid"></div>
+    <figure class="frame hud-card wide"><picture><source srcset="img/07-appearance.webp" type="image/webp"><img src="img/07-appearance.png" width="1000" height="722" loading="lazy" decoding="async" alt="Appearance page with the six looks"></picture></figure>
+  </div>
+</section>
+
+<section class="section" id="download" aria-labelledby="h-dl">
+  <div class="wrap">
+    <p class="hud-tag">// SYS_06</p>
+    <h2 id="h-dl">Download</h2>
+    <div class="dl-grid">
+      <div class="hud-card dl-card">
+        <p class="hud-tag">Windows 10 / 11 · x64</p>
+        <h3>NovaShieldHUD-Setup-x64.exe</h3>
+        <p>Most PCs.</p>
+        <a class="btn btn-primary" href="https://github.com/muchkurisrivardhan/NovaShieldHUD/releases/latest/download/NovaShieldHUD-Setup-x64.exe">Download x64</a>
+      </div>
+      <div class="hud-card dl-card">
+        <p class="hud-tag">Windows 10 / 11 · ARM64</p>
+        <h3>NovaShieldHUD-Setup-arm64.exe</h3>
+        <p>Snapdragon / Copilot+ PCs.</p>
+        <a class="btn btn-primary" href="https://github.com/muchkurisrivardhan/NovaShieldHUD/releases/latest/download/NovaShieldHUD-Setup-arm64.exe">Download ARM64</a>
+      </div>
+    </div>
+    <p class="dl-links"><a href="https://github.com/muchkurisrivardhan/NovaShieldHUD/releases/latest/download/SHA256SUMS.txt">SHA-256 checksums</a> · <a href="https://github.com/muchkurisrivardhan/NovaShieldHUD/releases" target="_blank" rel="noopener noreferrer">All releases</a></p>
+    <p class="note hud-card"><b>Windows may warn you.</b> The installer has no code-signing certificate yet, so SmartScreen can say “Windows protected your PC”. Click <i>More info → Run anyway</i>, and check the file against SHA256SUMS.txt if you like. Requirements: Windows 10 or 11, 64-bit.</p>
+    <div class="hud-card new">
+      <p class="hud-tag">// WHAT’S NEW IN 0.9.7 (INCLUDES 0.9.6)</p>
+      <ul class="ticks">
+        <li><b>Settings is a Control Deck:</b> a swipeable, endless card carousel with four live corner panels.</li>
+        <li><b>New Brain page:</b> pick a free local AI, your subscription, or OpenRouter, and test it in one click.</li>
+        <li><b>New PC Care:</b> health score, one-click optimize, junk cleanup, RAM boost, power mode, startup and background apps, and a deep clean.</li>
+        <li><b>Admin mode:</b> Windows asks once per session, and a helper runs a fixed list of jobs: the strong RAM boost, all-users startup apps and the deep clean.</li>
+        <li><b>Crashes are logged</b> to <code>%APPDATA%\Beacon\crash.log</code> so a failure can be diagnosed.</li>
+        <li><b>The whole app re-colours</b> when you change the look: on Save, the launcher, Kai, Filee and Dotline take the new style.</li>
+        <li><b>Fixes:</b> Settings opens again; power-mode crash on ARM64; Boost no longer gets stuck.</li>
+      </ul>
+      <p class="fine">Full notes in the <a href="https://github.com/muchkurisrivardhan/NovaShieldHUD/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">changelog</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="support" aria-labelledby="h-sup">
+  <div class="wrap">
+    <p class="hud-tag">// SYS_07</p>
+    <h2 id="h-sup">Keep NovaShield HUD free</h2>
+    <p class="sub">It’s made by one person. Sponsors pay for the time it takes to build and fix things.</p>
+
+    <div class="tabs" role="tablist" aria-label="Support options">
+      <button class="tab" role="tab" id="tab-monthly" aria-controls="panel-monthly" aria-selected="true" type="button">Monthly</button>
+      <button class="tab" role="tab" id="tab-once" aria-controls="panel-once" aria-selected="false" tabindex="-1" type="button">One-time</button>
+      <button class="tab" role="tab" id="tab-coffee" aria-controls="panel-coffee" aria-selected="false" tabindex="-1" type="button">Buy Me a Coffee</button>
+    </div>
+    <div class="paywith" id="paywith" hidden>
+      <span class="hud-tag">Pay with:</span>
+      <button class="chip on" type="button" data-method="github" aria-pressed="true">GitHub Sponsors</button>
+      <button class="chip" type="button" data-method="stripe" aria-pressed="false">Card (Stripe)</button>
+    </div>
+
+    <div class="panel" id="panel-monthly" role="tabpanel" aria-labelledby="tab-monthly">
+      <div class="tiers">
+        <div class="hud-card tier">
+          <h3>Custom amount</h3>
+          <label class="amt">$ <input id="custom-month" type="number" min="1" max="10000" step="1" inputmode="numeric" placeholder="10" aria-label="Custom monthly amount in dollars"> a month</label>
+          <p>You’ll receive any rewards in the matching tier.</p>
+          <a class="btn btn-primary btn-sm sup-btn" id="b-custom-month" href="#support" data-kind="recurring">Sponsor monthly</a>
+        </div>
+        <div class="hud-card tier">
+          <h3>$5 a month</h3>
+          <ul class="ticks"><li>Keeps NovaShield HUD free</li><li>Thank you!</li></ul>
+          <a class="btn btn-primary btn-sm sup-btn" data-kind="recurring" data-amount="5" data-stripe="monthly5" href="#support">Sponsor $5/mo</a>
+        </div>
+        <div class="hud-card tier hot">
+          <p class="badge">MOST POPULAR</p>
+          <h3>$25 a month</h3>
+          <ul class="ticks"><li>Your name in the README</li><li>Your name on this website’s supporters list</li><li>From the next release, while you’re a member</li></ul>
+          <a class="btn btn-primary btn-sm sup-btn" data-kind="recurring" data-amount="25" data-stripe="monthly25" href="#support">Sponsor $25/mo</a>
+        </div>
+        <div class="hud-card tier">
+          <h3>$100 a month</h3>
+          <ul class="ticks"><li>Everything in the $25 tier</li><li>Your logo and link on this website</li><li>A vote on what gets built next</li></ul>
+          <a class="btn btn-primary btn-sm sup-btn" data-kind="recurring" data-amount="100" data-stripe="monthly100" href="#support">Sponsor $100/mo</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-once" role="tabpanel" aria-labelledby="tab-once" hidden>
+      <div class="hud-card once">
+        <p class="hud-tag">Choose an amount</p>
+        <div class="chips" id="once-chips" role="group" aria-label="One-time amount">
+          <button class="chip on" type="button" data-amt="5" aria-pressed="true">$5</button>
+          <button class="chip" type="button" data-amt="10" aria-pressed="false">$10</button>
+          <button class="chip" type="button" data-amt="25" aria-pressed="false">$25</button>
+          <button class="chip" type="button" data-amt="custom" aria-pressed="false">Custom</button>
+        </div>
+        <label class="amt" id="once-custom-wrap" hidden>$ <input id="custom-once" type="number" min="1" max="10000" step="1" inputmode="numeric" placeholder="15" aria-label="Custom one-time amount in dollars"></label>
+        <a class="btn btn-primary" id="b-once" href="#support" data-kind="one-time" data-stripe="oneTime">Sponsor once</a>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-coffee" role="tabpanel" aria-labelledby="tab-coffee" hidden>
+      <div class="hud-card once">
+        <h3>Buy me a coffee</h3>
+        <p>A small thank-you.</p>
+        <a class="btn btn-primary" id="b-coffee" href="#support" target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a>
+      </div>
+    </div>
+
+    <div class="hud-card wall" aria-labelledby="h-wall">
+      <p class="hud-tag" id="h-wall">// SUPPORTERS</p>
+      <p id="wall-empty">Supporters appear here.</p>
+      <ul class="wall-list" id="wall-list"></ul>
+    </div>
+    <p class="fine">Payments are handled by GitHub or Stripe. This site never sees your card.</p>
+  </div>
+</section>
+
+<section class="section" id="faq" aria-labelledby="h-faq">
+  <div class="wrap narrow">
+    <p class="hud-tag">// SYS_08</p>
+    <h2 id="h-faq">FAQ</h2>
+    <details><summary>Is it free?</summary><p>Yes. Downloading and using NovaShield HUD is free. Sponsors keep it that way.</p></details>
+    <details><summary>x64 or ARM64?</summary><p>Most PCs are x64. Choose ARM64 for Snapdragon / Copilot+ PCs. On your PC, Settings &gt; System &gt; About shows “System type”.</p></details>
+    <details><summary>Windows says “Windows protected your PC”.</summary><p>The installer has no code-signing certificate yet. Click <i>More info → Run anyway</i>. You can check the file against <a href="https://github.com/muchkurisrivardhan/NovaShieldHUD/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>.</p></details>
+    <details><summary>Does it need admin rights?</summary><p>No. It installs and runs as you. PC Care’s admin mode asks Windows once, only when you turn it on.</p></details>
+    <details><summary>Do I need an AI account?</summary><p>Not for the free AI on your PC: download it once on the Brain page, and after that it needs no account and works offline. Claude, Muse, ChatGPT and OpenRouter are optional, and they need their own sign-in and send what you ask to that provider.</p></details>
+    <details><summary>Does anything leave my PC?</summary><p>Only when you use something that needs the internet: a cloud AI (what you ask goes to that provider, plus a screenshot if you ask about your screen), the email connector, the update check, site icons, or downloading a model. Voice, the on-PC AI, Plain English and PC Care work without the internet. Filee converts files on your PC and doesn’t upload them.</p></details>
+    <details><summary>Will PC Care delete my stuff?</summary><p>It shows everything first. Temp files are only removed if they’re older than a day, files in use are skipped, and the Recycle Bin is only emptied if you tick it; emptying it can’t be undone. The deep clean’s exact list is in the PC Care section.</p></details>
+    <details><summary>Does it conflict with PowerToys Run?</summary><p>Both use Alt+Space by default. Change one of them.</p></details>
+    <details><summary>How do updates work?</summary><p>Settings &gt; General &gt; Check for updates. It downloads, verifies the checksum and installs, and keeps your settings.</p></details>
+    <details><summary>How do I uninstall?</summary><p>Windows Settings &gt; Apps &gt; NovaShield HUD &gt; Uninstall.</p></details>
+  </div>
+</section>
 
 </main>
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <span class="brand"><img src="img/icon-64.png" alt="" width="22" height="22"><span>NovaShield <b>HUD</b></span></span>
-    <span>© 2026 · <a href="https://github.com/muchkurisrivardhan/vantage">GitHub</a> · <a href="#sponsor">Sponsor</a></span>
-    <span class="fine">Not affiliated with Microsoft, Anthropic or GitHub. Windows is a trademark of Microsoft Corporation; Claude is a trademark of Anthropic, PBC.</span>
+    <div class="foot-brand"><img src="img/icon-64.png" alt="" width="32" height="32"><div><b>NOVASHIELD HUD</b><p>Made by one person. Free forever.</p></div></div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="https://github.com/muchkurisrivardhan/NovaShieldHUD" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://github.com/muchkurisrivardhan/NovaShieldHUD/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+      <a href="https://github.com/muchkurisrivardhan/NovaShieldHUD/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a>
+      <a href="https://github.com/muchkurisrivardhan/NovaShieldHUD/security" target="_blank" rel="noopener noreferrer">Security</a>
+      <a href="https://github.com/muchkurisrivardhan/NovaShieldHUD/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License</a>
+      <a href="#support">Support</a>
+    </nav>
+    <p class="hud-tag dim">NOVASHIELD HUD // <span id="foot-ver"></span>SYS_ONLINE · No cookies, no tracking.</p>
+    <p class="fine">Not affiliated with Microsoft, Anthropic or GitHub. Windows is a trademark of Microsoft Corporation; Claude is a trademark of Anthropic, PBC.</p>
   </div>
 </footer>
 
-<script src="app.js"></script>
+<dialog class="modal hud-card" id="modal" aria-labelledby="m-title">
+  <button class="m-close" id="m-close" type="button" aria-label="Close">×</button>
+  <p class="hud-tag" id="m-group"></p>
+  <h3 id="m-title"></h3>
+  <p id="m-desc" class="sub"></p>
+  <ul class="ticks" id="m-list"></ul>
+  <div id="m-use-wrap"><p class="hud-tag">// HOW TO USE</p><ol class="steps" id="m-use"></ol></div>
+  <p class="fine"><b>Find it:</b> <span id="m-find"></span></p>
+  <p class="fine cloud" id="m-cloud"></p>
+  <div class="m-shot" id="m-shot"></div>
+</dialog>
+
 </body>
 </html>
