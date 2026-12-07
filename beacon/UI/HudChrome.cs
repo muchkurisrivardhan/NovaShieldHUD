@@ -33,6 +33,8 @@ public static class HudChrome
 
     private static void Wrap(Border border)
     {
+        // Already wrapped, or nothing to wrap yet. (A card made in code must get its content
+        // before its style; see SettingsWindow.Card.)
         if (border.Child is null or Grid { Tag: Marker }) return;
 
         var child = border.Child;

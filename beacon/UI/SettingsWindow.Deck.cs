@@ -160,6 +160,7 @@ public partial class SettingsWindow
         // Rebuilt on every visit so it reflects shortcuts and custom commands changed
         // elsewhere in this window, before they are saved.
         if (ReferenceEquals(page.Panel, PageLibrary)) RefreshLibrary();
+        if (ReferenceEquals(page.Panel, PagePcCare)) ShowPcCare();
 
         Crumb.Text = $"SETTINGS  //  {page.Title.ToUpperInvariant()}";
         ModuleTag.Text = $"MODULE {index + 1:00} / {_deck.Count:00}   //   {group}";

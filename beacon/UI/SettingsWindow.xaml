@@ -677,6 +677,15 @@
                     </Border>
                 </StackPanel>
 
+                <!-- ======================== PC Care ========================= -->
+                <!-- Scan, clean and boost: built by SettingsWindow.PcCare.cs. -->
+                <StackPanel x:Name="PagePcCare" Visibility="Collapsed">
+                    <TextBlock Text="PC Care" Style="{StaticResource PageTitle}" />
+                    <TextBlock Style="{StaticResource PageSubtitle}"
+                               Text="Scan, clean and speed up this PC. You see everything before it's removed, and nothing leaves this PC." />
+                    <StackPanel x:Name="PcCareBody" />
+                </StackPanel>
+
                 <!-- ====================== Command library ==================== -->
                 <StackPanel x:Name="PageLibrary" Visibility="Collapsed">
                     <TextBlock Text="All Commands" Style="{StaticResource PageTitle}" />
@@ -1407,181 +1416,67 @@
                 <StackPanel x:Name="PageBrain" Visibility="Collapsed">
                     <TextBlock Text="Brain" Style="{StaticResource PageTitle}" />
                     <TextBlock Style="{StaticResource PageSubtitle}"
-                               Text="The AI that thinks for Nova. The one on this PC is free and private; Claude and OpenRouter are smarter and faster, and use your own account." />
+                               Text="Choose which AI thinks for Nova: a free, private model on this PC, an AI subscription you already pay for, or a pay-as-you-go account." />
 
-                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
-                        <ToggleButton x:Name="BrainTabDefault" Content="Default" Margin="0,0,8,0" Padding="16,6" IsChecked="True" />
-                        <ToggleButton x:Name="BrainTabAccounts" Content="Accounts" Padding="16,6" />
-                    </StackPanel>
-
-                    <StackPanel x:Name="BrainDefault">
-                        <!-- What answers now, with Nova's avatar in the same style as its window. -->
-                        <Border Style="{StaticResource Card}">
-                            <DockPanel>
-                                <pet:NovaPet3D x:Name="BrainAvatar" Width="84" Height="84" DockPanel.Dock="Left" Margin="0,0,16,0" />
-                                <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="ANSWERING NOW" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource TextTertiary}" />
-                                    <TextBlock x:Name="BrainCurrent" FontSize="17" FontWeight="SemiBold" Margin="0,2,0,2" />
-                                    <TextBlock x:Name="BrainNote" Foreground="{DynamicResource TextSecondary}" FontSize="12.5" TextWrapping="Wrap" />
-                                </StackPanel>
-                            </DockPanel>
-                        </Border>
-
-                        <Border Style="{StaticResource Card}">
-                            <StackPanel>
-                                <TextBlock Text="Top 10 AI" Style="{StaticResource GroupHeader}" />
-                                <TextBlock x:Name="BrainTopNote" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondary}" FontSize="12.5" Margin="0,0,0,10"
-                                           Text="The best-known models, through OpenRouter (connect once on the Accounts tab). The first two are our top picks." />
-                                <WrapPanel x:Name="BrainTop10" />
-                            </StackPanel>
-                        </Border>
-
-                        <Border Style="{StaticResource Card}">
-                            <StackPanel>
-                                <TextBlock Text="Claude" Style="{StaticResource GroupHeader}" />
-                                <TextBlock Text="With your Claude subscription (through Claude Code)" Style="{StaticResource Label}" />
-                                <WrapPanel x:Name="BrainClaudeSub" Margin="0,0,0,10" />
-                                <TextBlock Text="With an API key" Style="{StaticResource Label}" />
-                                <WrapPanel x:Name="BrainClaudeApi" />
-                            </StackPanel>
-                        </Border>
-
-                        <Border Style="{StaticResource Card}">
-                            <StackPanel>
-                                <TextBlock Text="ChatGPT" Style="{StaticResource GroupHeader}" />
-                                <TextBlock Text="With your ChatGPT plan (through Codex)" Style="{StaticResource Label}" />
-                                <WrapPanel x:Name="BrainChatGpt" />
-                            </StackPanel>
-                        </Border>
-
-                        <Border Style="{StaticResource Card}">
-                            <StackPanel>
-                                <TextBlock Text="Muse" Style="{StaticResource GroupHeader}" />
-                                <TextBlock Text="With your Muse subscription (through Muse Code)" Style="{StaticResource Label}" />
-                                <WrapPanel x:Name="BrainMuseSub" />
-                            </StackPanel>
-                        </Border>
-
+                    <!-- What answers now: Kai, the model, how hard it thinks, and a real test.
+                         Filled in by SettingsWindow.Brain.cs. -->
                     <Border Style="{StaticResource Card}">
                         <StackPanel>
-                            <TextBlock Text="On this PC" Style="{StaticResource GroupHeader}" />
-                            <TextBlock Text="Free and private: nothing leaves this PC. Download a model once, then pick it." Foreground="{DynamicResource TextSecondary}" FontSize="12.5" Margin="0,0,0,10" />
-                            <WrapPanel x:Name="BrainLocalChips" Margin="0,0,0,10" />
-                            <ComboBox x:Name="LocalModelPicker" Width="360" HorizontalAlignment="Left" />
-                            <TextBlock x:Name="LocalModelNote" Style="{StaticResource Caption}" />
+                            <DockPanel>
+                                <pet:NovaPet3D x:Name="BrainAvatar" Width="96" Height="96" DockPanel.Dock="Left" Margin="0,0,18,0" />
+                                <StackPanel VerticalAlignment="Center">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Ellipse x:Name="BrainLiveDot" Width="8" Height="8" VerticalAlignment="Center" Fill="{DynamicResource Success}" />
+                                        <TextBlock x:Name="BrainLiveLabel" Margin="8,0,0,0" FontFamily="{StaticResource MonoFont}" FontSize="11"
+                                                   Foreground="{DynamicResource Success}" TextWrapping="NoWrap" VerticalAlignment="Center" />
+                                        <TextBlock x:Name="BrainVia" Margin="10,0,0,0" FontFamily="{StaticResource MonoFont}" FontSize="11"
+                                                   Foreground="{DynamicResource TextTertiary}" TextWrapping="NoWrap" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                    <TextBlock x:Name="BrainCurrent" Margin="0,4,0,2" FontFamily="{DynamicResource HeadFont}" FontSize="28"
+                                               FontWeight="SemiBold" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock x:Name="BrainMeta" FontFamily="{StaticResource MonoFont}" FontSize="11"
+                                               Foreground="{DynamicResource TextSecondary}" TextWrapping="NoWrap" />
+                                    <TextBlock x:Name="BrainNote" Margin="0,6,0,0" FontSize="12.5" Foreground="{DynamicResource TextSecondary}" />
+                                </StackPanel>
+                            </DockPanel>
 
-                            <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
-                                <Button x:Name="LocalModelDownload" Content="Download" Margin="0,0,8,0" />
-                                <Button x:Name="LocalModelDelete" Content="Delete" />
-                                <TextBlock x:Name="LocalModelStatus" Margin="14,0,0,0" VerticalAlignment="Center"
-                                           Foreground="{DynamicResource TextSecondary}" FontSize="12.5" />
-                            </StackPanel>
+                            <Rectangle Height="1" Margin="0,16,0,14" Fill="{DynamicResource Divider}" />
 
-                            <TextBlock Style="{StaticResource Caption}" Margin="0,12,0,0"
-                                       Text="Free, openly licensed models (Apache 2.0), downloaded once from Hugging Face and checked against a fixed SHA-256 hash. They run on your CPU through llama.cpp. Without a model the ring still works: it lays your words out in the chosen structure, with questions for the parts to add." />
+                            <DockPanel LastChildFill="False">
+                                <StackPanel DockPanel.Dock="Left">
+                                    <TextBlock Text="THINKING EFFORT" Margin="0,0,0,7" FontFamily="{StaticResource MonoFont}" FontSize="10.5"
+                                               Foreground="{DynamicResource TextTertiary}" />
+                                    <StackPanel x:Name="BrainEffortBar" Orientation="Horizontal" />
+                                    <TextBlock x:Name="BrainEffortNote" Style="{StaticResource Caption}" Margin="0,7,0,0" />
+                                </StackPanel>
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button x:Name="BrainTest" Style="{StaticResource HudButton}" Margin="0,0,8,0" ToolTip="Ask the selected brain a quick question, for real">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="&#xE768;" FontFamily="{StaticResource GlyphFont}" FontSize="12" VerticalAlignment="Center" Margin="0,1,8,0" />
+                                            <TextBlock Text="TEST BRAIN" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                    </Button>
+                                    <Button x:Name="BrainSwitch" Style="{StaticResource HudButton}" ToolTip="Pick another model">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="&#xE8AB;" FontFamily="{StaticResource GlyphFont}" FontSize="12" VerticalAlignment="Center" Margin="0,1,8,0" />
+                                            <TextBlock Text="SWITCH AI" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                    </Button>
+                                </StackPanel>
+                            </DockPanel>
+                            <TextBlock x:Name="BrainTestResult" Style="{StaticResource Caption}" Margin="0,10,0,0" Visibility="Collapsed" />
                         </StackPanel>
                     </Border>
 
-                        <Border Style="{StaticResource Card}">
-                            <StackPanel>
-                                <TextBlock Text="More models" Style="{StaticResource GroupHeader}" />
-                                <TextBlock Text="Show me" Style="{StaticResource Label}" />
-                                <WrapPanel x:Name="BrainPrefs" Margin="0,0,0,10" />
-                                <ComboBox x:Name="BrainMore" Width="420" HorizontalAlignment="Left" />
-                                <TextBlock x:Name="BrainMoreNote" Style="{StaticResource Caption}" />
-                            </StackPanel>
-                        </Border>
+                    <!-- Tabs: Pick a model | On this PC | Accounts & keys. -->
+                    <Grid Margin="0,6,0,16">
+                        <Rectangle Height="1" VerticalAlignment="Bottom" Fill="{DynamicResource Divider}" />
+                        <StackPanel x:Name="BrainTabs" Orientation="Horizontal" />
+                    </Grid>
 
-                        <Border Style="{StaticResource Card}">
-                            <StackPanel>
-                                <TextBlock Text="Effort" Style="{StaticResource GroupHeader}" />
-                                <Slider x:Name="BrainEffort" Minimum="0" Maximum="3" TickFrequency="1" IsSnapToTickEnabled="True"
-                                        Width="420" HorizontalAlignment="Left" />
-                                <Grid Width="420" HorizontalAlignment="Left">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition /><ColumnDefinition /><ColumnDefinition /><ColumnDefinition />
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Text="Low" Foreground="{DynamicResource TextSecondary}" FontSize="12" />
-                                    <TextBlock Grid.Column="1" Text="Medium" Foreground="{DynamicResource TextSecondary}" FontSize="12" HorizontalAlignment="Center" />
-                                    <TextBlock Grid.Column="2" Text="High" Foreground="{DynamicResource TextSecondary}" FontSize="12" HorizontalAlignment="Center" />
-                                    <TextBlock Grid.Column="3" Text="Max" Foreground="{DynamicResource TextSecondary}" FontSize="12" HorizontalAlignment="Right" />
-                                </Grid>
-                                <TextBlock Style="{StaticResource Caption}" Text="Higher is smarter but slower. Applies to the cloud brains; the model on this PC has one speed." />
-                            </StackPanel>
-                        </Border>
-                    </StackPanel>
-
-                    <StackPanel x:Name="BrainAccounts" Visibility="Collapsed">
-                        <Border Style="{StaticResource Card}">
-                            <StackPanel>
-                                <TextBlock Text="Your Claude subscription (through Claude Code)" Style="{StaticResource GroupHeader}" />
-                                <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource TextSecondary}" FontSize="12.5"
-                                           Text="Nova talks through the Claude Code app installed on this PC, signed in with your own Claude account on Anthropic's own page. NovaShield never sees your login. Use counts against your plan's monthly Agent SDK credit, not your normal chat limits." />
-                                <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
-                                    <Button x:Name="ClaudeCodeSignIn" Content="Sign in" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0" />
-                                    <Button x:Name="ClaudeCodeCheck" Content="Check" Margin="0,0,8,0" />
-                                    <Button x:Name="ClaudeCodeInstall" Content="Get Claude Code" />
-                                </StackPanel>
-                                <TextBlock x:Name="ClaudeCodeStatus" Style="{StaticResource Caption}" />
-                            </StackPanel>
-                        </Border>
-
-                        <Border Style="{StaticResource Card}">
-                            <StackPanel>
-                                <TextBlock Text="Your ChatGPT plan (through Codex)" Style="{StaticResource GroupHeader}" />
-                                <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource TextSecondary}" FontSize="12.5"
-                                           Text="Nova talks through OpenAI's Codex app installed on this PC, signed in with your own ChatGPT account on OpenAI's own page. NovaShield never sees your login. Uses your ChatGPT plan's Codex limits." />
-                                <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
-                                    <Button x:Name="CodexSignIn" Content="Sign in" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0" />
-                                    <Button x:Name="CodexCheck" Content="Check" Margin="0,0,8,0" />
-                                    <Button x:Name="CodexInstall" Content="Get Codex" />
-                                </StackPanel>
-                                <TextBlock x:Name="CodexStatus" Style="{StaticResource Caption}" />
-                            </StackPanel>
-                        </Border>
-
-                        <Border Style="{StaticResource Card}">
-                            <StackPanel>
-                                <TextBlock Text="Your Muse subscription (through Muse Code)" Style="{StaticResource GroupHeader}" />
-                                <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource TextSecondary}" FontSize="12.5"
-                                           Text="Nova talks through Meta's Muse Code app installed on this PC, signed in with your own Meta account on Meta's own page. NovaShield never sees your login. Uses your Muse plan's usage: the $5 Everyday plan allows roughly 10–50 prompts every 5 hours." />
-                                <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
-                                    <Button x:Name="MuseSignIn" Content="Sign in" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0" />
-                                    <Button x:Name="MuseCheck" Content="Check" Margin="0,0,8,0" />
-                                    <Button x:Name="MuseInstall" Content="Get Muse Code" />
-                                </StackPanel>
-                                <TextBlock x:Name="MuseStatus" Style="{StaticResource Caption}" />
-                            </StackPanel>
-                        </Border>
-
-                        <Border Style="{StaticResource Card}">
-                            <StackPanel>
-                                <TextBlock Text="OpenRouter" Style="{StaticResource GroupHeader}" />
-                                <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource TextSecondary}" FontSize="12.5"
-                                           Text="One click: your browser opens OpenRouter, you sign in and press Authorize, and Nova is connected. Free models cost nothing; Claude, GPT, Gemini and others are paid from your OpenRouter balance." />
-                                <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
-                                    <Button x:Name="OpenRouterConnect" Content="Connect" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0" />
-                                    <Button x:Name="OpenRouterDisconnect" Content="Disconnect" />
-                                    <TextBlock x:Name="OpenRouterStatus" Margin="14,0,0,0" VerticalAlignment="Center"
-                                               Foreground="{DynamicResource TextSecondary}" FontSize="12.5" />
-                                </StackPanel>
-                            </StackPanel>
-                        </Border>
-
-                        <Border Style="{StaticResource Card}">
-                            <StackPanel>
-                                <TextBlock Text="Claude" Style="{StaticResource GroupHeader}" />
-                                <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource TextSecondary}" FontSize="12.5"
-                                           Text="Uses your own Anthropic API key, billed per use to your Anthropic account (Claude Haiku 5.5: $0.10 / $0.50 per million tokens, a fraction of a cent per chat). Get a key at platform.claude.com. The same key powers the ? mode on the Plain English page." />
-                                <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
-                                    <PasswordBox x:Name="BrainClaudeKey" Width="300" Margin="0,0,8,0" />
-                                    <Button x:Name="BrainClaudeSave" Content="Save" Margin="0,0,8,0" />
-                                    <Button x:Name="BrainClaudeTest" Content="Test" />
-                                </StackPanel>
-                                <TextBlock x:Name="BrainClaudeStatus" Style="{StaticResource Caption}" />
-                            </StackPanel>
-                        </Border>
-                    </StackPanel>
+                    <StackPanel x:Name="BrainModelsTab" />
+                    <StackPanel x:Name="BrainLocalTab" Visibility="Collapsed" />
+                    <StackPanel x:Name="BrainAccountsTab" Visibility="Collapsed" />
                 </StackPanel>
 
                 <!-- ======================== Assistant ======================== -->

@@ -131,7 +131,59 @@ public partial class SettingsWindow
         _uptime = Small("");
         _uptime.Margin = new Thickness(0, 6, 0, 0);
         stack.Children.Add(_uptime);
+
+        // PC Care at hand: free memory in one click, or open the full scan and clean.
+        var actions = new WrapPanel { Margin = new Thickness(0, 10, 0, 0) };
+        var boost = GlyphBtn("", "BOOST", () => _ = QuickBoostAsync(), primary: true);
+        boost.Padding = new Thickness(12, 4, 12, 4);
+        boost.FontSize = 12;
+        actions.Children.Add(boost);
+        var care = GlyphBtn("", "SCAN & CLEAN", () => ShowPage(PagePcCare));
+        care.Padding = new Thickness(12, 4, 12, 4);
+        care.FontSize = 12;
+        actions.Children.Add(care);
+        stack.Children.Add(actions);
+        _boostLine = Small(_boostNote);
+        _boostLine.Visibility = _boostNote.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+        stack.Children.Add(_boostLine);
         return stack;
+    }
+
+    private TextBlock? _boostLine;
+    private string _boostNote = "";
+
+    /// <summary>The corner's Boost: trims app memory and says how much came free.</summary>
+    private async Task QuickBoostAsync()
+    {
+        if (Core.PcCare.Boosting) return;   // a second click while it runs does nothing
+        try
+        {
+            SetBoostNote("BOOSTING…");
+            var mb = await Core.PcCare.BoostAsync();
+            SetBoostNote(mb switch
+            {
+                null => "A BOOST IS ALREADY RUNNING",
+                > 0 => $"FREED {mb.Value / 1024d:N1} GB OF MEMORY" + (Core.PcCareAdmin.IsOn ? " (STRONG)" : ""),
+                _ => "MEMORY ALREADY IN GOOD SHAPE",
+            });
+            UpdateMeters();
+        }
+        catch (Exception e) when (e is not OutOfMemoryException)
+        {
+            SetBoostNote("BOOST DIDN'T FINISH");
+        }
+        await Task.Delay(TimeSpan.FromSeconds(8));
+        SetBoostNote("");
+    }
+
+    private void SetBoostNote(string text)
+    {
+        _boostNote = text;
+        if (_boostLine is null) return;
+        _boostLine.Text = text;
+        _boostLine.SetResourceReference(TextBlock.ForegroundProperty, "Success");
+        _boostLine.Margin = new Thickness(0, 6, 0, 0);
+        _boostLine.Visibility = text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
     }
 
     /// <summary>A label, two rows of dots filling with the value, and the value.</summary>

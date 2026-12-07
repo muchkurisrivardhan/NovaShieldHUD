@@ -138,6 +138,7 @@ public partial class SettingsWindow : Window
         {
             new("BEACON", "", null),
             new("General", "\uE713", PageGeneral),
+            new("PC Care", "\uE945", PagePcCare),
             new("Commands", "\uE8FD", PageLibrary),
             new("Shortcuts", "\uE765", PageShortcuts),
             new("Custom Commands", "\uE710", PageCustom),
@@ -244,7 +245,6 @@ public partial class SettingsWindow : Window
 
         AccentColor.TextChanged += (_, _) => UpdateAccentSwatch();
         InitFileePage();
-        InitLocalAiPage();
         InitAssistantPage();
         InitBrainPage();
         InitAvatarPage();
@@ -509,7 +509,6 @@ public partial class SettingsWindow : Window
         ShowSubtitles.IsChecked = _settings.ShowResultSubtitles;
 
         LoadFileePage();
-        LoadLocalAiPage();
         LoadAssistantPage();
         LoadBrainPage();
         LoadAvatarPage();
@@ -1053,7 +1052,6 @@ public partial class SettingsWindow : Window
         _settings.VoiceAutoStop = VoiceAutoStop.IsChecked == true;
         _settings.VoiceAutoRun = VoiceAutoRun.IsChecked == true;
         if (SelectedVoiceModel is { } voiceModel) _settings.VoiceModel = voiceModel.Id;
-        if (LocalModelPicker.SelectedItem is LocalModelChoice localModel) _settings.LocalModel = localModel.Model.Id;
         SaveAssistantPage();
         SaveBrainPage();
         SaveAvatarPage();

@@ -46,6 +46,24 @@ public partial class App : System.Windows.Application
             return;
         }
 
+        // PC Care's helpers: no window, no tray, and before the single-instance check, since
+        // Beacon is already running. The admin helper is elevated (one UAC prompt) and serves
+        // only the Beacon that started it; the power-mode one makes a single risky Windows call
+        // so that, if it fails hard, only this short-lived copy ends.
+        if (e.Args.Length > 0 && e.Args[0] == "--pccare-admin")
+        {
+            ShutdownMode = ShutdownMode.OnExplicitShutdown;
+            var args = e.Args;
+            _ = Task.Run(() => PcCareAdmin.RunHelper(args)).ContinueWith(t => Dispatcher.BeginInvoke(() => Shutdown(t.IsCompletedSuccessfully ? t.Result : 1)), TaskScheduler.Default);
+            return;
+        }
+        if (e.Args.Length >= 3 && e.Args[0] == "--power-mode")
+        {
+            var ok = Guid.TryParse(e.Args[1], out var mode) && PcCare.SetPowerModeHere(mode, e.Args[2] == "ref");
+            Shutdown(ok ? 0 : 1);
+            return;
+        }
+
         _instanceLock = new Mutex(initiallyOwned: true, SingleInstanceMutex, out var isFirst);
         if (!isFirst)
         {
@@ -719,6 +737,7 @@ public partial class App : System.Windows.Application
 
     private void ExitCleanly()
     {
+        PcCareAdmin.Stop(quiet: true);   // the admin helper quits when its pipe closes
         _mcp?.Stop();
         _hotkeys?.Dispose();
 

@@ -672,7 +672,8 @@ public sealed class PetWindow : Window
         TaskCompletionSource? skip = null;
         board.Dismissed += () =>
         {
-            closed.Cancel();
+            // The drawing can stay up after the explanation finished (and `closed` was disposed).
+            try { closed.Cancel(); } catch (ObjectDisposedException) { }
             _voice.SpeakAsyncCancelAll();
             _goTo = null;
             if (_target[0] != IntPtr.Zero) NativeMethods.SetForegroundWindow(_target[0]);   // back to your app
