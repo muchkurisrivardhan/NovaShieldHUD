@@ -58,8 +58,16 @@ public partial class App : System.Windows.Application
 
         DispatcherUnhandledException += (_, args) =>
         {
+            LogCrash("UI", args.Exception);
             Notify($"Something went wrong: {args.Exception.Message}");
             args.Handled = true;
+        };
+
+        // A crash on a background thread would otherwise take the whole process down with no
+        // trace; record it first so it can be diagnosed.
+        AppDomain.CurrentDomain.UnhandledException += (_, args) =>
+        {
+            if (args.ExceptionObject is Exception ex) LogCrash("background", ex);
         };
 
         // Before any window exists, so every scroll area in the app picks it up.
@@ -132,6 +140,7 @@ public partial class App : System.Windows.Application
         // Style, width, accent and text size from settings - applied at startup, not only
         // after the first Save in Settings.
         _window.ApplyAppearance(settings);
+        _appliedLook = LookKey(settings);
 
         // The hotkey needs a real HWND to hang off, so realise the window now.
         _window.SourceInitializedOnce();
@@ -608,10 +617,35 @@ public partial class App : System.Windows.Application
         ApplyStartupRegistration(_settings.RunAtStartup);
         _talkKey?.Use(_settings.PushToTalk);
 
+        // Appearance (style + accent) must reach every live surface, not just the launcher,
+        // so changing it in Settings recolours the whole UI at once:
+        //   - the launcher window (also picks up width and text size here),
+        //   - Kai (the 3D pet) and its speech bubble, when it is up,
+        //   - Filee, which re-reads its theme.json while running.
+        // These are cheap and idempotent, so they run on every save.
         _window?.ApplyAppearance(_settings);
+        _pet?.ApplyAppearance();
+        Suite.SyncFileeLook(_settings);
+
+        // Dotline is a separate process that reads the look only when it launches, so it has
+        // to be restarted to recolour. That is disruptive, so do it only when the look really
+        // changed — never on an unrelated save.
+        var look = LookKey(_settings);
+        if (look != _appliedLook)
+        {
+            _appliedLook = look;
+            Suite.RefreshDotline();
+        }
 
         if (_favicons is not null) _favicons.Enabled = _settings.ShowFavicons;
     }
+
+    /// <summary>The appearance choices that decide the whole UI's colours, as one comparable key.</summary>
+    private static string LookKey(Settings s) =>
+        ((s.OverlayStyle ?? "") + "|" + (s.AccentColor ?? "") + "|" + (s.Theme ?? "")).ToLowerInvariant();
+
+    /// <summary>The look last pushed to Dotline, so it is only restarted when the look changes.</summary>
+    private string _appliedLook = "";
 
     // ------------------------------------------------------------- startup reg
 
@@ -645,6 +679,27 @@ public partial class App : System.Windows.Application
     }
 
     // ---------------------------------------------------------------- shutdown
+
+    /// <summary>
+    /// Appends an unhandled exception to %APPDATA%\Beacon\crash.log. Beacon used to swallow
+    /// these into a tray balloon and keep no record, which made an invisible crash — a window
+    /// that silently refuses to open — impossible to diagnose. Best-effort: logging must never
+    /// itself bring the app down.
+    /// </summary>
+    private static void LogCrash(string where, Exception ex)
+    {
+        try
+        {
+            Directory.CreateDirectory(Settings.Directory);
+            File.AppendAllText(
+                Path.Combine(Settings.Directory, "crash.log"),
+                $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] ({where}) {ex}{Environment.NewLine}{Environment.NewLine}");
+        }
+        catch
+        {
+            // Logging must never crash the app.
+        }
+    }
 
     private void Notify(string message)
     {

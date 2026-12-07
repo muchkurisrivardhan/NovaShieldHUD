@@ -925,18 +925,8 @@ public sealed class PetWindow : Window
 
     UIElement BuildLayout()
     {
-        var accent = _pet.Accent;
-        var p = Suite.PaletteFor(_settings);
-        Color C(string key, string fallback)
-        {
-            try { return (Color)ColorConverter.ConvertFromString(p.Colors is { } c && c.TryGetValue(key, out var v) ? v : fallback); }
-            catch (FormatException) { return Colors.Black; }
-        }
-
         _bubbleText.TextWrapping = TextWrapping.Wrap;
         _bubbleText.FontSize = 13.5;
-        _bubbleText.Foreground = new SolidColorBrush(C("text", "#F2F2F2"));
-        _bubbleText.FontFamily = new FontFamily(p.Font + ", Segoe UI");
         var stack = new StackPanel();
         stack.Children.Add(_bubbleText);
         stack.Children.Add(_bubbleButtons);
@@ -944,11 +934,8 @@ public sealed class PetWindow : Window
         _bubble.Child = stack;
         _bubble.MaxWidth = Width - 16;
         _bubble.Padding = new Thickness(12, 9, 12, 10);
-        _bubble.CornerRadius = new CornerRadius(Math.Max(3, p.Radius * 1.5));
-        _bubble.Background = new SolidColorBrush(Color.FromArgb(0xEE, C("surface", "#26262A").R, C("surface", "#26262A").G, C("surface", "#26262A").B));
-        _bubble.BorderBrush = new SolidColorBrush(Color.FromArgb(0xC0, accent.R, accent.G, accent.B));
         _bubble.BorderThickness = new Thickness(1);
-        _bubble.Effect = new DropShadowEffect { Color = accent, BlurRadius = 16, ShadowDepth = 0, Opacity = 0.45 };
+        StyleBubble();
         _bubble.HorizontalAlignment = HorizontalAlignment.Center;
         _bubble.VerticalAlignment = VerticalAlignment.Bottom;
         _bubble.Margin = new Thickness(8, 0, 8, 4);
@@ -964,6 +951,37 @@ public sealed class PetWindow : Window
         Grid.SetRow(_pet, 1);
         grid.Children.Add(_pet);
         return grid;
+    }
+
+    /// <summary>
+    /// Re-colours Kai and the speech bubble from the current palette, live, when the user
+    /// changes the style or accent in Settings &gt; Appearance. The 3D pet re-tints itself over
+    /// the next frames; the bubble is restyled in place, so nothing is re-parented.
+    /// </summary>
+    public void ApplyAppearance()
+    {
+        _pet.FollowSettings(_settings);
+        StyleBubble();
+    }
+
+    /// <summary>Paints the speech bubble's colours, font and corners from the palette.</summary>
+    void StyleBubble()
+    {
+        var accent = _pet.Accent;
+        var p = Suite.PaletteFor(_settings);
+        Color C(string key, string fallback)
+        {
+            try { return (Color)ColorConverter.ConvertFromString(p.Colors is { } c && c.TryGetValue(key, out var v) ? v : fallback); }
+            catch (FormatException) { return Colors.Black; }
+        }
+
+        var surface = C("surface", "#26262A");
+        _bubbleText.Foreground = new SolidColorBrush(C("text", "#F2F2F2"));
+        _bubbleText.FontFamily = new FontFamily(p.Font + ", Segoe UI");
+        _bubble.CornerRadius = new CornerRadius(Math.Max(3, p.Radius * 1.5));
+        _bubble.Background = new SolidColorBrush(Color.FromArgb(0xEE, surface.R, surface.G, surface.B));
+        _bubble.BorderBrush = new SolidColorBrush(Color.FromArgb(0xC0, accent.R, accent.G, accent.B));
+        _bubble.Effect = new DropShadowEffect { Color = accent, BlurRadius = 16, ShadowDepth = 0, Opacity = 0.45 };
     }
 
     void ShowBubble(string text, double seconds)
