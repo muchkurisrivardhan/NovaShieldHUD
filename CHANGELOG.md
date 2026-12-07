@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### 0.9.7 (2026-12-07: Settings opens again, as a control deck)
+- **Settings opens again.** In 0.9.5 the Settings window failed to open at all (the launcher, Dotline and custom commands kept working), because of an untested Settings restyle. That restyle is replaced; the window is now built from code that was rendered and checked on Windows before release.
+- **Settings is a "control deck"** in the launcher's Command Center style, instead of a sidebar list. Every page is a card on a carousel: swipe or drag it, scroll the mouse wheel, swipe sideways on a touchpad, use the arrow keys or the side buttons. The deck is endless: after the last card comes the first again, both ways. Click a side card to bring it to the middle; click the middle card (or press Enter) to open it.
+- **Each setting opens on a full page,** with **BACK** (or Esc, or Alt+Left) to return to the deck and previous / next buttons to step through pages without going back.
+- **Four corner panels** on the deck show what matters without opening a page: **System overview** (live CPU, memory and storage meters, uptime), **Quick toggles** (start at sign-in, start Dotline, Nova's watchers, AI agents; the same settings as on their pages), **Look** (launcher style and accent in one click) and **Status** (the brain answering, the launcher and talk keys, the version; a click opens the page). They hide in a small window.
+- **Settings wears your launcher style,** colours, fonts and corners alike (cut-corner plates for Tactical, HUD, Cyberpunk and CRT; rounded for Classic and Mono), and re-dresses **live** while you pick a style or accent, before you save.
+- **The whole UI recolours when you change the appearance:** on Save, the launcher, Kai and its speech bubble, Filee and Dotline (restarted only if the look really changed) all take the new style. (Also in the unpublished 0.9.6 draft.)
+- **Crashes are logged** to `%APPDATA%\Beacon\crash.log` (UI and background threads) instead of only a tray balloon, so a window that silently fails to open can be diagnosed. (Also in the unpublished 0.9.6 draft.)
+
 ### 2026-11-22 (quick ask, drawing panel, style preview)
 - **Tap Ctrl+Alt to type to Kai.** A quick tap of the talk key now opens a small box beside Kai in your launcher style: type, press Enter, and your brain answers (Shift+Enter for a new line, Esc to close, the mic button to talk instead). Holding the key still talks. Prefer the old hands-free listening on a tap? Settings > Avatar > "A quick tap of it".
 - **The launcher's "?" uses your brain.** With no API key (or with Claude Code or Codex as your brain), the AI row is now "Ask Kai: …", answered by the brain chosen in Settings > Brain, your Claude subscription included, and Kai acts on your PC. No more "no API key set" dead end.

@@ -126,14 +126,15 @@ public partial class SettingsWindow : Window
     }
 
     // ------------------------------------------------------------- navigation
+    // The deck of cards and the full-page view live in SettingsWindow.Deck.cs.
 
     private List<NavPage> _pages = [];
 
-    private void BuildNavigation()
-    {
+    /// <summary>Every page, under its group heading (a page with no panel).</summary>
+    private List<NavPage> PageList() =>
         // Grouped so the AI pieces (the brain, Nova, how it looks and sounds, what it connects to)
         // sit together instead of spread through the list.
-        var pages = _pages = new List<NavPage>
+        new()
         {
             new("BEACON", "", null),
             new("General", "\uE713", PageGeneral),
@@ -158,34 +159,6 @@ public partial class SettingsWindow : Window
             new("Connectors", "\uE71B", PageConnectors),
             new("Plain English", "\uE8F2", PageAi),
         };
-
-        Nav.ItemsSource = pages;
-        Nav.SelectionChanged += (_, _) =>
-        {
-            // Headings can't be picked (keyboard arrows can still land on one): step past it.
-            if (Nav.SelectedItem is NavPage { IsHeader: true })
-            {
-                var i = Nav.SelectedIndex;
-                Nav.SelectedIndex = i + 1 < pages.Count ? i + 1 : i - 1;
-                return;
-            }
-
-            foreach (var page in pages)
-                if (page.Panel is not null) page.Panel.Visibility = Visibility.Collapsed;
-
-            if (Nav.SelectedItem is NavPage { Panel: not null } selected)
-            {
-                selected.Panel.Visibility = Visibility.Visible;
-                if (ReferenceEquals(selected.Panel, PageSearch)) RefreshIndexStatus();
-
-                // Rebuilt on every visit so it reflects shortcuts and custom commands
-                // changed elsewhere in this window, before they are saved.
-                if (ReferenceEquals(selected.Panel, PageLibrary)) RefreshLibrary();
-            }
-        };
-
-        Nav.SelectedIndex = 1;   // General, under the BEACON heading
-    }
 
     private void BuildAccentPresets()
     {
