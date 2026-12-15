@@ -1,9 +1,56 @@
-# Beacon Drive (beta preview)
+# Beacon Drive (beta demo in app)
 
-> **Status: BETA PREVIEW, in development. Beacon Drive is not in the NovaShield HUD app yet.**
-> No released version of NovaShield HUD (up to and including v0.9.7) contains it, and the
-> `v0.10.0-beta.1` pre-release that announces it ships **no new app binary**. It is coming
-> in a future version. This page describes the design and what has been measured so far.
+> **Status: BETA DEMO IN APP.** A first, limited slice of Beacon Drive is inside NovaShield HUD
+> from the `v0.10.0-beta.2` pre-release onwards: type a command and it operates the window you were
+> in, one step at a time, with your own AI key. It is a **beta**: expect rough edges, and read
+> [what the beta demo does and doesn't do](#whats-in-the-beta-demo) before trying it. The full
+> design below (voice, local mode, overlay highlights, change detection) is still in development.
+> Stable releases up to and including v0.9.7 do not contain Beacon Drive, and the
+> `v0.10.0-beta.1` pre-release was an announcement only, with no app binary.
+
+## Try the beta demo
+
+1. Download **NovaShieldHUD-Setup-x64.exe** (or `-arm64` for ARM PCs) from the
+   [v0.10.0-beta.2 pre-release](https://github.com/muchkurisrivardhan/NovaShieldHUD/releases/tag/v0.10.0-beta.2)
+   and install it. Windows may show a SmartScreen warning for an unsigned beta build.
+2. **Add your own AI key** (Beacon Drive has no built-in key): open Beacon's Settings > **Brain** >
+   Accounts & keys and either paste your **Anthropic (Claude) API key** or **connect OpenRouter**.
+   If OpenRouter is your chosen brain it is used; otherwise your Claude key is used (with the Claude
+   model chosen on the Brain page). Subscription sign-ins and the on-PC model are not supported by
+   this beta. With no key, Beacon Drive shows a setup message and does nothing.
+3. Click into the app you want it to operate (Notepad is a good first test).
+4. Open the launcher (Alt+Space by default), type **drive**, and pick **Beacon Drive (Beta)**.
+   You can also bind it to a shortcut in Settings > Shortcuts.
+5. A small **Beacon Drive BETA** panel opens in the bottom-right corner, showing which window it
+   drives. Type a command such as `type "hello from Beacon Drive" in the document` and press Enter.
+6. Watch the step log. If a step looks destructive, the panel asks **Allow once / Don't** first.
+   **Stop** at any time with the Stop button or by pressing **Esc twice**.
+
+## What's in the beta demo
+
+| | Beta demo (v0.10.0-beta.2) |
+|---|---|
+| Input | **Text only.** No voice yet. |
+| Perception | A Windows **UI Automation** snapshot of the one window that was in front when you opened Beacon Drive: each visible element's type, name, value and rectangle, numbered, as compact text (up to 250 elements). No screenshots are taken or sent. |
+| Decision | Your own brain from Settings > Brain: **Claude by API key** or **OpenRouter**. One request per step. |
+| Action | **One action per step**: click (UI Automation Invoke / Toggle / Select pattern first, a real mouse click at the element's centre if none), type (ValuePattern SetValue first, typed keystrokes if not), or a key chord (Enter, Tab, Ctrl+S...). At most **10 steps** per command; the window is re-read after every step. |
+| Safety | Sentinel-style check before each action: anything that looks like delete, remove, send, submit, purchase/pay/buy, close, discard / close without saving (by the target's name, the key chord, or the AI's own "risky" flag) waits for **Allow once / Don't**. Every step goes into Sentinel's activity log as "Beacon Drive". **Esc Esc** (within 0.7 s) or **Stop** halts at once; while a command runs, the Esc key is reserved for stopping. |
+| Visibility | A small always-on-top panel with a step-by-step log. |
+
+**Not in the beta demo yet** (planned, see the design below): voice, a fully local mode, the
+click-through overlay that highlights targets, change detection and verification, pausing when you
+touch the mouse or keyboard, Sentinel countdowns and never-automate lists, multiple windows or apps in
+one command, a planner model, skills, pixel/vision fallback, and storing keys in Windows Credential
+Manager (the beta uses the existing Settings > Brain key storage, encrypted for your Windows account
+with DPAPI on this PC).
+
+**Known beta limits:** it can only drive what UI Automation exposes (games and custom-drawn apps
+often show nothing); apps running as administrator can't be driven from a normal Beacon; a real click
+is refused if another window (including the Beacon Drive panel) covers the target; the safety check
+is word-based and deliberately over-cautious, so it will sometimes ask when nothing is at risk.
+Each step makes one AI request with your key, which your AI provider bills as usual.
+**This build was compiled and packaged by CI only; it has not yet been run on Windows by the
+maintainers before this pre-release.** Please report what works and what doesn't.
 
 ## What Beacon Drive is
 
@@ -12,10 +59,10 @@ what you want ("open Notepad and type the shopping list", "reply to this email s
 and Beacon Drive operates your Windows apps for you, step by step, while you watch, with you able
 to stop it at any moment.
 
-It is the first release of the feature as a **beta preview**: the plan and a latency prototype exist;
-the Windows integration is the next phase of work.
+The first slice of the Windows integration ships as the **beta demo** described above; the rest
+of this page is the full design, most of which is still in development.
 
-## How it will work
+## How it will work (full design)
 
 - **Sees the screen as structure, not pixels.** Beacon Drive reads the Windows **UI Automation**
   tree of the app you're using (names, roles, positions and values of buttons, fields and menus)
@@ -94,7 +141,7 @@ A prototype of the perceive → decide → Sentinel → act → verify loop was 
 | Phase | What it delivers | Done when |
 |---|---|---|
 | **P0** (done) | Latency prototype of the full loop, with streaming and overlay | 33–76 ms per step on the local path; first action before the end of speech; Sentinel deny works |
-| **P1: Beacon Drive (text)** | Inside NovaShield HUD on Windows: type a command in Beacon → UI Automation snapshot → local rules or your own API key → act → overlay highlight → Sentinel → Esc-Esc / Stop / pause on your input. Keys in Credential Manager | 20 scripted tasks across Notepad, Explorer, Settings, Edge and Mail at ≥ 90% success; zero risky actions without Sentinel |
+| **P1: Beacon Drive (text)** (beta demo in app since v0.10.0-beta.2; not yet complete) | Inside NovaShield HUD on Windows: type a command in Beacon → UI Automation snapshot → local rules or your own API key → act → overlay highlight → Sentinel → Esc-Esc / Stop / pause on your input. Keys in Credential Manager | 20 scripted tasks across Notepad, Explorer, Settings, Edge and Mail at ≥ 90% success; zero risky actions without Sentinel |
 | **P2: Voice** | Local streaming speech recognition, push-to-talk then a wake phrase, many languages, starting early on reversible steps with rollback | First action before the end of speech on at least half of multi-part commands |
 | **P3: Pixels** | Changed-region capture, cropped vision for poorly accessible apps, redaction zones, multiple monitors | Tasks in pixel-only apps pass; nothing from a redacted zone ever leaves the PC (tested) |
 | **P4: One-click** | Installer integration, first-run setup, a local model downloaded in the background, local mode out of the box | Clean Windows 10 and 11 PCs go from install to first command in under 2 minutes |

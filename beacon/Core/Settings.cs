@@ -223,6 +223,9 @@ public sealed class Settings
 
     public const string NovaDismissCommandId = "nova_dismiss";
 
+    /// <summary>BETA: Beacon Drive, operating the previously focused window from a typed command.</summary>
+    public const string BeaconDriveCommandId = "beacon_drive";
+
     /// <summary>From before the pet: kept so old settings files still read.</summary>
     public bool AssistantOffered { get; set; }
 

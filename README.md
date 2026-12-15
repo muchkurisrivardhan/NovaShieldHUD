@@ -16,15 +16,17 @@ gunmetal-and-amber style.
 
 ![Focus timer](docs/media/focus-timer.png)
 
-## Beacon Drive (beta preview)
+## Beacon Drive (beta)
 
 **Beacon Drive** is coming to NovaShield HUD: speak or type what you want, and it operates your
 Windows apps for you, with Sentinel pausing for your approval before anything destructive and
-Esc-Esc to stop it at any time. It runs on your own API key or fully on your PC; keys stay in
-Windows Credential Manager and never reach our servers.
+Esc-Esc to stop it at any time.
 
-**Status: beta preview, in development. It is not in the app yet** and will arrive in a future
-version. Design, prototype measurements, honest limits and roadmap: [docs/beacon-drive.md](docs/beacon-drive.md).
+**Status: BETA demo in the app** (pre-release `v0.10.0-beta.2`). In the launcher, type **drive** and
+pick **Beacon Drive (Beta)**: type a command and it operates the window you were in, one UI Automation
+step at a time, using **your own AI key** (Claude API key or OpenRouter, from Settings > Brain).
+Text only for now; no voice, no local mode yet. How to try it, exactly what the beta does and
+doesn't do, and the full roadmap: [docs/beacon-drive.md](docs/beacon-drive.md).
 
 ## Setup guide
 

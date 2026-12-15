@@ -21,7 +21,8 @@ public sealed partial class CommandRegistry
 
     public CommandRegistry(
         AppIndex apps, IFileSearch files, Action rebuildIndex, Action openSettings, Action startVoice,
-        Func<IntPtr, Task> promptRing, Func<IntPtr, Task> codeRing, Action<IntPtr> assistant, Action dismissAssistant)
+        Func<IntPtr, Task> promptRing, Func<IntPtr, Task> codeRing, Action<IntPtr> assistant, Action dismissAssistant,
+        Action<IntPtr>? beaconDrive = null)
     {
         var commands = new List<BeaconCommand>();
 
@@ -134,6 +135,30 @@ public sealed partial class CommandRegistry
                 return "Code ring.";
             },
         });
+
+        // BETA: Beacon Drive - type a command and it operates the window that was in front,
+        // one UI Automation action at a time, with the user's own AI key. Bindable in Settings > Shortcuts.
+        if (beaconDrive is not null)
+        {
+            commands.Add(new BeaconCommand
+            {
+                Id = Settings.BeaconDriveCommandId,
+                Title = "Beacon Drive (Beta)",
+                Subtitle = "BETA - type what to do, and it operates the window you were in, step by step",
+                Description = "Beta demo: control the previously focused app with a typed command. Uses your own AI key from Settings > Brain; asks before anything destructive; Esc twice stops.",
+                Glyph = "\uE7C1",
+                Keywords = ["drive", "beacon drive", "computer control", "operate", "automate", "control app", "agent", "beta"],
+                ExposeToAi = false,
+                Category = "Beacon",
+                RunAsync = ctx =>
+                {
+                    var target = ctx.TargetWindow;
+                    ctx.Dismiss();
+                    beaconDrive(target);
+                    return Task.FromResult("Beacon Drive (Beta).");
+                },
+            });
+        }
 
         Commands = commands;
         foreach (var c in commands) _byId[c.Id] = c;

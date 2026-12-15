@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### 0.10.0-beta.2 (2026-12-15: Beacon Drive beta demo, pre-release)
+- **Beacon Drive (Beta), a first demo in the app.** Launcher > "Beacon Drive (Beta)" opens a small BETA panel for the window you were in. Type a command; each step it reads the window through Windows UI Automation (element names, types, positions as text, no screenshots), asks your own AI (Claude API key or OpenRouter from Settings > Brain) for one action, runs it (UI Automation pattern first, a real click or keystrokes if needed) and reads the window again, up to 10 steps.
+- Sentinel-style **Allow once / Don't** before anything that looks like delete, send, submit, buy/pay or close without saving; every step is in the activity log; **Esc twice** or **Stop** halts at once.
+- Beta limits: text only, one window, BYOK only (no subscription or on-PC brain), no overlay highlights yet. Built by CI; not yet tested on Windows before release. See docs/beacon-drive.md.
+
 ### 0.9.7 (2026-12-07: Settings opens again, as a control deck)
 - **Settings opens again.** In 0.9.5 the Settings window failed to open at all (the launcher, Dotline and custom commands kept working), because of an untested Settings restyle. That restyle is replaced; the window is now built from code that was rendered and checked on Windows before release.
 - **Settings is a "control deck"** in the launcher's Command Center style, instead of a sidebar list. Every page is a card on a carousel: swipe or drag it, scroll the mouse wheel, swipe sideways on a touchpad, use the arrow keys or the side buttons. The deck is endless: after the last card comes the first again, both ways. Click a side card to bring it to the middle; click the middle card (or press Enter) to open it.

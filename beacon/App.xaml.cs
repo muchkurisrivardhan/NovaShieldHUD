@@ -115,7 +115,8 @@ public partial class App : System.Windows.Application
             promptRing: target => (_smartRing ??= new LocalAi.SmartRing(settings, Notify)).RunAsync(target),
             codeRing: target => (_codeRing ??= new LocalAi.CodeRing(settings, Notify)).RunAsync(target),
             assistant: target => Dispatcher.Invoke(() => Pet().Summon(target)),
-            dismissAssistant: () => Dispatcher.Invoke(() => _pet?.Dismiss()));
+            dismissAssistant: () => Dispatcher.Invoke(() => _pet?.Dismiss()),
+            beaconDrive: target => Dispatcher.BeginInvoke(() => OpenBeaconDrive(target)));
 
         _makePet = () => new UI.Pet.PetWindow(settings, _language!, _languageRunner!, () => BuildVoiceVocabulary(apps));
 
@@ -604,6 +605,16 @@ public partial class App : System.Windows.Application
         }
 
         return (Icon)SystemIcons.Application.Clone();
+    }
+
+    /// <summary>BETA: the Beacon Drive panel, for the window that was in front. One at a time.</summary>
+    private void OpenBeaconDrive(IntPtr target)
+    {
+        if (_settings is null) return;
+        foreach (var old in Windows.OfType<DriveWindow>().ToList()) old.Close();
+        var window = new DriveWindow(_settings, target);
+        window.Show();
+        window.Activate();
     }
 
     private void OpenSettings()
