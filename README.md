@@ -1,20 +1,19 @@
 # NovaShield HUD
 
-A tactical HUD layer for the Windows desktop: a keyboard launcher, desktop widgets, a focus
-timer and a live world map on your wallpaper, all in one
-gunmetal-and-amber style.
+A tactical HUD layer for the Windows desktop in a gunmetal-and-amber style: a keyboard launcher,
+desktop widgets, a focus timer and a live world map on your wallpaper.
 
 **Website and downloads:** <https://muchkurisrivardhan.github.io/NovaShieldHUD/>
+
+![Focus timer](docs/media/focus-timer.png)
 
 | Part | What it is |
 |---|---|
 | **[Beacon](beacon/)** | A Spotlight-style launcher. `Alt+Space`, type, Enter. Apps, files, windows, system commands, timers, plain-English sentences, local voice, and Claude for anything else. |
 | **[Dotline](dotline/)** | Desktop widgets that sit on your wallpaper: your life and your goals as dots, a focus timer, and time zones on a world-map wallpaper. Set up through Beacon, always in Beacon's style. |
-| **Nova** | A 3D assistant you can pet, appearing as **Kai**, a chibi in a glowing suit that takes your Beacon style's colours: `Ctrl+M` brings Kai up beside your cursor, listening, or just **hold `Ctrl+Alt` and talk** (let go to send) while a Listening pill rides beside your cursor, or **tap `Ctrl+Alt`** to type to Kai in a small box; `Ctrl+Alt+N` sends Kai away. Kai waves, looks at your pointer, listens, thinks, talks with real expressions, walks after the pointer and cheers when you stroke the head. Ask Kai to **explain** something and it draws a mind map, timeline, cutaway, 3D illustration or other diagram in a panel in your launcher style (where, how big and how it looks are up to you on the Drawing page) and talks you through it; select text and say **"fix it"** or **"rewrite it"** and Kai rewrites it in place. Ask **"what's this?"** or **"where do I click…?"** and Kai looks at your screen and points the answer out on it. It answers out loud, asks what you'd like next ("You've got two emails, summarize or open?"), opens apps and sites, and reads your inbox. Runs on your PC with a free AI model: no account, no key. Part of Beacon. |
+| **Nova** | A 3D assistant you can pet, appearing as **Kai**, a chibi in a glowing suit that takes your Beacon style's colours. `Ctrl+M` brings Kai up; hold `Ctrl+Alt` to talk, tap it to type; `Ctrl+Alt+N` sends Kai away. Explains with diagrams, rewrites selected text ("fix it", "rewrite it"), answers "what's this?" by pointing at your screen. Runs on your PC with a free AI model: no account, no key. Part of Beacon. See [Nova](#nova). |
 | **Prompt Ring** | Dictate a request, select it, press `Ctrl+Alt+P` and pick what it's for (Build, Fix, Workflow, Research, Write, Explain, Plan, Clean up). A free AI model on your PC rewrites it into a well-structured prompt, in place. Part of Beacon. |
 | **[Filee](filee/)** | Drag-and-drop file converter. Hold `Ctrl`, drag files, drop them on a format in the ring that opens at your cursor: 270 formats, offline. A fork of the open-source [Filee](https://github.com/KnifeLemon/Filee) (MIT) that wears Beacon's style, live. |
-
-![Focus timer](docs/media/focus-timer.png)
 
 ## Beacon Drive (beta)
 
@@ -27,6 +26,25 @@ pick **Beacon Drive (Beta)**: type a command and it operates the window you were
 step at a time, using **your own AI key** (Claude API key or OpenRouter, from Settings > Brain).
 Text only for now; no voice, no local mode yet. How to try it, exactly what the beta does and
 doesn't do, and the full roadmap: [docs/beacon-drive.md](docs/beacon-drive.md).
+
+## Nova
+
+Nova appears as **Kai**, a chibi in a glowing suit that takes your Beacon style's colours.
+
+- **Call Kai:** `Ctrl+M` brings Kai up beside your cursor, listening. Or **hold `Ctrl+Alt` and talk**
+  (let go to send) while a Listening pill rides beside your cursor, or **tap `Ctrl+Alt`** to type to Kai
+  in a small box. `Ctrl+Alt+N` sends Kai away.
+- **Personality:** Kai waves, looks at your pointer, listens, thinks, talks with real expressions,
+  walks after the pointer and cheers when you stroke the head.
+- **Explain:** ask Kai to **explain** something and it draws a mind map, timeline, cutaway, 3D
+  illustration or other diagram in a panel in your launcher style (where, how big and how it looks are
+  up to you on the Drawing page) and talks you through it.
+- **Rewrite:** select text and say **"fix it"** or **"rewrite it"** and Kai rewrites it in place.
+- **Look at the screen:** ask **"what's this?"** or **"where do I click…?"** and Kai looks at your
+  screen and points the answer out on it.
+- **Assistant:** it answers out loud, asks what you'd like next ("You've got two emails, summarize or
+  open?"), opens apps and sites, and reads your inbox.
+- **Local:** runs on your PC with a free AI model: no account, no key. Part of Beacon.
 
 ## Setup guide
 
