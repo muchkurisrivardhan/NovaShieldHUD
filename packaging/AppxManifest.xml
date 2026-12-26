@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AppxManifest.xml — MSIX package manifest for NovaShield HUD (Beacon).
+
+  ========================================================================
+  BEFORE YOU BUILD: replace the three PLACEHOLDER identity values below with
+  the EXACT strings Microsoft Partner Center shows for this app (see STORE.md,
+  step "copy the 3 identity values"). Do NOT invent them — a mismatch fails
+  certification. Only these three change:
+      1. Identity Name              -> Name="..."           (Package/Identity Name)
+      2. Identity Publisher         -> Publisher="CN=..."   (Publisher, exact CN)
+      3. Properties PublisherDisplayName -> <PublisherDisplayName>...
+  ========================================================================
+
+  Version and ProcessorArchitecture are overwritten automatically by the
+  GitHub Actions workflow (.github/workflows/msix.yml) per build/arch.
+
+  NOTE on the Store package scope: this MSIX contains the core apps Beacon
+  (launcher) and Dotline (widgets). The optional third-party converter "Filee"
+  from the EXE installer is NOT included (see STORE.md).
+
+  NOTE on autostart: the installed .exe writes an HKCU\...\Run value to start
+  at sign-in. Inside the MSIX container that registry write is virtualized and
+  does NOT create a real sign-in entry, so the startupTask extension below is
+  the supported replacement. It ships Enabled="false" (no behavior change vs a
+  fresh install); the user enables "start at sign in" and Windows honors it.
+-->
+<Package
+    xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+    xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+    xmlns:uap5="http://schemas.microsoft.com/appx/manifest/uap/windows10/5"
+    xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+    IgnorableNamespaces="uap uap5 rescap">
+
+  <Identity
+      Name="PLACEHOLDER-PACKAGE-IDENTITY-NAME"
+      Publisher="CN=PLACEHOLDER-PUBLISHER-ID"
+      Version="0.9.7.0"
+      ProcessorArchitecture="x64" />
+
+  <Properties>
+    <DisplayName>NovaShield HUD</DisplayName>
+    <PublisherDisplayName>PLACEHOLDER-PUBLISHER-DISPLAY-NAME</PublisherDisplayName>
+    <Logo>Images\StoreLogo.png</Logo>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.22621.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="en-us" />
+  </Resources>
+
+  <Applications>
+    <Application Id="NovaShieldHUD" Executable="Beacon.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements
+          DisplayName="NovaShield HUD"
+          Description="NovaShield HUD: Beacon launcher and Dotline widgets."
+          BackgroundColor="transparent"
+          Square150x150Logo="Images\Square150x150Logo.png"
+          Square44x44Logo="Images\Square44x44Logo.png">
+        <uap:DefaultTile
+            Wide310x150Logo="Images\Wide310x150Logo.png"
+            Square310x310Logo="Images\Square310x310Logo.png" />
+      </uap:VisualElements>
+      <Extensions>
+        <uap5:Extension Category="windows.startupTask" Executable="Beacon.exe" EntryPoint="Windows.FullTrustApplication">
+          <uap5:StartupTask TaskId="NovaShieldHUDStartup" Enabled="false" DisplayName="NovaShield HUD" />
+        </uap5:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <!-- Desktop (full-trust Win32) app packaged for the Store: requires runFullTrust. -->
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+
+</Package>
